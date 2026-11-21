@@ -166,9 +166,9 @@
   <div class="fixed inset-0 gradient-radial pointer-events-none z-0"></div>
 
   <!-- Top Notification Bar -->
-  <div class="relative z-40 bg-gradient-to-r from-emerald-950 via-slate-900 to-cyan-950 border-b border-emerald-500/20 py-2.5 px-4 text-center text-xs md:text-sm font-medium text-emerald-300">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
-      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+  <div class="relative z-40 bg-gradient-to-r from-emerald-950 via-slate-900 to-cyan-950 border-b border-emerald-500/20 py-2 px-3 sm:px-4 text-center text-[11px] sm:text-xs md:text-sm font-medium text-emerald-300 leading-snug">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
       <span>🔥 <strong>Oferta de Lanzamiento (30 Días):</strong> Licencia White-Label para 4 a 5 Usuarios por solo <strong>$89 USD</strong> (Antes <span class="line-through opacity-75">$189 USD</span>).</span>
       <a href="#catalogo-sistemas" class="underline hover:text-white transition font-bold ml-1">Ver los 7 Sistemas del Marketplace &rarr;</a>
     </div>
@@ -176,14 +176,14 @@
 
   <!-- Header / Navigation -->
   <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-6">
-      <a href="#" class="flex items-center gap-3 group shrink-0 pr-2">
-        <div class="w-11 h-11 rounded-xl bg-slate-950 p-0.5 border border-emerald-400/50 shadow-lg shadow-emerald-500/25 overflow-hidden shrink-0">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-[4rem] py-2 sm:h-20 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#" class="flex items-center gap-2 sm:gap-3 group min-w-0 pr-1">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-slate-950 p-0.5 border border-emerald-400/50 shadow-lg shadow-emerald-500/25 overflow-hidden shrink-0">
           <img src="kinetix-logo.png" alt="Kinetix.ops Logo" class="w-full h-full object-cover rounded-[10px]" />
         </div>
-        <div class="flex flex-col">
-          <span class="text-xl font-extrabold tracking-tight text-white whitespace-nowrap">Kinetix<span class="text-emerald-400">.</span>ops</span>
-          <span class="text-[9.5px] uppercase tracking-wider text-slate-400 font-semibold whitespace-nowrap">Software Store &amp; Custom Systems</span>
+        <div class="flex flex-col min-w-0">
+          <span class="text-base sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap">Kinetix<span class="text-emerald-400">.</span>ops</span>
+          <span class="text-[8px] sm:text-[9.5px] uppercase tracking-wider text-slate-400 font-semibold truncate">Software Store &amp; Custom Systems</span>
         </div>
       </a>
 
@@ -194,9 +194,9 @@
         <a href="#faq" class="hover:text-emerald-400 transition whitespace-nowrap">Preguntas Frecuentes</a>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <!-- Selector Global de Idioma (ES / EN / PT / FR) con Detección Regional Automática -->
-        <select id="portal-lang-select" onchange="setPortalLanguage(this.value)" aria-label="Seleccionar idioma / Select language" class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-900 border border-emerald-500/40 hover:border-emerald-400 text-emerald-300 text-xs font-extrabold cursor-pointer transition focus:outline-none">
+        <select id="portal-lang-select" onchange="setPortalLanguage(this.value)" aria-label="Seleccionar idioma / Select language" class="max-w-[96px] sm:max-w-none px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-900 border border-emerald-500/40 hover:border-emerald-400 text-emerald-300 text-[11px] sm:text-xs font-extrabold cursor-pointer transition focus:outline-none">
           <option value="es">🇪🇸 ES · Español</option>
           <option value="en">🇺🇸 EN · English</option>
           <option value="pt">🇧🇷 PT · Português</option>
@@ -204,70 +204,87 @@
         </select>
 
         <!-- Toggle Modo Oscuro / Claro -->
-        <button onclick="toggleGlobalTheme()" id="global-theme-btn" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-emerald-400 text-slate-200 hover:text-emerald-400 transition flex items-center gap-1.5 text-xs font-semibold cursor-pointer" title="Cambiar Tema (Modo Claro / Modo Oscuro)">
+        <button onclick="toggleGlobalTheme()" id="global-theme-btn" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-emerald-400 text-slate-200 hover:text-emerald-400 transition flex items-center gap-1.5 text-xs font-semibold cursor-pointer" title="Cambiar Tema (Modo Claro / Modo Oscuro)">
           <span id="theme-btn-symbol">☀️</span>
           <span id="theme-btn-label" class="hidden sm:inline">Modo Claro</span>
         </button>
-        <a href="#catalogo-sistemas" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 bg-emerald-400 rounded-xl hover:bg-emerald-300 transition shadow-lg shadow-emerald-500/20">
+
+        <a href="#catalogo-sistemas" class="hidden sm:inline-flex items-center justify-center px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 bg-emerald-400 rounded-xl hover:bg-emerald-300 transition shadow-lg shadow-emerald-500/20 whitespace-nowrap">
           Explorar Sistemas
         </a>
+
+        <!-- Botón Menú Móvil / Tablet -->
+        <button type="button" onclick="document.getElementById('mobile-nav-menu').classList.toggle('hidden')" aria-label="Menú" class="lg:hidden px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-emerald-400 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil & Tablet (< lg) -->
+    <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-slate-800/80 bg-slate-950/95 px-4 py-3 space-y-2 text-xs font-bold">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="#catalogo-sistemas" onclick="document.getElementById('mobile-nav-menu').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-center">Catálogo ($89)</a>
+        <a href="#personalizacion" onclick="document.getElementById('mobile-nav-menu').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-center">Marca &amp; 4–5 Usuarios</a>
+        <a href="#problema" onclick="document.getElementById('mobile-nav-menu').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-center">Por Qué Kinetix</a>
+        <a href="#faq" onclick="document.getElementById('mobile-nav-menu').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-center">Preguntas Frecuentes</a>
+      </div>
+      <a href="#catalogo-sistemas" onclick="document.getElementById('mobile-nav-menu').classList.add('hidden')" class="block w-full py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-black text-center">Explorar Sistemas ($89 USD) &rarr;</a>
     </div>
   </header>
 
   <main class="relative z-10">
 
     <!-- HERO SECTION -->
-    <section class="relative pt-16 pb-16 md:pt-24 md:pb-20 overflow-hidden">
-      <div class="max-w-5xl mx-auto px-6 text-center">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs md:text-sm font-semibold tracking-wide uppercase mb-6">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+    <section class="relative pt-10 pb-12 sm:pt-16 sm:pb-16 md:pt-24 md:pb-20 overflow-hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] sm:text-xs md:text-sm font-semibold tracking-wide uppercase mb-5 sm:mb-6 max-w-full">
+          <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           <span>Aplicación Web en la Nube (PWA) en PC + Móvil · Sin Mensualidades</span>
         </div>
 
-        <h1 data-i18n="hero_title" class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white leading-[1.08] mb-6">
+        <h1 data-i18n="hero_title" class="text-[1.8rem] leading-[1.15] sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white sm:leading-[1.08] mb-5 sm:mb-6">
           Sistemas para Tu Negocio Listos Para Usar, <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">En Tu PC, Tablet y Celular, Con Tu Marca y Sin Rentas.</span>
         </h1>
 
-        <p data-i18n="hero_desc" class="text-base sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed mb-10">
+        <p data-i18n="hero_desc" class="text-sm sm:text-lg md:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed mb-8 sm:mb-10">
           Olvídate de las hojas de cálculo rotas y de pagar rentas mensuales eternas. Elige tu sistema en la nube alojado en servidores de Kinetix (<strong>Restaurantes ERP + KDS</strong>, <strong>Facturación POS &amp; Inventarios</strong>, <strong>Logística &amp; Transporte ERP</strong>, <strong>Gimnasios &amp; Fitness</strong>, <strong>Clínicas &amp; Citas</strong> o <strong>CRM &amp; Cotizador PDF</strong>), úsalo en tu <strong>PC, tablet y celular</strong>, personalízalo con tu marca y asigna acceso de <strong>4 a 5 usuarios por roles</strong>.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto mb-14">
-          <a href="#catalogo-sistemas" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black text-base hover:opacity-95 shadow-xl shadow-emerald-500/25 transition flex items-center justify-center gap-2">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-xl mx-auto mb-10 sm:mb-14">
+          <a href="#catalogo-sistemas" class="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black text-sm sm:text-base hover:opacity-95 shadow-xl shadow-emerald-500/25 transition flex items-center justify-center gap-2">
             <span>Probar Demos y Activar Acceso Cloud ($89 USD)</span>
             <span>&rarr;</span>
           </a>
-          <button onclick="openLiveDemo('pos')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base border border-slate-700 transition flex items-center justify-center gap-2">
-            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          <button onclick="openLiveDemo('pos')" class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base border border-slate-700 transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             <span>Ver Demo en Vivo Ahora</span>
           </button>
         </div>
 
         <!-- Highlights Bar (Incluye Plus Multi-Idioma Global ES/EN/PT/FR) -->
-        <div class="pt-8 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 max-w-5xl mx-auto text-center">
-          <div class="p-4 rounded-2xl bg-slate-900/60 border border-emerald-500/30">
-            <div class="flex items-center justify-center gap-2">
-              <p class="text-xl md:text-2xl font-black text-emerald-400">$89 USD</p>
+        <div class="pt-6 sm:pt-8 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 max-w-5xl mx-auto text-center">
+          <div class="p-3 sm:p-4 rounded-2xl bg-slate-900/60 border border-emerald-500/30">
+            <div class="flex items-center justify-center gap-1.5 sm:gap-2">
+              <p class="text-lg sm:text-xl md:text-2xl font-black text-emerald-400">$89 USD</p>
               <span class="text-xs text-slate-400 line-through">$189</span>
             </div>
-            <p class="text-xs text-emerald-300 font-semibold mt-0.5">Oferta Lanzamiento (30 Días)</p>
+            <p class="text-[11px] sm:text-xs text-emerald-300 font-semibold mt-0.5">Oferta Lanzamiento (30 Días)</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80">
-            <p class="text-xl md:text-2xl font-black text-white">4 a 5 Usuarios</p>
-            <p class="text-xs text-slate-400 mt-0.5">Control de accesos por roles</p>
+          <div class="p-3 sm:p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+            <p class="text-lg sm:text-xl md:text-2xl font-black text-white">4 a 5 Usuarios</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Control de accesos por roles</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80">
-            <p class="text-xl md:text-2xl font-black text-cyan-400">100% Tu Marca</p>
-            <p class="text-xs text-slate-400 mt-0.5">Sube tu logo y nombre desde adentro</p>
+          <div class="p-3 sm:p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+            <p class="text-lg sm:text-xl md:text-2xl font-black text-cyan-400">100% Tu Marca</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Sube tu logo y nombre desde adentro</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80">
-            <p class="text-xl md:text-2xl font-black text-white">PC + Móvil (PWA)</p>
-            <p class="text-xs text-slate-400 mt-0.5">1 Equipo por Cada Usuario Activo</p>
+          <div class="p-3 sm:p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+            <p class="text-lg sm:text-xl md:text-2xl font-black text-white">PC + Móvil (PWA)</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">1 Equipo por Cada Usuario Activo</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-900/60 border border-amber-500/40 col-span-2 sm:col-span-1">
-            <p class="text-xl md:text-2xl font-black text-amber-400">4 Idiomas</p>
-            <p class="text-xs text-amber-200 font-semibold mt-0.5">ES · EN · PT · FR Nativo</p>
+          <div class="p-3 sm:p-4 rounded-2xl bg-slate-900/60 border border-amber-500/40 col-span-2 sm:col-span-1">
+            <p class="text-lg sm:text-xl md:text-2xl font-black text-amber-400">4 Idiomas</p>
+            <p class="text-[11px] sm:text-xs text-amber-200 font-semibold mt-0.5">ES · EN · PT · FR Nativo</p>
           </div>
         </div>
       </div>
@@ -1164,7 +1181,7 @@
   </footer>
 
   <!-- BOTÓN FLOTANTE CIRCULAR DE WHATSAPP (+50587931852) CENTRADO ÓPTICAMENTE -->
-  <div class="fixed bottom-6 right-6 z-50 flex items-center justify-end group">
+  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-end group">
     <span data-i18n="wa_tip" class="pointer-events-none hidden sm:block absolute right-16 whitespace-nowrap px-3.5 py-1.5 rounded-xl bg-slate-900/95 border border-emerald-500/40 text-emerald-300 text-xs font-bold shadow-xl opacity-0 group-hover:opacity-100 transition-opacity">
       ¿Tienes dudas? Escríbenos por WhatsApp
     </span>
@@ -1173,34 +1190,34 @@
       target="_blank" 
       rel="noopener noreferrer" 
       aria-label="Contactar por WhatsApp"
-      class="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center p-0 shadow-2xl shadow-emerald-500/40 transform hover:scale-110 active:scale-95 transition-all duration-200"
+      class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center p-0 shadow-2xl shadow-emerald-500/40 transform hover:scale-110 active:scale-95 transition-all duration-200"
     >
-      <svg class="w-7 h-7 block fill-current" viewBox="0 0 448 512" aria-hidden="true">
+      <svg class="w-6 h-6 sm:w-7 sm:h-7 block fill-current" viewBox="0 0 448 512" aria-hidden="true">
         <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
       </svg>
     </a>
   </div>
 
   <!-- MODAL 1: VISOR INTERACTIVO DE DEMO EN VIVO (PANTALLA COMPLETA TOTAL SIN ESPACIOS LATERALES) -->
-  <div id="demo-viewer-modal" class="fixed inset-0 z-50 bg-black hidden flex-col p-0 m-0 w-screen h-screen">
-    <div class="w-full bg-slate-950/95 border-b border-emerald-500/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
-      <div class="flex items-center gap-3">
-        <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold">DEMO EN VIVO FUNCIONAL</span>
-        <h4 id="demo-modal-title" class="text-sm font-extrabold text-white">Sistema Kinetix</h4>
+  <div id="demo-viewer-modal" class="fixed inset-0 z-50 bg-black hidden flex-col p-0 m-0 w-full h-[100dvh]">
+    <div class="w-full bg-slate-950/95 border-b border-emerald-500/40 px-2.5 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] sm:text-xs font-bold shrink-0">DEMO EN VIVO</span>
+        <h4 id="demo-modal-title" class="text-xs sm:text-sm font-extrabold text-white truncate max-w-[150px] sm:max-w-md">Sistema Kinetix</h4>
         <span data-i18n="demo_bar_pin" class="text-xs text-slate-400 hidden md:inline">PIN de prueba Admin Principal: <strong class="text-emerald-400 font-mono">1234</strong></span>
       </div>
-      <div class="flex items-center gap-2">
-        <select id="demo-viewer-lang-select" onchange="setPortalLanguage(this.value)" aria-label="Idioma Demo" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold cursor-pointer">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <select id="demo-viewer-lang-select" onchange="setPortalLanguage(this.value)" aria-label="Idioma Demo" class="px-2 py-1.5 rounded-xl bg-slate-900 border border-emerald-500/40 text-emerald-300 text-[11px] sm:text-xs font-extrabold cursor-pointer">
           <option value="es">🇪🇸 ES</option>
           <option value="en">🇺🇸 EN</option>
           <option value="pt">🇧🇷 PT</option>
           <option value="fr">🇫🇷 FR</option>
         </select>
-        <button id="demo-buy-btn" class="px-4 py-1.5 rounded-xl bg-emerald-400 text-slate-950 font-black text-xs hover:bg-emerald-300 transition cursor-pointer">
-          Comprar Este Sistema ($89 USD)
+        <button id="demo-buy-btn" class="px-2.5 sm:px-4 py-1.5 rounded-xl bg-emerald-400 text-slate-950 font-black text-[11px] sm:text-xs hover:bg-emerald-300 transition cursor-pointer whitespace-nowrap">
+          Comprar ($89 USD)
         </button>
-        <button onclick="closeLiveDemo()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-300 text-xs font-bold cursor-pointer">
-          ✕ Cerrar Demo
+        <button onclick="closeLiveDemo()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-300 text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap">
+          ✕ Cerrar
         </button>
       </div>
     </div>
@@ -1210,8 +1227,8 @@
   </div>
 
   <!-- MODAL 2: CHECKOUT AUTOMATIZADO POR SISTEMA ($89 USD) + ACTIVACIÓN CLOUD / PWA -->
-  <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 border-2 border-emerald-500/50 glow-emerald space-y-6 relative">
+  <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="glass-card max-w-lg w-full rounded-3xl p-4 sm:p-8 border-2 border-emerald-500/50 glow-emerald space-y-5 relative max-h-[92dvh] overflow-y-auto my-auto">
       <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
 
       <div class="space-y-2">
@@ -1266,8 +1283,8 @@
   </div>
 
   <!-- MODAL 3: BÓVEDA AUTOMÁTICA DE ACTIVACIÓN CLOUD / PWA (POST-PAGO - SIN DESCARGABLES) -->
-  <div id="delivery-vault-modal" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="glass-card max-w-xl w-full rounded-3xl p-6 sm:p-8 border-2 border-emerald-400 glow-emerald space-y-5 relative">
+  <div id="delivery-vault-modal" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="glass-card max-w-xl w-full rounded-3xl p-4 sm:p-8 border-2 border-emerald-400 glow-emerald space-y-5 relative max-h-[92dvh] overflow-y-auto my-auto">
       <button onclick="closeDeliveryVaultModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
 
       <div class="text-center space-y-2">
