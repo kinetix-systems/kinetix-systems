@@ -1415,6 +1415,20 @@
       document.head.appendChild(link);
     }
 
+    if (!document.getElementById('kinetix-cloud-guard-style')) {
+      const st = document.createElement('style');
+      st.id = 'kinetix-cloud-guard-style';
+      st.textContent = `
+        #kinetix-cloud-guard-pill { background-color: rgba(2, 6, 23, 0.92); color: #f1f5f9; border: 1px solid rgba(16, 185, 129, 0.45); }
+        #kinetix-cloud-guard-lang-pill { background-color: rgba(2, 6, 23, 0.92); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+        #kinetix-cloud-guard-lang-pill option { background-color: #0f172a; color: #f8fafc; }
+        html.light #kinetix-cloud-guard-pill, body.light-theme #kinetix-cloud-guard-pill { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+        html.light #kinetix-cloud-guard-lang-pill, body.light-theme #kinetix-cloud-guard-lang-pill { background-color: #ffffff !important; color: #047857 !important; border-color: #cbd5e1 !important; }
+        html.light #kinetix-cloud-guard-lang-pill option, body.light-theme #kinetix-cloud-guard-lang-pill option { background-color: #ffffff; color: #0f172a; }
+      `;
+      document.head.appendChild(st);
+    }
+
     const t = GUARD_UI_TEXTS[currentLang] || GUARD_UI_TEXTS.es;
     const bar = document.createElement('div');
     bar.id = 'kinetix-cloud-guard-bar';
@@ -1425,9 +1439,9 @@
     pill.type = 'button';
     pill.onclick = window.openKinetixDeviceGuardModal;
     pill.title = t.cloudPillTitle(MAX_AUTHORIZED_DEVICES);
-    pill.className = 'px-3 py-1.5 rounded-full bg-slate-950/90 hover:bg-slate-900 border border-emerald-500/40 text-[11px] font-semibold text-slate-200 flex items-center gap-2 shadow-lg backdrop-blur-md transition cursor-pointer';
+    pill.className = 'px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-2 shadow-lg backdrop-blur-md transition cursor-pointer';
     pill.innerHTML = `
-      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
       <span id="kinetix-cloud-guard-badge-text">${t.cloudPill(1, MAX_AUTHORIZED_DEVICES)}</span>
     `;
 
@@ -1435,7 +1449,7 @@
     langSel.id = 'kinetix-cloud-guard-lang-pill';
     langSel.setAttribute('data-kinetix-lang-select', '1');
     langSel.title = 'Language / Idioma / Langue';
-    langSel.className = 'px-2.5 py-1.5 rounded-full bg-slate-950/90 hover:bg-slate-900 border border-emerald-500/40 text-[11px] font-extrabold text-emerald-300 shadow-lg backdrop-blur-md transition cursor-pointer focus:outline-none';
+    langSel.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-extrabold shadow-lg backdrop-blur-md transition cursor-pointer focus:outline-none';
     langSel.innerHTML = `
       <option value="es">🇪🇸 ES</option>
       <option value="en">🇺🇸 EN</option>
