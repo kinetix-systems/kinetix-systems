@@ -962,7 +962,7 @@
 
   const OFFICIAL_CHECKOUT_URLS = {
     gastro: 'https://www.paypal.com/ncp/payment/U6STW4GVVER82',
-    salon: 'https://www.paypal.com/ncp/payment/5YHHHD49C3Q7L',
+    salon: 'https://kinetix-systems.github.io/kinetix-systems/?comprar=salon',
     pos: 'https://www.paypal.com/ncp/payment/6N33BA6V5CXM4',
     logistics: 'https://kinetix-systems.github.io/kinetix-systems/?comprar=logistics',
     gym: 'https://www.paypal.com/ncp/payment/F9BEG5X5AJWR8',
@@ -972,7 +972,7 @@
 
   const MAIN_STORAGE_KEYS = {
     gastro: 'kinetix_gastro_erp_pro_v5_state',
-    salon: 'kinetix_salon_barber_erp_pro_v6_state',
+    salon: 'kinetix_salon_barber_erp_pro_v5_state',
     pos: 'KINETIX_POS_SUITE_V3',
     logistics: 'kinetix_ops_erp_pro_v4_state',
     gym: 'kinetix_gym_erp_pro_v1',

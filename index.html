@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -205,8 +205,8 @@
 
         <!-- Toggle Modo Oscuro / Claro -->
         <button onclick="toggleGlobalTheme()" id="global-theme-btn" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-emerald-400 text-slate-200 hover:text-emerald-400 transition flex items-center gap-1.5 text-xs font-semibold cursor-pointer" title="Cambiar Tema (Modo Claro / Modo Oscuro)">
-          <span id="theme-btn-symbol">☀️</span>
-          <span id="theme-btn-label" class="hidden sm:inline">Modo Claro</span>
+          <span id="theme-btn-symbol">🌙</span>
+          <span id="theme-btn-label" class="hidden sm:inline">Modo Oscuro</span>
         </button>
 
         <a href="#catalogo-sistemas" class="hidden sm:inline-flex items-center justify-center px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 bg-emerald-400 rounded-xl hover:bg-emerald-300 transition shadow-lg shadow-emerald-500/20 whitespace-nowrap">
@@ -1570,9 +1570,9 @@
       modal.classList.remove('flex');
     }
 
-    // Gestión de Modo Oscuro / Modo Claro Global
+    // Gestión de Modo Oscuro / Modo Claro Global (Modo Claro predeterminado)
     function initGlobalTheme() {
-      const savedTheme = localStorage.getItem('KINETIX_GLOBAL_THEME') || 'dark';
+      const savedTheme = localStorage.getItem('KINETIX_GLOBAL_THEME') || 'light';
       applyGlobalTheme(savedTheme);
     }
 
