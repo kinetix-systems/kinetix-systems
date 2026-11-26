@@ -574,7 +574,10 @@
               <div id="set-logo-preview" class="w-20 h-20 rounded-2xl bg-slate-950 border-2 border-cyan-500/40 flex items-center justify-center overflow-hidden shrink-0"></div>
               <div class="space-y-2">
                 <label class="block text-xs font-bold text-white">Subir Logo de tu Clínica / Negocio</label>
-                <input type="file" accept="image/*" onchange="uploadClinicLogo(event)" class="text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-cyan-400 file:text-slate-950 cursor-pointer">
+                <label class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 hover:bg-cyan-300 cursor-pointer transition">
+                  <span>Cargar Logo desde PC</span>
+                  <input type="file" accept="image/*" onchange="uploadClinicLogo(event)" class="hidden">
+                </label>
                 <button onclick="clearClinicLogo()" class="text-[11px] text-red-400 hover:underline block">Quitar logo</button>
               </div>
             </div>

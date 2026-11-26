@@ -621,7 +621,7 @@
     ['Facturación POS & Recetas', 'POS Billing & Recipes', 'Faturamento PDV e Receitas', 'Facturation PDV & Recettes'],
     ['Monitor de Cocina (KDS)', 'Kitchen Display Monitor (KDS)', 'Monitor de Cozinha (KDS)', 'Moniteur Cuisine (KDS)'],
     ['Acciones', 'Actions', 'Ações', 'Actions'],
-    ['Concepto', 'Concept / Description', 'Conceito', 'Libellé'],
+    ['Concepto', 'Concept', 'Conceito', 'Concept'],
     ['Categoría', 'Category', 'Categoria', 'Catégorie'],
     ['Proveedor', 'Supplier', 'Fornecedor', 'Fournisseur'],
     ['Cliente', 'Client', 'Cliente', 'Client'],
@@ -689,7 +689,1301 @@
     ['Proveedores Cosmética & Barbería', 'Cosmetics, Barber & Spa Suppliers', 'Fornecedores de Cosméticos e Barbearia', 'Fournisseurs Cosmétiques & Barbier'],
     ['Control Estricto 5 Usuarios & Roles (RBAC)', 'Strict 5 Users & Role Control (RBAC)', 'Controle Estrito de 5 Usuários e Perfis (RBAC)', 'Contrôle Strict 5 Utilisateurs & Rôles (RBAC)'],
     ['Personalizar Marca & Reglas VIP', 'Customize Brand & VIP Loyalty Rules', 'Personalizar Marca e Regras VIP', 'Personnaliser Marque & Règles VIP'],
-    ['Manual de Uso & Procesos (PDF)', 'Operations Manual & SOP (PDF)', 'Manual de Uso e Processos (PDF)', 'Manuel d’Utilisation & Processus (PDF)']
+    ['Manual de Uso & Procesos (PDF)', 'Operations Manual & SOP (PDF)', 'Manual de Uso e Processos (PDF)', 'Manuel d’Utilisation & Processus (PDF)'],
+    ['▼ Ver Diario / Cuadre', '▼ View Daily Ledger / Balance', '▼ Ver Diário / Balanço', '▼ Voir Journal / Bilan'],
+    ['▲ Ocultar Diario', '▲ Hide Daily Ledger', '▲ Ocultar Diário', '▲ Masquer le Journal'],
+    ['Ver Diario / Cuadre', 'View Daily Ledger / Balance', 'Ver Diário / Balanço', 'Voir Journal / Bilan'],
+    ['Ocultar Diario', 'Hide Daily Ledger', 'Ocultar Diário', 'Masquer le Journal'],
+    ['💵 Inicio', '💵 Opening', '💵 Abertura', '💵 Ouverture'],
+    ['🛒 Ventas (+)', '🛒 Sales (+)', '🛒 Vendas (+)', '🛒 Ventes (+)'],
+    ['💸 Egresos (-)', '💸 Outflows (-)', '💸 Saídas (-)', '💸 Sorties (-)'],
+    ['📥 En Caja (=)', '📥 In Drawer (=)', '📥 Em Caixa (=)', '📥 En Caisse (=)'],
+    ['📈 Utilidad Neta', '📈 Net Profit', '📈 Lucro Líquido', '📈 Bénéfice Net'],
+    ['Inicio', 'Opening', 'Abertura', 'Ouverture'],
+    ['Ventas (+)', 'Sales (+)', 'Vendas (+)', 'Ventes (+)'],
+    ['Egresos (-)', 'Outflows (-)', 'Saídas (-)', 'Sorties (-)'],
+    ['En Caja (=)', 'In Drawer (=)', 'Em Caixa (=)', 'En Caisse (=)'],
+    ['Utilidad Neta', 'Net Profit', 'Lucro Líquido', 'Bénéfice Net'],
+    ['🗓️ Consultar Fecha:', '🗓️ Select Date:', '🗓️ Consultar Data:', '🗓️ Choisir la Date :'],
+    ['Consultar Fecha:', 'Select Date:', 'Consultar Data:', 'Choisir la Date :'],
+    ['Fecha Consultada:', 'Selected Date:', 'Data Consultada:', 'Date Consultée :'],
+    ['⏪ Ayer', '⏪ Yesterday', '⏪ Ontem', '⏪ Hier'],
+    ['Ayer', 'Yesterday', 'Ontem', 'Hier'],
+    ['⏪ Día Anterior', '⏪ Previous Day', '⏪ Dia Anterior', '⏪ Jour Précédent'],
+    ['Día Anterior', 'Previous Day', 'Dia Anterior', 'Jour Précédent'],
+    ['📅 Hoy', '📅 Today', '📅 Hoje', '📅 Aujourd’hui'],
+    ['🟢 Día de Hoy (En Vivo)', '🟢 Today (Live)', '🟢 Dia de Hoje (Ao Vivo)', '🟢 Aujourd’hui (En Direct)'],
+    ['Día de Hoy', 'Today', 'Dia de Hoje', 'Aujourd’hui'],
+    ['Día Siguiente ⏩', 'Next Day ⏩', 'Dia Seguinte ⏩', 'Jour Suivant ⏩'],
+    ['Día Siguiente', 'Next Day', 'Dia Seguinte', 'Jour Suivant'],
+    ['Ver día anterior', 'View previous day', 'Ver dia anterior', 'Voir jour précédent'],
+    ['Ver día siguiente', 'View next day', 'Ver dia seguinte', 'Voir jour suivant'],
+    ['Fondo Inicio ($):', 'Opening Float ($):', 'Fundo Inicial ($):', 'Fond Initial ($) :'],
+    ['Modificar fondo inicial de caja', 'Edit opening cash float', 'Modificar fundo inicial de caixa', 'Modifier le fond de caisse initial'],
+    ['💵 Ingresa el Fondo de Inicio de Caja para hoy ($):', '💵 Enter today’s Opening Cash Float ($):', '💵 Digite o Fundo Inicial de Caixa para hoje ($):', '💵 Saisissez le Fond de Caisse Initial du jour ($) :'],
+    ['📥 Excel (CSV)', '📥 Excel (CSV)', '📥 Excel (CSV)', '📥 Excel (CSV)'],
+    ['📥 Exportar Excel (CSV)', '📥 Export Excel (CSV)', '📥 Exportar Excel (CSV)', '📥 Exporter Excel (CSV)'],
+    ['Exportar Excel (CSV)', 'Export Excel (CSV)', 'Exportar Excel (CSV)', 'Exporter Excel (CSV)'],
+    ['📥 Descargar Diario del Día (Excel CSV)', '📥 Download Daily Ledger (Excel CSV)', '📥 Baixar Diário do Dia (Excel CSV)', '📥 Télécharger le Journal du Jour (Excel CSV)'],
+    ['🖨️ Imprimir Cuadre', '🖨️ Print Balance', '🖨️ Imprimir Balanço', '🖨️ Imprimer le Bilan'],
+    ['🖨️ Imprimir / PDF', '🖨️ Print / PDF', '🖨️ Imprimir / PDF', '🖨️ Imprimer / PDF'],
+    ['🖨️ Imprimir / Guardar PDF', '🖨️ Print / Save PDF', '🖨️ Imprimir / Salvar PDF', '🖨️ Imprimer / Enregistrer PDF'],
+    ['📑 Movimientos Registrados en la Fecha', '📑 Recorded Transactions for Selected Date', '📑 Movimentos Registrados na Data', '📑 Mouvements Enregistrés à la Date'],
+    ['Movimientos Registrados en la Fecha', 'Recorded Transactions for Selected Date', 'Movimentos Registrados na Data', 'Mouvements Enregistrés à la Date'],
+    ['📅 Diario del Balance y Movimientos del Día', '📅 Daily Cash Balance & Transactions Ledger', '📅 Diário de Balanço e Movimentos do Dia', '📅 Journal du Bilan et Mouvements du Jour'],
+    ['📈 Desglose de Utilidad Diaria', '📈 Daily Profit Breakdown', '📈 Detalhamento do Lucro Diário', '📈 Détail du Bénéfice Quotidien'],
+    ['(+) Inicio / Fondo de Apertura:', '(+) Opening Cash Float:', '(+) Abertura / Fundo Inicial:', '(+) Fond de Caisse Initial :'],
+    ['(+) Ventas Cobradas en Efectivo:', '(+) Cash Sales Collected:', '(+) Vendas Recebidas em Dinheiro:', '(+) Ventes Encaissées en Espèces :'],
+    ['(-) Gastos Pagados en Efectivo:', '(-) Cash Expenses Paid:', '(-) Despesas Pagas em Dinheiro:', '(-) Dépenses Payées en Espèces :'],
+    ['(-) Compras al Contado (Caja):', '(-) Cash Purchases (Drawer):', '(-) Compras à Vista (Caixa):', '(-) Achats au Comptant (Caisse) :'],
+    ['(+) Ganancia Bruta (Ventas - Costos):', '(+) Gross Profit (Sales - Cost):', '(+) Lucro Bruto (Vendas - Custos):', '(+) Marge Brute (Ventes - Coûts) :'],
+    ['(-) Gastos Operativos del Día:', '(-) Daily Operating Expenses:', '(-) Despesas Operacionais do Dia:', '(-) Dépenses Opérationnelles du Jour :'],
+    ['(=) Utilidad Neta Diaria:', '(=) Daily Net Profit:', '(=) Lucro Líquido Diário:', '(=) Bénéfice Net Quotidien :'],
+    ['Rendimiento neto real del negocio después de descontar el costo de mercancía y los gastos.', 'True net business performance after deducting cost of goods sold and operating expenses.', 'Lucro líquido real do negócio após descontar o custo das mercadorias e despesas.', 'Performance nette réelle après déduction du coût des marchandises et des dépenses.'],
+    ['Efectivo de apertura digitado', 'Entered opening cash float', 'Dinheiro de abertura digitado', 'Fond de caisse initial saisi'],
+    ['Efectivo Físico en Gaveta', 'Physical Cash in Drawer', 'Dinheiro Físico na Gaveta', 'Espèces Physiques en Caisse'],
+    ['💵 Efectivo Físico de Caja', '💵 Physical Drawer Cash', '💵 Dinheiro Físico do Caixa', '💵 Espèces en Caisse'],
+    ['💳 Tarjetas & Pagos Digitales', '💳 Cards & Digital Payments', '💳 Cartões e Pagamentos Digitais', '💳 Cartes & Paiements Numériques'],
+    ['Ventas con Tarjeta / Datáfono:', 'Card / Terminal Sales:', 'Vendas com Cartão / Maquininha:', 'Ventes par Carte / TPE :'],
+    ['Comprobantes Tarjeta Emitidos:', 'Card Receipts Issued:', 'Comprovantes de Cartão Emitidos:', 'Tickets Carte Émis :'],
+    ['Disponibilidad en Banco:', 'Bank Availability:', 'Disponibilidade Bancária:', 'Disponibilité en Banque :'],
+    ['Total Facturación del Día:', 'Total Daily Billing:', 'Faturamento Total do Dia:', 'Facturation Totale du Jour :'],
+    ['Ir al Módulo Financiero Completo →', 'Go to Full Finance Module →', 'Ir ao Módulo Financeiro Completo →', 'Aller au Module Financier Complet →'],
+    ['Hora', 'Time', 'Hora', 'Heure'],
+    ['Tipo', 'Type', 'Tipo', 'Type'],
+    ['Tipo Movimiento', 'Movement Type', 'Tipo de Movimento', 'Type de Mouvement'],
+    ['Comprobante / Detalle', 'Receipt / Detail', 'Comprovante / Detalhe', 'Justificatif / Détail'],
+    ['Cliente / Proveedor', 'Client / Supplier', 'Cliente / Fornecedor', 'Client / Fournisseur'],
+    ['Cliente / Proveedor / Responsable', 'Client / Supplier / Responsible', 'Cliente / Fornecedor / Responsável', 'Client / Fournisseur / Responsable'],
+    ['Método', 'Method', 'Método', 'Méthode'],
+    ['Método / Condición', 'Method / Terms', 'Método / Condição', 'Méthode / Condition'],
+    ['Entrada', 'Inflow', 'Entrada', 'Entrée'],
+    ['Entrada (+)', 'Inflow (+)', 'Entrada (+)', 'Entrée (+)'],
+    ['Salida', 'Outflow', 'Saída', 'Sortie'],
+    ['Salida (-)', 'Outflow (-)', 'Saída (-)', 'Sortie (-)'],
+    ['Utilidad', 'Profit', 'Lucro', 'Bénéfice'],
+    ['Utilidad ($)', 'Profit ($)', 'Lucro ($)', 'Bénéfice ($)'],
+    ['Apertura', 'Opening', 'Abertura', 'Ouverture'],
+    ['💵 Fondo Apertura', '💵 Opening Float', '💵 Fundo de Abertura', '💵 Fond d’Ouverture'],
+    ['Fondo Apertura', 'Opening Float', 'Fundo de Abertura', 'Fond d’Ouverture'],
+    ['APERTURA-CAJA', 'CASH-OPENING', 'ABERTURA-CAIXA', 'OUVERTURE-CAISSE'],
+    ['Caja Principal', 'Main Cash Register', 'Caixa Principal', 'Caisse Principale'],
+    ['🛒 Venta POS', '🛒 POS Sale', '🛒 Venda PDV', '🛒 Vente PDV'],
+    ['Venta POS', 'POS Sale', 'Venda PDV', 'Vente PDV'],
+    ['💸 Gasto Operativo', '💸 Operating Expense', '💸 Despesa Operacional', '💸 Dépense Opérationnelle'],
+    ['Gasto Operativo', 'Operating Expense', 'Despesa Operacional', 'Dépense Opérationnelle'],
+    ['📦 Compra Mercancía', '📦 Merchandise Purchase', '📦 Compra de Mercadoria', '📦 Achat Marchandise'],
+    ['Compra Mercancía', 'Merchandise Purchase', 'Compra de Mercadoria', 'Achat Marchandise'],
+    ['Compra Proveedor', 'Supplier Purchase', 'Compra de Fornecedor', 'Achat Fournisseur'],
+    ['Contado', 'Paid / Cash', 'À Vista', 'Comptant'],
+    ['💵 Contado (Pagado)', '💵 Paid in Full (Cash)', '💵 À Vista (Pago)', '💵 Comptant (Payé)'],
+    ['Crédito', 'Credit', 'Crédito', 'Crédit'],
+    ['📝 Crédito (CxC)', '📝 Credit (AR)', '📝 Crédito (Contas a Receber)', '📝 Crédit (Créance)'],
+    ['Crédito (CxC)', 'Credit (AR)', 'Crédito (AR)', 'Crédit (Créance)'],
+    ['Crédito (CxP)', 'Credit (AP)', 'Crédito (AP)', 'Crédit (Dette)'],
+    ['📤 Crédito (Generar Cuenta por Pagar)', '📤 Credit (Create Accounts Payable)', '📤 Crédito (Gerar Conta a Pagar)', '📤 Crédit (Créer Dette Fournisseur)'],
+    ['Cliente (Opcional / General)', 'Client (Optional / Walk-in)', 'Cliente (Opcional / Geral)', 'Client (Optionnel / Passage)'],
+    ['WhatsApp / NIT / RUC', 'WhatsApp / Tax ID', 'WhatsApp / CPF / CNPJ', 'WhatsApp / SIRET / TVA'],
+    ['Haz clic en cualquier producto del catálogo para agregarlo a la factura.', 'Click any product in the catalog to add it to the receipt.', 'Clique em qualquer produto do catálogo para adicioná-lo à fatura.', 'Cliquez sur un produit du catalogue pour l’ajouter au ticket.'],
+    ['Descuento (%):', 'Discount (%):', 'Desconto (%):', 'Remise (%) :'],
+    ['Descuento:', 'Discount:', 'Desconto:', 'Remise :'],
+    ['Método Pago:', 'Pay Method:', 'Pagamento:', 'Paiement :'],
+    ['Método de Pago:', 'Payment Method:', 'Forma de Pagamento:', 'Mode de Paiement :'],
+    ['Método de Pago', 'Payment Method', 'Forma de Pagamento', 'Mode de Paiement'],
+    ['💵 Efectivo', '💵 Cash', '💵 Dinheiro', '💵 Espèces'],
+    ['💳 Tarjeta', '💳 Card', '💳 Cartão', '💳 Carte'],
+    ['💳 Tarjeta POS', '💳 POS Card', '💳 Cartão PDV', '💳 Carte PDV'],
+    ['💳 Tarjeta POS:', '💳 POS Card:', '💳 Cartão PDV:', '💳 Carte PDV :'],
+    ['🏦 Transferencia', '🏦 Bank Transfer', '🏦 Transferência', '🏦 Virement'],
+    ['🏦 Transferencia:', '🏦 Bank Transfer:', '🏦 Transferência:', '🏦 Virement :'],
+    ['🏦 Transferencia Bancaria', '🏦 Bank Transfer', '🏦 Transferência Bancária', '🏦 Virement Bancaire'],
+    ['Transferencia Bancaria', 'Bank Transfer', 'Transferência Bancária', 'Virement Bancaire'],
+    ['💵 Efectivo en Caja:', '💵 Cash in Drawer:', '💵 Dinheiro em Caixa:', '💵 Espèces en Caisse :'],
+    ['💵 Efectivo en Caja', '💵 Cash in Drawer', '💵 Dinheiro em Caixa', '💵 Espèces en Caisse'],
+    ['📝 Ventas al Crédito (CxC):', '📝 Credit Sales (AR):', '📝 Vendas a Prazo (AR):', '📝 Ventes à Crédit (Créances) :'],
+    ['📝 Ventas al Crédito (CxC)', '📝 Credit Sales (AR)', '📝 Vendas a Prazo (AR)', '📝 Ventes à Crédit (Créances)'],
+    ['Cambio / Vuelto al Cliente:', 'Change Due to Customer:', 'Troco ao Cliente:', 'Monnaie à Rendre :'],
+    ['Subtotal:', 'Subtotal:', 'Subtotal:', 'Sous-total :'],
+    ['Impuesto (15%):', 'Tax (15%):', 'Imposto (15%):', 'Taxe (15%) :'],
+    ['✅ COBRAR Y EMITIR FACTURA / TICKET', '✅ CHARGE & ISSUE RECEIPT / INVOICE', '✅ COBRAR E EMITIR FATURA / CUPOM', '✅ ENCAISSER & ÉMETTRE FACTURE / TICKET'],
+    ['✅ VENTA REGISTRADA CON ÉXITO', '✅ SALE SUCCESSFULLY RECORDED', '✅ VENDA REGISTRADA COM SUCESSO', '✅ VENTE ENREGISTRÉE AVEC SUCCÈS'],
+    ['Cerrar y Nueva Venta', 'Close & New Sale', 'Fechar e Nova Venda', 'Fermer & Nouvelle Vente'],
+    ['📲 Enviar por WhatsApp', '📲 Send via WhatsApp', '📲 Enviar por WhatsApp', '📲 Envoyer par WhatsApp'],
+    ['+ Agregar', '+ Add', '+ Adicionar', '+ Ajouter'],
+    ['Agregar', 'Add', 'Adicionar', 'Ajouter'],
+    ['+ Stock', '+ Stock', '+ Estoque', '+ Stock'],
+    ['🏷️ Categorías / Conceptos', '🏷️ Categories / Concepts', '🏷️ Categorias / Conceitos', '🏷️ Catégories / Concepts'],
+    ['Categorías / Conceptos de Productos', 'Product Categories & Concepts', 'Categorias e Conceitos de Produtos', 'Catégories & Concepts de Produits'],
+    ['Registra conceptos para clasificar productos y vincular sus proveedores', 'Register categories to classify products and link their suppliers', 'Cadastre categorias para classificar produtos e vincular fornecedores', 'Enregistrez des catégories pour classer les produits et lier leurs fournisseurs'],
+    ['Nueva Categoría o Concepto:', 'New Category or Concept:', 'Nova Categoria ou Conceito:', 'Nouvelle Catégorie ou Concept :'],
+    ['Categorías Registradas:', 'Registered Categories:', 'Categorias Cadastradas:', 'Catégories Enregistrées :'],
+    ['+ Nuevo Producto / Servicio', '+ New Product / Service', '+ Novo Produto / Serviço', '+ Nouveau Produit / Service'],
+    ['Total Productos / SKUs', 'Total Products / SKUs', 'Total de Produtos / SKUs', 'Total Produits / SKUs'],
+    ['Unidades en Almacén', 'Units in Warehouse', 'Unidades em Estoque', 'Unités en Entrepôt'],
+    ['Valor Venta Inventario', 'Inventory Retail Value', 'Valor de Venda do Estoque', 'Valeur Vente du Stock'],
+    ['Valor del Inventario', 'Inventory Value', 'Valor do Estoque', 'Valeur du Stock'],
+    ['Alertas de Stock Bajo', 'Low Stock Alerts', 'Alertas de Estoque Baixo', 'Alertes de Stock Bas'],
+    ['Alerta Mínimo', 'Min Stock Alert', 'Alerta Mínimo', 'Seuil d’Alerte'],
+    ['SKU / Código', 'SKU / Code', 'SKU / Código', 'SKU / Code'],
+    ['Código SKU / Barras', 'SKU / Barcode', 'Código SKU / Barras', 'Code SKU / Code-barres'],
+    ['Producto / Servicio', 'Product / Service', 'Produto / Serviço', 'Produit / Service'],
+    ['Nombre del Producto o Servicio', 'Product or Service Name', 'Nome do Produto ou Serviço', 'Nom du Produit ou Service'],
+    ['Vencimiento', 'Expiration', 'Vencimento', 'Expiration'],
+    ['Fecha de Vencimiento:', 'Expiration Date:', 'Data de Vencimento:', 'Date d’Expiration :'],
+    ['Fecha Vencimiento:', 'Due / Expiry Date:', 'Data de Vencimento:', 'Date d’Échéance :'],
+    ['No Vence (NA)', 'No Expiry (N/A)', 'Sem Validade (N/A)', 'Sans Expiration (N/A)'],
+    ['Costo', 'Cost', 'Custo', 'Coût'],
+    ['Costo Compra ($):', 'Purchase Cost ($):', 'Custo de Compra ($):', 'Coût d’Achat ($) :'],
+    ['Precio Venta', 'Sale Price', 'Preço Venda', 'Prix Vente'],
+    ['Precio Venta Final ($):', 'Final Sale Price ($):', 'Preço Final de Venda ($):', 'Prix de Vente Final ($) :'],
+    ['Óptimo ✅', 'Optimal ✅', 'Ótimo ✅', 'Optimal ✅'],
+    ['Stock Bajo ⚠️', 'Low Stock ⚠️', 'Estoque Baixo ⚠️', 'Stock Bas ⚠️'],
+    ['Stock Bajo', 'Low Stock', 'Estoque Baixo', 'Stock Bas'],
+    ['📥 Ventas en Excel (CSV)', '📥 Sales to Excel (CSV)', '📥 Vendas em Excel (CSV)', '📥 Ventes en Excel (CSV)'],
+    ['📥 Gastos y Compras Excel', '📥 Expenses & Purchases Excel', '📥 Despesas e Compras Excel', '📥 Dépenses & Achats Excel'],
+    ['📊 Corte de Caja Completo (Excel)', '📊 Full Cash Close Report (Excel)', '📊 Fechamento de Caixa Completo (Excel)', '📊 Clôture de Caisse Complète (Excel)'],
+    ['📅 Filtrar por Fecha / Rango:', '📅 Filter by Date / Range:', '📅 Filtrar por Data / Período:', '📅 Filtrer par Date / Période :'],
+    ['📅 Filtrar Dashboard por Fecha / Rango:', '📅 Filter Dashboard by Date / Range:', '📅 Filtrar Dashboard por Data / Período:', '📅 Filtrer le Tableau par Date / Période :'],
+    ['📅 Rango de Fechas:', '📅 Date Range:', '📅 Período de Datas:', '📅 Plage de Dates :'],
+    ['7 Días', '7 Days', '7 Dias', '7 Jours'],
+    ['Últimos 7 Días', 'Last 7 Days', 'Últimos 7 Dias', '7 Derniers Jours'],
+    ['Todo el Historial', 'All History', 'Todo o Histórico', 'Tout l’Historique'],
+    ['Mostrando Todo el Historial', 'Showing All History', 'Exibindo Todo o Histórico', 'Affichage de Tout l’Historique'],
+    ['Mostrando todas las fechas', 'Showing all dates', 'Exibindo todas as datas', 'Affichage de toutes les dates'],
+    ['Todas las fechas', 'All dates', 'Todas as datas', 'Toutes les dates'],
+    ['📊 Todo', '📊 All', '📊 Tudo', '📊 Tout'],
+    ['Todos', 'All', 'Todos', 'Tous'],
+    ['📋 Todas las Categorías', '📋 All Categories', '📋 Todas as Categorias', '📋 Toutes les Catégories'],
+    ['🔍 Buscar folio, cliente o método...', '🔍 Search receipt #, client, or method...', '🔍 Buscar número, cliente ou método...', '🔍 Rechercher n° ticket, client ou méthode...'],
+    ['🔍 Filtrar movimiento...', '🔍 Filter transaction...', '🔍 Filtrar movimento...', '🔍 Filtrer mouvement...'],
+    ['Ventas del Día (Hoy)', 'Today’s Sales', 'Vendas do Dia (Hoje)', 'Ventes du Jour (Aujourd’hui)'],
+    ['Ventas (Rango Filtrado)', 'Sales (Filtered Range)', 'Vendas (Período Filtrado)', 'Ventes (Période Filtrée)'],
+    ['Gastos y Compras (Rango)', 'Expenses & Purchases (Range)', 'Despesas e Compras (Período)', 'Dépenses & Achats (Période)'],
+    ['Gastos Operativos (Rango)', 'Operating Expenses (Range)', 'Despesas Operacionais (Período)', 'Dépenses Opérationnelles (Période)'],
+    ['Compras de Mercancía / Stock', 'Merchandise / Stock Purchases', 'Compras de Mercadoria / Estoque', 'Achats de Marchandises / Stock'],
+    ['Cuentas Cobrar / Pagar', 'Receivables / Payables (AR / AP)', 'Contas a Receber / Pagar', 'Créances / Dettes'],
+    ['Cuentas por Cobrar (CxC Pendiente)', 'Accounts Receivable (Pending AR)', 'Contas a Receber (AR Pendente)', 'Créances Clients (En Attente)'],
+    ['Cuentas por Pagar (CxP Pendiente)', 'Accounts Payable (Pending AP)', 'Contas a Pagar (AP Pendente)', 'Dettes Fournisseurs (En Attente)'],
+    ['Ganancia / Flujo Neto', 'Net Profit / Cash Flow', 'Lucro / Fluxo Líquido', 'Bénéfice / Flux Net'],
+    ['🧾 Facturas y Ventas en el Rango Seleccionado', '🧾 Invoices & Sales in Selected Date Range', '🧾 Faturas e Vendas no Período Selecionado', '🧾 Factures & Ventes sur la Période Sélectionnée'],
+    ['💸 Gastos y Compras Registrados en el Rango del Corte', '💸 Expenses & Purchases Recorded in Close Range', '💸 Despesas e Compras Registradas no Período', '💸 Dépenses & Achats Enregistrés sur la Période'],
+    ['Folio #', 'Receipt #', 'Fólio #', 'N° Ticket'],
+    ['Folio / Fecha', 'Receipt # / Date', 'Fólio / Data', 'N° / Date'],
+    ['Ref / Fecha', 'Ref / Date', 'Ref / Data', 'Réf / Date'],
+    ['Factura / Fecha', 'Invoice / Date', 'Fatura / Data', 'Facture / Date'],
+    ['Cajero / Usuario', 'Cashier / User', 'Caixa / Usuário', 'Caissier / Utilisateur'],
+    ['Cajero / Operador:', 'Cashier / Operator:', 'Caixa / Operador:', 'Caissier / Opérateur :'],
+    ['🧾 Ver', '🧾 View', '🧾 Ver', '🧾 Voir'],
+    ['Ver', 'View', 'Ver', 'Voir'],
+    ['✏️ Editar', '✏️ Edit', '✏️ Editar', '✏️ Modifier'],
+    ['Editar Factura de Venta', 'Edit Sales Invoice', 'Editar Fatura de Venda', 'Modifier la Facture de Vente'],
+    ['Modifica cliente, fecha, método de pago o montos facturados', 'Modify client, date, payment method, or billed amounts', 'Modifique cliente, data, forma de pagamento ou valores', 'Modifiez client, date, mode de paiement ou montants'],
+    ['💾 Guardar Cambios Factura', '💾 Save Invoice Changes', '💾 Salvar Alterações da Fatura', '💾 Enregistrer la Facture'],
+    ['💾 Guardar Cambios', '💾 Save Changes', '💾 Salvar Alterações', '💾 Enregistrer'],
+    ['➕ Registrar Gasto', '➕ Record Expense', '➕ Registrar Despesa', '➕ Enregistrer Dépense'],
+    ['Registrar Gasto', 'Record Expense', 'Registrar Despesa', 'Enregistrer Dépense'],
+    ['Registrar Nuevo Gasto Operativo', 'Record New Operating Expense', 'Registrar Nova Despesa Operacional', 'Enregistrer Nouvelle Dépense Opérationnelle'],
+    ['🛍️ Registrar Compra', '🛍️ Record Purchase', '🛍️ Registrar Compra', '🛍️ Enregistrer Achat'],
+    ['Registrar Compra', 'Record Purchase', 'Registrar Compra', 'Enregistrer Achat'],
+    ['Registrar Compra a Proveedor', 'Record Supplier Purchase', 'Registrar Compra de Fornecedor', 'Enregistrer Achat Fournisseur'],
+    ['📥 + Cuenta por Cobrar', '📥 + Accounts Receivable (AR)', '📥 + Conta a Receber', '📥 + Créance Client'],
+    ['+ Cuenta por Cobrar (Cliente)', '+ Accounts Receivable (Client)', '+ Conta a Receber (Cliente)', '+ Créance Client'],
+    ['📤 + Cuenta por Pagar', '📤 + Accounts Payable (AP)', '📤 + Conta a Pagar', '📤 + Dette Fournisseur'],
+    ['+ Cuenta por Pagar', '+ Accounts Payable (AP)', '+ Conta a Pagar', '+ Dette Fournisseur'],
+    ['+ Nueva Compra', '+ New Purchase', '+ Nova Compra', '+ Nouvel Achat'],
+    ['+ Nueva CxC', '+ New Receivable (AR)', '+ Nova Conta a Receber', '+ Nouvelle Créance'],
+    ['+ Nueva CxP', '+ New Payable (AP)', '+ Nova Conta a Pagar', '+ Nouvelle Dette'],
+    ['📥 Excel Gastos', '📥 Expenses Excel', '📥 Excel Despesas', '📥 Excel Dépenses'],
+    ['📥 Excel Compras', '📥 Purchases Excel', '📥 Excel Compras', '📥 Excel Achats'],
+    ['📥 Excel CxC', '📥 Receivables (AR) Excel', '📥 Excel a Receber', '📥 Excel Créances'],
+    ['📥 Excel CxP', '📥 Payables (AP) Excel', '📥 Excel a Pagar', '📥 Excel Dettes'],
+    ['📥 Excel Ingresos', '📥 Income Excel', '📥 Excel Receitas', '📥 Excel Revenus'],
+    ['Vista General', 'Overview', 'Visão Geral', 'Vue d’Ensemble'],
+    ['💸 Gastos', '💸 Expenses', '💸 Despesas', '💸 Dépenses'],
+    ['🛍️ Compras', '🛍️ Purchases', '🛍️ Compras', '🛍️ Achats'],
+    ['📥 Cuentas por Cobrar', '📥 Accounts Receivable (AR)', '📥 Contas a Receber', '📥 Créances Clients'],
+    ['📤 Cuentas por Pagar', '📤 Accounts Payable (AP)', '📤 Contas a Pagar', '📤 Dettes Fournisseurs'],
+    ['💸 Registro de Gastos Operativos y Caja Chica', '💸 Operating Expenses & Petty Cash Log', '💸 Registro de Despesas Operacionais e Caixa Pequeno', '💸 Registre des Dépenses Opérationnelles & Petite Caisse'],
+    ['🛍️ Compras a Proveedores y Abastecimiento', '🛍️ Supplier Purchases & Replenishment', '🛍️ Compras de Fornecedores e Abastecimento', '🛍️ Achats Fournisseurs & Approvisionnement'],
+    ['📥 Cuentas por Cobrar (Créditos de Clientes - CxC)', '📥 Accounts Receivable (Customer Credit - AR)', '📥 Contas a Receber (Créditos de Clientes)', '📥 Créances Clients (Crédits Clients)'],
+    ['📤 Cuentas por Pagar (Facturas de Proveedores - CxP)', '📤 Accounts Payable (Supplier Invoices - AP)', '📤 Contas a Pagar (Faturas de Fornecedores)', '📤 Dettes Fournisseurs (Factures Fournisseurs)'],
+    ['📥 Exportar Gastos a Excel (.CSV)', '📥 Export Expenses to Excel (.CSV)', '📥 Exportar Despesas para Excel (.CSV)', '📥 Exporter Dépenses vers Excel (.CSV)'],
+    ['📥 Exportar Compras a Excel (.CSV)', '📥 Export Purchases to Excel (.CSV)', '📥 Exportar Compras para Excel (.CSV)', '📥 Exporter Achats vers Excel (.CSV)'],
+    ['📥 Exportar CxC a Excel (.CSV)', '📥 Export AR to Excel (.CSV)', '📥 Exportar Contas a Receber (.CSV)', '📥 Exporter Créances vers Excel (.CSV)'],
+    ['📥 Exportar CxP a Excel (.CSV)', '📥 Export AP to Excel (.CSV)', '📥 Exportar Contas a Pagar (.CSV)', '📥 Exporter Dettes vers Excel (.CSV)'],
+    ['Concepto del Gasto', 'Expense Description', 'Descrição da Despesa', 'Description de la Dépense'],
+    ['Concepto / Proveedor', 'Concept / Supplier', 'Conceito / Fornecedor', 'Concept / Fournisseur'],
+    ['Concepto / Categoría', 'Concept / Category', 'Conceito / Categoria', 'Concept / Catégorie'],
+    ['Proveedor Asignado', 'Assigned Supplier', 'Fornecedor Atribuído', 'Fournisseur Assigné'],
+    ['Autorizado por', 'Authorized By', 'Autorizado por', 'Autorisé par'],
+    ['Autorizado por:', 'Authorized By:', 'Autorizado por:', 'Autorisé par :'],
+    ['Responsable', 'Responsible', 'Responsável', 'Responsable'],
+    ['Monto', 'Amount', 'Valor', 'Montant'],
+    ['Monto ($):', 'Amount ($):', 'Valor ($):', 'Montant ($) :'],
+    ['Monto Total ($):', 'Total Amount ($):', 'Valor Total ($):', 'Montant Total ($) :'],
+    ['Monto Total ($)', 'Total Amount ($)', 'Valor Total ($)', 'Montant Total ($)'],
+    ['Monto Total Compra ($):', 'Total Purchase Amount ($):', 'Valor Total da Compra ($):', 'Montant Total d’Achat ($) :'],
+    ['Acción', 'Action', 'Ação', 'Action'],
+    ['Productos / Detalle', 'Products / Detail', 'Produtos / Detalhe', 'Produits / Détail'],
+    ['Total Compra', 'Total Purchase', 'Total da Compra', 'Total Achat'],
+    ['Cliente & Contacto', 'Client & Contact', 'Cliente e Contato', 'Client & Contact'],
+    ['Abonado', 'Paid', 'Pago', 'Payé'],
+    ['Saldo por Pagar', 'Balance to Pay', 'Saldo a Pagar', 'Solde à Payer'],
+    ['Saldo Pendiente CxP', 'Pending AP Balance', 'Saldo Pendente a Pagar', 'Solde Fournisseurs Dû'],
+    ['💵 Cobrar', '💵 Collect', '💵 Receber', '💵 Encaisser'],
+    ['💳 Pagar', '💳 Pay', '💳 Pagar', '💳 Payer'],
+    ['💵 Abonar', '💵 Add Payment', '💵 Abonar', '💵 Verser Acompte'],
+    ['💳 Abonar', '💳 Add Payment', '💳 Abonar', '💳 Verser Acompte'],
+    ['Pagado', 'Paid', 'Pago', 'Payé'],
+    ['PAGADO', 'PAID', 'PAGO', 'PAYÉ'],
+    ['Pendiente', 'Pending', 'Pendente', 'En Attente'],
+    ['PENDIENTE', 'PENDING', 'PENDENTE', 'EN ATTENTE'],
+    ['Por Pagar', 'To Pay', 'A Pagar', 'À Payer'],
+    ['Abono Parcial', 'Partial Payment', 'Pagamento Parcial', 'Paiement Partiel'],
+    ['🔍 Buscar proveedor, RUC o categoría...', '🔍 Search supplier, Tax ID, or category...', '🔍 Buscar fornecedor, CNPJ ou categoria...', '🔍 Rechercher fournisseur, SIRET ou catégorie...'],
+    ['🔍 Filtrar proveedor o RUC...', '🔍 Filter supplier or Tax ID...', '🔍 Filtrar fornecedor ou CNPJ...', '🔍 Filtrer fournisseur ou SIRET...'],
+    ['🔍 Buscar en lista de proveedores...', '🔍 Search suppliers list...', '🔍 Buscar na lista de fornecedores...', '🔍 Rechercher dans la liste des fournisseurs...'],
+    ['🏢 + Registrar Proveedor', '🏢 + Register Supplier', '🏢 + Cadastrar Fornecedor', '🏢 + Ajouter Fournisseur'],
+    ['+ Nuevo Proveedor', '+ New Supplier', '+ Novo Fornecedor', '+ Nouveau Fournisseur'],
+    ['+ Registrar Nuevo Proveedor', '+ Register New Supplier', '+ Cadastrar Novo Fornecedor', '+ Enregistrer Nouveau Fournisseur'],
+    ['🏢 Registrar Proveedor Comercial', '🏢 Register Commercial Supplier', '🏢 Cadastrar Fornecedor Comercial', '🏢 Enregistrer Fournisseur Commercial'],
+    ['Registrar Proveedor Comercial', 'Register Commercial Supplier', 'Cadastrar Fornecedor Comercial', 'Enregistrer Fournisseur Commercial'],
+    ['✏️ Editar Proveedor Comercial', '✏️ Edit Commercial Supplier', '✏️ Editar Fornecedor Comercial', '✏️ Modifier Fournisseur Commercial'],
+    ['Proveedores Registrados', 'Registered Suppliers', 'Fornecedores Cadastrados', 'Fournisseurs Enregistrés'],
+    ['Categorías Abastecidas', 'Supplied Categories', 'Categorias Abastecidas', 'Catégories Fournies'],
+    ['Compras Realizadas', 'Completed Purchases', 'Compras Realizadas', 'Achats Réalisés'],
+    ['Empresa / Proveedor', 'Company / Supplier', 'Empresa / Fornecedor', 'Entreprise / Fournisseur'],
+    ['Nombre de la Empresa / Proveedor:', 'Company / Supplier Name:', 'Nome da Empresa / Fornecedor:', 'Nom de l’Entreprise / Fournisseur :'],
+    ['Categoría Asignada', 'Assigned Category', 'Categoria Atribuída', 'Catégorie Assignée'],
+    ['Categoría Asignada:', 'Assigned Category:', 'Categoria Atribuída:', 'Catégorie Assignée :'],
+    ['RUC / NIT Fiscal', 'Tax ID / EIN', 'CNPJ / NIF Fiscal', 'SIRET / N° TVA'],
+    ['RUC / NIT / RFC Fiscal', 'Tax ID / EIN / VAT', 'CNPJ / CPF / NIF Fiscal', 'SIRET / N° TVA Fiscal'],
+    ['RUC / NIT / ID Fiscal:', 'Tax ID / EIN / VAT:', 'CNPJ / NIF Fiscal:', 'SIRET / N° TVA :'],
+    ['Teléfono / WhatsApp', 'Phone / WhatsApp', 'Telefone / WhatsApp', 'Téléphone / WhatsApp'],
+    ['Teléfono / WhatsApp:', 'Phone / WhatsApp:', 'Telefone / WhatsApp:', 'Téléphone / WhatsApp :'],
+    ['WhatsApp / Teléfono', 'WhatsApp / Phone', 'WhatsApp / Telefone', 'WhatsApp / Téléphone'],
+    ['Ejecutivo / Contacto', 'Account Executive / Contact', 'Executivo / Contato', 'Responsable / Contact'],
+    ['Ejecutivo / Contacto:', 'Account Executive / Contact:', 'Executivo / Contato:', 'Responsable / Contact :'],
+    ['Usuarios Activos: 4 / 4 (Límite de Licencia)', 'Active Users: 4 / 4 (License Limit)', 'Usuários Ativos: 4 / 4 (Limite da Licença)', 'Utilisateurs Actifs : 4 / 4 (Limite de Licence)'],
+    ['Usuarios Activos: 4 / 4', 'Active Users: 4 / 4', 'Usuários Ativos: 4 / 4', 'Utilisateurs Actifs : 4 / 4'],
+    ['El Usuario Principal (Master) puede otorgar acceso hasta a', 'The Master Admin User can grant access to up to', 'O Usuário Principal (Master) pode conceder acesso para até', 'L’Utilisateur Principal (Master) peut accorder l’accès jusqu’à'],
+    ['3 usuarios adicionales', '3 additional users', '3 usuários adicionais', '3 utilisateurs supplémentaires'],
+    ['con permisos específicos según su cargo.', 'with role-specific permissions.', 'com permissões específicas por função.', 'avec des permissions spécifiques selon leur rôle.'],
+    ['👑 USUARIO PRINCIPAL (PROPIETARIO)', '👑 MASTER USER (OWNER)', '👑 USUÁRIO PRINCIPAL (PROPRIETÁRIO)', '👑 UTILISATEUR PRINCIPAL (PROPRIÉTAIRE)'],
+    ['👑 USUARIO PRINCIPAL (DIRECTOR)', '👑 MASTER USER (DIRECTOR)', '👑 USUÁRIO PRINCIPAL (DIRETOR)', '👑 UTILISATEUR PRINCIPAL (DIRECTEUR)'],
+    ['Siempre Activo', 'Always Active', 'Sempre Ativo', 'Toujours Actif'],
+    ['Habilitado', 'Enabled', 'Habilitado', 'Activé'],
+    ['Activo', 'Active', 'Ativo', 'Actif'],
+    ['Nombre del Usuario', 'User Name', 'Nome do Usuário', 'Nom de l’Utilisateur'],
+    ['Rol Asignado', 'Assigned Role', 'Perfil Atribuído', 'Rôle Assigné'],
+    ['Rol y Permisos', 'Role & Permissions', 'Perfil e Permissões', 'Rôle & Permissions'],
+    ['PIN de Acceso', 'Access PIN', 'PIN de Acesso', 'Code PIN d’Accès'],
+    ['PIN Acceso', 'Access PIN', 'PIN de Acesso', 'Code PIN'],
+    ['ADMIN (Control Total)', 'ADMIN (Full Access)', 'ADMIN (Controle Total)', 'ADMIN (Contrôle Total)'],
+    ['CAJERO (Solo Ventas POS)', 'CASHIER (POS Sales Only)', 'CAIXA (Apenas Vendas PDV)', 'CAISSIER (Ventes PDV Uniquement)'],
+    ['ALMACÉN (Inventario & Proveedores)', 'WAREHOUSE (Inventory & Suppliers)', 'ESTOQUE (Inventário e Fornecedores)', 'ENTREPÔT (Stock & Fournisseurs)'],
+    ['INVENTARIO (Solo Stock)', 'INVENTORY (Stock Only)', 'ESTOQUE (Apenas Estoque)', 'INVENTAIRE (Stock Uniquement)'],
+    ['SUPERVISOR (POS + Inventario + Cortes)', 'SUPERVISOR (POS + Inventory + Cash Close)', 'SUPERVISOR (PDV + Estoque + Fechamento)', 'SUPERVISEUR (PDV + Stock + Clôture)'],
+    ['SUPERVISOR (POS + Stock)', 'SUPERVISOR (POS + Stock)', 'SUPERVISOR (PDV + Estoque)', 'SUPERVISEUR (PDV + Stock)'],
+    ['Administrador Principal', 'Master Administrator', 'Administrador Principal', 'Administrateur Principal'],
+    ['Administrador Principal (ADMIN)', 'Master Administrator (ADMIN)', 'Administrador Principal (ADMIN)', 'Administrateur Principal (ADMIN)'],
+    ['Admin Principal', 'Master Admin', 'Admin Principal', 'Admin Principal'],
+    ['Cajero Turno 1', 'Shift 1 Cashier', 'Caixa Turno 1', 'Caissier Équipe 1'],
+    ['Cajero Turno 1 (CAJERO)', 'Shift 1 Cashier (CASHIER)', 'Caixa Turno 1 (CAIXA)', 'Caissier Équipe 1 (CAISSIER)'],
+    ['Encargado Almacén', 'Warehouse Manager', 'Encarregado de Estoque', 'Responsable Entrepôt'],
+    ['Encargado Almacén (INVENTARIO)', 'Warehouse Manager (INVENTORY)', 'Encarregado de Estoque (ESTOQUE)', 'Responsable Entrepôt (INVENTAIRE)'],
+    ['Supervisor General', 'General Supervisor', 'Supervisor Geral', 'Superviseur Général'],
+    ['Supervisor General (SUPERVISOR)', 'General Supervisor (SUPERVISOR)', 'Supervisor Geral (SUPERVISOR)', 'Superviseur Général (SUPERVISEUR)'],
+    ['Restaurar icono original', 'Restore default icon', 'Restaurar ícone original', 'Restaurer l’icône par défaut'],
+    ['Quitar logo', 'Remove logo', 'Remover logo', 'Supprimer le logo'],
+    ['🛍️ Tienda / Minimarket / Retail', '🛍️ Retail Store / Minimarket', '🛍️ Loja / Minimercado / Varejo', '🛍️ Boutique / Supérette / Détail'],
+    ['💊 Farmacia / Droguería', '💊 Pharmacy / Drugstore', '💊 Farmácia / Drogaria', '💊 Pharmacie / Parapharmacie'],
+    ['🍔 Restaurante / Cafetería / Bar', '🍔 Restaurant / Cafe / Bar', '🍔 Restaurante / Cafeteria / Bar', '🍔 Restaurant / Café / Bar'],
+    ['💈 Barbería / Salón de Belleza', '💈 Barbershop / Beauty Salon', '💈 Barbearia / Salão de Beleza', '💈 Barbier / Salon de Beauté'],
+    ['⚡ Servicios & Suministros', '⚡ Services & Supplies', '⚡ Serviços e Suprimentos', '⚡ Services & Fournitures'],
+    ['Tienda / Retail', 'Retail Store', 'Loja / Varejo', 'Boutique / Détail'],
+    ['Tienda / Retail · Licencia 4 Usuarios', 'Retail Store · 4-User License', 'Loja / Varejo · Licença 4 Usuários', 'Boutique / Détail · Licence 4 Utilisateurs'],
+    ['Moneda del Sistema (Global — USD Predeterminado)', 'System Currency (Global — USD Default)', 'Moeda do Sistema (Global — USD Padrão)', 'Devise du Système (Global — USD par Défaut)'],
+    ['💵 Moneda del Sistema (USD Predeterminado)', '💵 System Currency (USD Default)', '💵 Moeda do Sistema (USD Padrão)', '💵 Devise du Système (USD par Défaut)'],
+    ['Moneda del Sistema (Global — Predeterminado USD)', 'System Currency (Global — USD Default)', 'Moeda do Sistema (Global — USD Padrão)', 'Devise du Système (Global — USD par Défaut)'],
+    ['Moneda Principal del Sistema (Predeterminado USD)', 'Primary System Currency (USD Default)', 'Moeda Principal do Sistema (USD Padrão)', 'Devise Principale du Système (USD par Défaut)'],
+    ['$ USD — Dólar Estadounidense (Predeterminado)', '$ USD — US Dollar (Default)', '$ USD — Dólar Americano (Padrão)', '$ USD — Dollar Américain (Par défaut)'],
+    ['🌎 País del Negocio', '🌎 Business Country', '🌎 País do Negócio', '🌎 Pays de l’Entreprise'],
+    ['🌎 País de la Clínica', '🌎 Clinic Country', '🌎 País da Clínica', '🌎 Pays de la Clinique'],
+    ['🌎 País de la Empresa', '🌎 Company Country', '🌎 País da Empresa', '🌎 Pays de l’Entreprise'],
+    ['🏙️ Ciudad / Región', '🏙️ City / Region', '🏙️ Cidade / Região', '🏙️ Ville / Région'],
+    ['⏰ Zona Horaria (Fecha & Hora)', '⏰ Timezone (Date & Time)', '⏰ Fuso Horário (Data e Hora)', '⏰ Fuseau Horaire (Date & Heure)'],
+    ['⏰ Zona Horaria (Citas & Finanzas)', '⏰ Timezone (Appointments & Finance)', '⏰ Fuso Horário (Consultas e Finanças)', '⏰ Fuseau Horaire (Rendez-vous & Finances)'],
+    ['⏰ Zona Horaria (Fecha & Leads)', '⏰ Timezone (Date & Leads)', '⏰ Fuso Horário (Data e Leads)', '⏰ Fuseau Horaire (Date & Prospects)'],
+    ['% Impuesto (IVA / ISV / IGV)', '% Tax (VAT / Sales Tax)', '% Imposto (ICMS / IVA)', '% Taxe (TVA)'],
+    ['Mensaje al Pie del Ticket / Factura', 'Receipt / Invoice Footer Message', 'Mensagem de Rodapé do Cupom / Fatura', 'Message de Pied de Ticket / Facture'],
+    ['Copia de Seguridad Local (Offline Database)', 'Local Database Backup (Offline JSON)', 'Backup Local do Banco de Dados (JSON)', 'Sauvegarde Locale de la Base (JSON)'],
+    ['Descarga o restaura todos tus productos, ventas y configuraciones en un archivo seguro.', 'Download or restore all your products, sales, and settings in a secure backup file.', 'Baixe ou restaure todos os seus produtos, vendas e configurações em um arquivo seguro.', 'Téléchargez ou restaurez tous vos produits, ventes et paramètres dans un fichier sécurisé.'],
+    ['⬇️ Exportar Respaldo (.JSON)', '⬇️ Export Backup (.JSON)', '⬇️ Exportar Backup (.JSON)', '⬇️ Exporter Sauvegarde (.JSON)'],
+    ['⬆️ Restaurar Respaldo', '⬆️ Restore Backup', '⬆️ Restaurar Backup', '⬆️ Restaurer Sauvegarde'],
+    ['✓ Guardado automático', '✓ Auto-saved', '✓ Salvo automaticamente', '✓ Enregistrement automatique'],
+    ['Bebidas', 'Beverages', 'Bebidas', 'Boissons'],
+    ['Alimentos', 'Food & Meals', 'Alimentos', 'Alimentation'],
+    ['Servicios', 'Services', 'Serviços', 'Services'],
+    ['Salud & Cuidado', 'Health & Personal Care', 'Saúde e Cuidados', 'Santé & Soins'],
+    ['Tecnología', 'Technology', 'Tecnologia', 'Technologie'],
+    ['Tienda / Ropa', 'Apparel & Retail', 'Moda e Varejo', 'Vêtements & Détail'],
+    ['Insumos', 'Supplies', 'Insumos', 'Fournitures'],
+    ['Servicios Básicos', 'Utilities', 'Serviços Básicos', 'Services Publics'],
+    ['Servicios (Luz/Agua/Internet)', 'Utilities (Power/Water/Internet)', 'Serviços (Luz/Água/Internet)', 'Services (Électricité/Eau/Internet)'],
+    ['Alquiler / Local', 'Rent / Premises', 'Aluguel / Imóvel', 'Loyer / Local'],
+    ['Nómina / Comisiones', 'Payroll / Commissions', 'Folha / Comissões', 'Paie / Commissions'],
+    ['Nómina / Personal', 'Payroll / Staff', 'Folha / Pessoal', 'Paie / Personnel'],
+    ['Caja Chica', 'Petty Cash', 'Caixa Pequeno', 'Petite Caisse'],
+    ['Caja Chica / Servicios', 'Petty Cash / Utilities', 'Caixa Pequeno / Serviços', 'Petite Caisse / Services'],
+    ['Mercancía / Proveedores', 'Merchandise / Suppliers', 'Mercadorias / Fornecedores', 'Marchandises / Fournisseurs'],
+    ['📦 Mercancía / Inventario General', '📦 Merchandise / General Inventory', '📦 Mercadoria / Estoque Geral', '📦 Marchandise / Stock Général'],
+    ['🧴 Insumos & Empaques', '🧴 Supplies & Packaging', '🧴 Insumos e Embalagens', '🧴 Fournitures & Emballages'],
+    ['Insumos & Operación', 'Supplies & Operations', 'Insumos e Operação', 'Fournitures & Opérations'],
+    ['Perecederos / Alimentos / Farmacia', 'Perishables / Food / Pharmacy', 'Perecíveis / Alimentos / Farmácia', 'Périssables / Alimentation / Pharmacie'],
+    ['Perecederos', 'Perishables', 'Perecíveis', 'Périssables'],
+    ['Farmacia', 'Pharmacy', 'Farmácia', 'Pharmacie'],
+    ['Entrar al Sistema →', 'Sign In to System →', 'Entrar no Sistema →', 'Accéder au Système →'],
+    ['Acceder a la Suite →', 'Sign In to Suite →', 'Acessar a Suíte →', 'Accéder à la Suite →'],
+    ['Entrar al CRM →', 'Sign In to CRM →', 'Entrar no CRM →', 'Accéder au CRM →'],
+    ['Ingresa tu PIN (Ej: 1234)', 'Enter your PIN (Ex: 1234)', 'Digite seu PIN (Ex: 1234)', 'Saisissez votre PIN (Ex : 1234)'],
+    ['+ Agendar Nueva Cita / Reserva', '+ Schedule New Appointment', '+ Agendar Nova Consulta', '+ Planifier Nouveau Rendez-vous'],
+    ['+ Nueva Consulta', '+ New Consultation', '+ Nova Consulta', '+ Nouvelle Consultation'],
+    ['+ Nuevo Expediente', '+ New Medical Record', '+ Novo Prontuário', '+ Nouveau Dossier Patient'],
+    ['🏥 + Registrar Proveedor Médico', '🏥 + Register Medical Supplier', '🏥 + Cadastrar Fornecedor Médico', '🏥 + Ajouter Fournisseur Médical'],
+    ['+ Nuevo Proveedor Médico', '+ New Medical Supplier', '+ Novo Fornecedor Médico', '+ Nouveau Fournisseur Médical'],
+    ['➕ Registrar Ingreso Clínico', '➕ Record Clinical Income', '➕ Registrar Receita Clínica', '➕ Enregistrer Revenu Clinique'],
+    ['➕ Registrar Ingreso Clínico (Consulta / Procedimiento)', '➕ Record Clinical Income (Consultation / Procedure)', '➕ Registrar Receita Clínica (Consulta / Procedimento)', '➕ Enregistrer Revenu Clinique (Consultation / Acte)'],
+    ['💸 Registrar Gasto / Compra Insumos', '💸 Record Expense / Supplies Purchase', '💸 Registrar Despesa / Compra de Insumos', '💸 Enregistrer Dépense / Achat Fournitures'],
+    ['💸 Registrar Gasto / Compra de Insumos Clínicos', '💸 Record Clinical Supplies Expense / Purchase', '💸 Registrar Despesa / Compra de Insumos Clínicos', '💸 Enregistrer Dépense / Achat Médical'],
+    ['📥 Descargar Agenda Excel', '📥 Download Schedule Excel', '📥 Baixar Agenda Excel', '📥 Télécharger l’Agenda Excel'],
+    ['📊 Reporte Ingresos/Gastos Excel', '📊 Income/Expenses Excel Report', '📊 Relatório Receitas/Despesas Excel', '📊 Rapport Revenus/Dépenses Excel'],
+    ['Citas en Rango', 'Appointments in Range', 'Consultas no Período', 'Rendez-vous sur la Période'],
+    ['Citas Confirmadas', 'Confirmed Appointments', 'Consultas Confirmadas', 'Rendez-vous Confirmés'],
+    ['En Sala / Pendientes', 'In Waiting Room / Pending', 'Na Sala / Pendentes', 'En Salle d’Attente / En Attente'],
+    ['Recordatorios Enviados', 'Reminders Sent', 'Lembretes Enviados', 'Rappels Envoyés'],
+    ['Recordatorios (WA/SMS/Mail)', 'Reminders (WA/SMS/Email)', 'Lembretes (WA/SMS/E-mail)', 'Rappels (WA/SMS/E-mail)'],
+    ['Ingresos Clínicos (Rango)', 'Clinical Revenue (Range)', 'Receitas Clínicas (Período)', 'Revenus Cliniques (Période)'],
+    ['Gastos (Insumos, Lab, Operación)', 'Expenses (Supplies, Lab, Ops)', 'Despesas (Insumos, Lab, Operação)', 'Dépenses (Fournitures, Labo, Opérations)'],
+    ['Gastos / Balance Neto', 'Expenses / Net Balance', 'Despesas / Balanço Líquido', 'Dépenses / Solde Net'],
+    ['Cuentas Pendientes (CxC / CxP)', 'Pending Accounts (AR / AP)', 'Contas Pendentes (AR / AP)', 'Comptes en Attente (Créances / Dettes)'],
+    ['Utilidad Neta de la Clínica', 'Clinic Net Profit', 'Lucro Líquido da Clínica', 'Bénéfice Net de la Clinique'],
+    ['Ingresos − Gastos', 'Income − Expenses', 'Receitas − Despesas', 'Revenus − Dépenses'],
+    ['Ingresos - Gastos', 'Income - Expenses', 'Receitas - Despesas', 'Revenus - Dépenses'],
+    ['Agenda, Citas & Reservas', 'Appointments & Bookings Schedule', 'Agenda, Consultas e Reservas', 'Agenda, Rendez-vous & Réservations'],
+    ['Paciente / Cliente', 'Patient / Client', 'Paciente / Cliente', 'Patient / Client'],
+    ['Especialidad / Servicio', 'Specialty / Service', 'Especialidade / Serviço', 'Spécialité / Service'],
+    ['Profesional', 'Practitioner', 'Profissional', 'Praticien'],
+    ['Profesional Asignado', 'Assigned Practitioner', 'Profissional Atribuído', 'Praticien Assigné'],
+    ['Motivo de la Cita / Observación', 'Appointment Reason / Notes', 'Motivo da Consulta / Observação', 'Motif du Rendez-vous / Note'],
+    ['Estado Cita', 'Status', 'Status', 'Statut'],
+    ['Recordatorio', 'Reminder', 'Lembrete', 'Rappel'],
+    ['Confirmada ✅', 'Confirmed ✅', 'Confirmada ✅', 'Confirmé ✅'],
+    ['En Sala ⏳', 'In Waiting Room ⏳', 'Na Sala ⏳', 'En Salle ⏳'],
+    ['Atendida 🩺', 'Completed 🩺', 'Atendida 🩺', 'Terminé 🩺'],
+    ['Agendada', 'Scheduled', 'Agendada', 'Planifié'],
+    ['✓ Enviado', '✓ Sent', '✓ Enviado', '✓ Envoyé'],
+    ['📲 Recordar', '📲 Remind', '📲 Lembrar', '📲 Rappeler'],
+    ['🩺 Pasar a Consulta', '🩺 Start Consultation', '🩺 Iniciar Consulta', '🩺 Passer en Consultation'],
+    ['Plantilla Inteligente de Recordatorio', 'Smart Reminder Template', 'Modelo Inteligente de Lembrete', 'Modèle Intelligent de Rappel'],
+    ['REDUCCIÓN DEL 90% DE AUSENTISMO', '90% NO-SHOW REDUCTION', 'REDUÇÃO DE 90% NAS FALTAS', 'RÉDUCTION DE 90 % DES ABSENCES'],
+    ['Variables: {paciente}, {fecha}, {hora}, {especialidad}, {clinica}', 'Variables: {paciente}, {fecha}, {hora}, {especialidad}, {clinica}', 'Variáveis: {paciente}, {fecha}, {hora}, {especialidad}, {clinica}', 'Variables : {paciente}, {fecha}, {hora}, {especialidad}, {clinica}'],
+    ['📲 WhatsApp', '📲 WhatsApp', '📲 WhatsApp', '📲 WhatsApp'],
+    ['💬 SMS', '💬 SMS', '💬 SMS', '💬 SMS'],
+    ['✉️ Correo', '✉️ Email', '✉️ E-mail', '✉️ E-mail'],
+    ['💰 Ver Módulo de Finanzas Clínicas (Ingresos y Gastos) →', '💰 View Clinical Finance Module (Income & Expenses) →', '💰 Ver Módulo de Finanças Clínicas (Receitas e Despesas) →', '💰 Voir le Module Finances Cliniques (Revenus & Dépenses) →'],
+    ['🔍 Buscar expediente por nombre, DNI o teléfono...', '🔍 Search patient record by name, ID, or phone...', '🔍 Buscar prontuário por nome, CPF ou telefone...', '🔍 Rechercher dossier par nom, ID ou téléphone...'],
+    ['📄 Ver Historial / Receta', '📄 View History / Prescription', '📄 Ver Histórico / Receita', '📄 Voir Historique / Ordonnance'],
+    ['Alergias / Alertas:', 'Allergies / Alerts:', 'Alergias / Alertas:', 'Allergies / Alertes :'],
+    ['Alergias / Alertas Médicas o Notas Importantes', 'Medical Allergies / Alerts or Important Notes', 'Alergias / Alertas Médicos ou Notas Importantes', 'Allergies / Alertes Médicales ou Notes Importantes'],
+    ['Ninguna conocida', 'None known', 'Nenhuma conhecida', 'Aucune connue'],
+    ['Seleccionar Paciente / Expediente', 'Select Patient / Medical Record', 'Selecionar Paciente / Prontuário', 'Sélectionner Patient / Dossier'],
+    ['Categoría / Especialidad', 'Category / Specialty', 'Categoria / Especialidade', 'Catégorie / Spécialité'],
+    ['Presión Arterial / FC / Temp', 'Blood Pressure / HR / Temp', 'Pressão Arterial / FC / Temp', 'Tension Artérielle / FC / Temp'],
+    ['Datos Específicos de Especialidad', 'Specialty-Specific Clinical Data', 'Dados Específicos da Especialidade', 'Données Spécifiques à la Spécialité'],
+    ['Motivo de Consulta, Evolución y Examen Físico', 'Chief Complaint, Progress & Physical Exam', 'Motivo da Consulta, Evolução e Exame Físico', 'Motif de Consultation, Évolution & Examen Clinique'],
+    ['Diagnóstico (CIE-10) / Evaluación Técnica', 'Diagnosis (ICD-10) / Technical Assessment', 'Diagnóstico (CID-10) / Avaliação Técnica', 'Diagnostic (CIM-10) / Évaluation Technique'],
+    ['Rp / Receta Médica, Indicaciones y Tratamiento (Aparecerá en la Receta Imprimible)', 'Rx / Prescription, Instructions & Treatment (Appears on Printable Prescription)', 'Rx / Receita Médica, Indicações e Tratamento (Aparecerá na Receita Imprimível)', 'Ordonnance Médicale, Indications & Traitement (Apparaît sur l’Ordonnance Imprimable)'],
+    ['🖨️ Guardar en Expediente y Generar Receta Imprimible', '🖨️ Save to Record & Generate Printable Prescription', '🖨️ Salvar no Prontuário e Gerar Receita Imprimível', '🖨️ Enregistrer au Dossier & Générer l’Ordonnance'],
+    ['🩺 DOCUMENTO CLÍNICO / RECETA OFICIAL', '🩺 CLINICAL DOCUMENT / OFFICIAL PRESCRIPTION', '🩺 DOCUMENTO CLÍNICO / RECEITA OFICIAL', '🩺 DOCUMENT CLINIQUE / ORDONNANCE OFFICIELLE'],
+    ['📋 Historial de Ingresos, Gastos y Cuentas por Fecha', '📋 Income, Expenses & Accounts History by Date', '📋 Histórico de Receitas, Despesas e Contas por Data', '📋 Historique des Revenus, Dépenses & Comptes par Date'],
+    ['Todos los Movimientos', 'All Transactions', 'Todos os Movimentos', 'Tous les Mouvements'],
+    ['Solo Ingresos (Consultas/Tratamientos)', 'Income Only (Consultations/Treatments)', 'Apenas Receitas (Consultas/Tratamentos)', 'Revenus Uniquement (Consultations/Soins)'],
+    ['Solo Gastos (Insumos/Laboratorio/Operación)', 'Expenses Only (Supplies/Lab/Ops)', 'Apenas Despesas (Insumos/Laboratório/Operação)', 'Dépenses Uniquement (Fournitures/Labo/Opérations)'],
+    ['Cuentas por Cobrar (Pacientes/Seguros)', 'Accounts Receivable (Patients/Insurance)', 'Contas a Receber (Pacientes/Seguros)', 'Créances Clients (Patients/Assurances)'],
+    ['Cuentas por Pagar (Proveedores/Laboratorios)', 'Accounts Payable (Suppliers/Labs)', 'Contas a Pagar (Fornecedores/Laboratórios)', 'Dettes Fournisseurs (Fournisseurs/Labos)'],
+    ['Concepto / Tratamiento / Insumo', 'Concept / Treatment / Supply', 'Conceito / Tratamento / Insumo', 'Concept / Traitement / Fourniture'],
+    ['Paciente / Proveedor', 'Patient / Supplier', 'Paciente / Fornecedor', 'Patient / Fournisseur'],
+    ['Categoría / Giro Clínico', 'Category / Clinical Area', 'Categoria / Área Clínica', 'Catégorie / Secteur Clinique'],
+    ['Método / Estado', 'Method / Status', 'Método / Status', 'Méthode / Statut'],
+    ['Monto / Saldo', 'Amount / Balance', 'Valor / Saldo', 'Montant / Solde'],
+    ['INGRESO', 'INCOME', 'RECEITA', 'REVENU'],
+    ['GASTO', 'EXPENSE', 'DESPESA', 'DÉPENSE'],
+    ['🏥 Directorio de Proveedores Médicos, Laboratorios e Insumos', '🏥 Medical Suppliers, Labs & Supplies Directory', '🏥 Diretório de Fornecedores Médicos, Laboratórios e Insumos', '🏥 Annuaire des Fournisseurs Médicaux, Laboratoires & Fournitures'],
+    ['Proveedores asignados por categoría clínica para selección rápida en Gastos, Compras y Cuentas por Pagar.', 'Suppliers assigned by clinical category for quick selection in Expenses, Purchases, and Accounts Payable.', 'Fornecedores atribuídos por categoria clínica para seleção rápida em Despesas, Compras e Contas a Pagar.', 'Fournisseurs classés par catégorie clinique pour sélection rapide dans Dépenses, Achats et Dettes.'],
+    ['🔍 Buscar laboratorio, distribuidora o rubro...', '🔍 Search lab, distributor, or category...', '🔍 Buscar laboratório, distribuidora ou categoria...', '🔍 Rechercher laboratoire, distributeur ou catégorie...'],
+    ['Proveedor Médico / Laboratorio', 'Medical Supplier / Lab', 'Fornecedor Médico / Laboratório', 'Fournisseur Médical / Laboratoire'],
+    ['Categoría Clínica Asignada', 'Assigned Clinical Category', 'Categoria Clínica Atribuída', 'Catégorie Clinique Assignée'],
+    ['RUC / Registro Sanitario', 'Tax ID / Health License', 'CNPJ / Registro Sanitário', 'SIRET / Agrément Sanitaire'],
+    ['Visitador Médico / Contacto', 'Medical Rep / Contact', 'Representante Médico / Contato', 'Visiteur Médical / Contact'],
+    ['Control de Accesos (1 Principal + 3 Secundarios)', 'Access Control (1 Master + 3 Secondary Users)', 'Controle de Acesso (1 Principal + 3 Secundários)', 'Contrôle d’Accès (1 Principal + 3 Secondaires)'],
+    ['Nombre / Especialista', 'Name / Specialist', 'Nome / Especialista', 'Nom / Spécialiste'],
+    ['ADMIN (Director Total)', 'ADMIN (Medical Director - Full Access)', 'ADMIN (Diretor Médico - Controle Total)', 'ADMIN (Directeur Médical - Accès Total)'],
+    ['DOCTOR / ESPECIALISTA', 'DOCTOR / SPECIALIST', 'MÉDICO / ESPECIALISTA', 'MÉDECIN / SPÉCIALISTE'],
+    ['RECEPCIÓN & CITAS', 'FRONT-DESK & APPOINTMENTS', 'RECEPÇÃO E AGENDAMENTO', 'RÉCEPTION & RENDEZ-VOUS'],
+    ['ENFERMERÍA / ASISTENTE', 'NURSING / MEDICAL ASSISTANT', 'ENFERMAGEM / ASSISTENTE', 'SOINS INFIRMIERS / ASSISTANT'],
+    ['🏥 Centro Médico Multiespecialidad', '🏥 Multi-Specialty Medical Center', '🏥 Centro Médico Multiespecialidade', '🏥 Centre Médical Multispécialité'],
+    ['Centro Médico Multiespecialidad', 'Multi-Specialty Medical Center', 'Centro Médico Multiespecialidade', 'Centre Médical Multispécialité'],
+    ['Centro Médico Multiespecialidad · Licencia 4 Usuarios', 'Multi-Specialty Medical Center · 4-User License', 'Centro Médico Multiespecialidade · Licença 4 Usuários', 'Centre Médical Multispécialité · Licence 4 Utilisateurs'],
+    ['🦷 Clínica Dental / Odontología', '🦷 Dental Clinic / Dentistry', '🦷 Clínica Odontológica / Odontologia', '🦷 Clinique Dentaire / Dentisterie'],
+    ['Clínica Dental', 'Dental Clinic', 'Clínica Odontológica', 'Clinique Dentaire'],
+    ['👶 Clínica Pediátrica', '👶 Pediatric Clinic', '👶 Clínica Pediátrica', '👶 Clinique Pédiatrique'],
+    ['👶 Pediatría', '👶 Pediatrics', '👶 Pediatria', '👶 Pédiatrie'],
+    ['Pediatría', 'Pediatrics', 'Pediatria', 'Pédiatrie'],
+    ['🤰 Ginecología y Obstetricia', '🤰 OB/GYN (Gynecology & Obstetrics)', '🤰 Ginecologia e Obstetrícia', '🤰 Gynécologie & Obstétrique'],
+    ['Ginecología', 'Gynecology', 'Ginecologia', 'Gynécologie'],
+    ['🩺 Medicina Interna & Oncología', '🩺 Internal Medicine & Oncology', '🩺 Medicina Interna e Oncologia', '🩺 Médecine Interne & Oncologie'],
+    ['🩺 Medicina Interna / General', '🩺 Internal / General Medicine', '🩺 Medicina Interna / Geral', '🩺 Médecine Interne / Générale'],
+    ['Medicina Interna', 'Internal Medicine', 'Medicina Interna', 'Médecine Interne'],
+    ['🎗️ Oncología', '🎗️ Oncology', '🎗️ Oncologia', '🎗️ Oncologie'],
+    ['Oncología', 'Oncology', 'Oncologia', 'Oncologie'],
+    ['💇‍♀️ Salón de Belleza & Estética', '💇‍♀️ Beauty Salon & Aesthetics', '💇‍♀️ Salão de Beleza e Estética', '💇‍♀️ Salon de Beauté & Esthétique'],
+    ['🔧 Taller Mecánico Automotriz', '🔧 Auto Repair Workshop', '🔧 Oficina Mecânica Automotiva', '🔧 Garage Automobile'],
+    ['💼 Firma de Consultoría & Reservas', '💼 Consulting Firm & Bookings', '💼 Consultoria e Agendamentos', '💼 Cabinet de Conseil & Réservations'],
+    ['Registro Sanitario / Colegiado / NIT', 'Health License / Medical Board / Tax ID', 'Registro Sanitário / CRM / CNPJ', 'N° RPPS / Agrément / SIRET'],
+    ['Teléfono / WhatsApp de Citas', 'Appointments Phone / WhatsApp', 'Telefone / WhatsApp de Agendamento', 'Téléphone / WhatsApp des Rendez-vous'],
+    ['Correo de Notificaciones', 'Notifications Email', 'E-mail de Notificações', 'E-mail de Notifications'],
+    ['Dirección del Consultorio / Negocio', 'Clinic / Office Street Address', 'Endereço do Consultório / Clínica', 'Adresse du Cabinet / Clinique'],
+    ['+ Captar Nuevo Lead / Trato', '+ Capture New Lead / Deal', '+ Captar Novo Lead / Negócio', '+ Capturer Nouveau Prospect'],
+    ['📥 Descargar Leads Excel', '📥 Download Leads Excel', '📥 Baixar Leads Excel', '📥 Télécharger Prospects Excel'],
+    ['Leads en Rango', 'Leads in Range', 'Leads no Período', 'Prospects sur la Période'],
+    ['Valor en Negociación', 'Pipeline Value in Negotiation', 'Valor em Negociação', 'Valeur en Négociation'],
+    ['Cotizaciones Emitidas', 'Issued Quotations', 'Orçamentos Emitidos', 'Devis Émis'],
+    ['Tratos Ganados', 'Won Deals', 'Negócios Fechados', 'Affaires Gagnées'],
+    ['Ingresos Cobrados (Rango)', 'Collected Revenue (Range)', 'Receitas Recebidas (Período)', 'Revenus Encaissés (Période)'],
+    ['Gastos & Ads (Rango)', 'Expenses & Ads (Range)', 'Despesas e Anúncios (Período)', 'Dépenses & Publicité (Période)'],
+    ['Gastos / Margen Neto', 'Expenses / Net Margin', 'Despesas / Margem Líquida', 'Dépenses / Marge Nette'],
+    ['Por Cobrar (CxC)', 'Receivables (AR)', 'A Receber (AR)', 'À Encaisser (Créances)'],
+    ['Por Pagar (CxP)', 'Payables (AP)', 'A Pagar (AP)', 'À Payer (Dettes)'],
+    ['Margen Neto', 'Net Margin', 'Margem Líquida', 'Marge Nette'],
+    ['Nuevo Lead', 'New Lead', 'Novo Lead', 'Nouveau Prospect'],
+    ['Contactado', 'Contacted', 'Contatado', 'Contacté'],
+    ['Cotización Enviada', 'Quotation Sent', 'Orçamento Enviado', 'Devis Envoyé'],
+    ['En Negociación', 'In Negotiation', 'Em Negociação', 'En Négociation'],
+    ['Cerrado Ganado', 'Closed Won', 'Fechado Ganho', 'Gagné'],
+    ['📑 Cotizar', '📑 Quote', '📑 Orçar', '📑 Devis'],
+    ['💰 Ver Módulo de Finanzas Comerciales (Ingresos y Gastos) →', '💰 View Commercial Finance Module (Income & Expenses) →', '💰 Ver Módulo de Finanças Comerciais (Receitas e Despesas) →', '💰 Voir le Module Finances Commerciales (Revenus & Dépenses) →'],
+    ['📥 Exportar Base de Datos (CSV/Excel)', '📥 Export Database (CSV/Excel)', '📥 Exportar Base de Dados (CSV/Excel)', '📥 Exporter la Base Clients (CSV/Excel)'],
+    ['Cliente / Empresa', 'Client / Company', 'Cliente / Empresa', 'Client / Entreprise'],
+    ['Contacto (WA / Email)', 'Contact (WA / Email)', 'Contato (WA / E-mail)', 'Contact (WA / E-mail)'],
+    ['Origen', 'Source', 'Origem', 'Origine'],
+    ['Origen del Lead', 'Lead Source', 'Origem do Lead', 'Origine du Prospect'],
+    ['Necesidad / Proyecto Solicitado', 'Requested Project / Need', 'Necessidade / Projeto Solicitado', 'Besoin / Projet Demandé'],
+    ['Valor Estimado ($)', 'Estimated Value ($)', 'Valor Estimado ($)', 'Valeur Estimée ($)'],
+    ['Etapa Actual', 'Current Stage', 'Etapa Atual', 'Étape Actuelle'],
+    ['1. Bienvenida', '1. Welcome', '1. Boas-vindas', '1. Bienvenue'],
+    ['2. Seguimiento', '2. Follow-Up', '2. Acompanhamento', '2. Relance'],
+    ['3. Cierre', '3. Closing', '3. Fechamento', '3. Clôture'],
+    ['Disparar Automatización WhatsApp', 'Trigger WhatsApp Automation', 'Disparar Automação WhatsApp', 'Lancer l’Automatisation WhatsApp'],
+    ['Seleccionar Cliente / Lead', 'Select Client / Lead', 'Selecionar Cliente / Lead', 'Sélectionner Client / Prospect'],
+    ['Validez de Oferta', 'Offer Validity', 'Validade da Proposta', 'Validité de l’Offre'],
+    ['Concepto / Servicio / Productos Cotizados', 'Quoted Concept / Service / Products', 'Conceito / Serviço / Produtos Orçados', 'Concept / Service / Produits Devisés'],
+    ['Monto Total Cotizado', 'Total Quoted Amount', 'Valor Total Orçado', 'Montant Total du Devis'],
+    ['Notas / Garantía / Condiciones de Pago', 'Notes / Warranty / Payment Terms', 'Notas / Garantia / Condições de Pagamento', 'Notes / Garantie / Conditions de Paiement'],
+    ['🖨️ Crear Cotización y Ver PDF Imprimible', '🖨️ Create Quotation & View Printable PDF', '🖨️ Criar Orçamento e Ver PDF Imprimível', '🖨️ Créer le Devis & Voir le PDF Imprimable'],
+    ['📑 COTIZACIÓN OFICIAL LISTA', '📑 OFFICIAL QUOTATION READY', '📑 ORÇAMENTO OFICIAL PRONTO', '📑 DEVIS OFFICIEL PRÊT'],
+    ['Cotización #', 'Quotation #', 'Orçamento #', 'Devis N°'],
+    ['Valor', 'Value', 'Valor', 'Valeur'],
+    ['Enviada', 'Sent', 'Enviado', 'Envoyé'],
+    ['📄 Ver PDF / WA', '📄 View PDF / WA', '📄 Ver PDF / WA', '📄 Voir PDF / WA'],
+    ['+ Registrar Ingreso / Cierre', '+ Record Income / Deal Closing', '+ Registrar Receita / Fechamento', '+ Enregistrer Revenu / Vente'],
+    ['+ Registrar Gasto / Ads', '+ Record Expense / Ads', '+ Registrar Despesa / Anúncios', '+ Enregistrer Dépense / Pub'],
+    ['+ Nuevo Proveedor B2B', '+ New B2B Supplier / Partner', '+ Novo Fornecedor B2B', '+ Nouveau Fournisseur B2B'],
+    ['🏢 + Registrar Proveedor / Partner', '🏢 + Register B2B Supplier / Partner', '🏢 + Cadastrar Fornecedor / Parceiro', '🏢 + Ajouter Fournisseur / Partenaire'],
+    ['Registra cobros de proyectos/igualas, inversión en Ads, comisiones de venta, software y saldos pendientes.', 'Record project/retainer collections, Ad spend, sales commissions, SaaS subscriptions, and pending balances.', 'Registre recebimentos de projetos/retainers, investimento em Ads, comissões, software e saldos pendentes.', 'Enregistrez encaissements projets, budget pub, commissions commerciales, logiciels SaaS et soldes.'],
+    ['Desde Fecha', 'From Date', 'Data Inicial', 'Date Début'],
+    ['Hasta Fecha', 'To Date', 'Data Final', 'Date Fin'],
+    ['💵 Ingresos (Cierres / Igualas)', '💵 Income (Closings / Retainers)', '💵 Receitas (Fechamentos / Retainers)', '💵 Revenus (Ventes / Abonnements)'],
+    ['💸 Gastos (Ads / Comisiones / SaaS)', '💸 Expenses (Ads / Commissions / SaaS)', '💸 Despesas (Ads / Comissões / SaaS)', '💸 Dépenses (Pub / Commissions / SaaS)'],
+    ['📥 Cuentas por Cobrar (Clientes)', '📥 Accounts Receivable (Clients)', '📥 Contas a Receber (Clientes)', '📥 Créances Clients'],
+    ['📤 Cuentas por Pagar (Proveedores)', '📤 Accounts Payable (Suppliers)', '📤 Contas a Pagar (Fornecedores)', '📤 Dettes Fournisseurs'],
+    ['Concepto / Cliente / Proveedor', 'Concept / Client / Supplier', 'Conceito / Cliente / Fornecedor', 'Concept / Client / Fournisseur'],
+    ['Categoría Comercial', 'Commercial Category', 'Categoria Comercial', 'Catégorie Commerciale'],
+    ['Categoría Comercial Asignada', 'Assigned Commercial Category', 'Categoria Comercial Atribuída', 'Catégorie Commerciale Assignée'],
+    ['🏢 Directorio de Proveedores B2B, Plataformas Ads, SaaS & Partners', '🏢 B2B Suppliers, Ad Platforms, SaaS & Partners Directory', '🏢 Diretório de Fornecedores B2B, Plataformas de Ads, SaaS e Parceiros', '🏢 Annuaire Fournisseurs B2B, Plateformes Pub, SaaS & Partenaires'],
+    ['Proveedores asignados por categoría comercial para auto-completar al registrar Gastos, Compras de Licencias o Cuentas por Pagar.', 'Suppliers assigned by commercial category for autocomplete when recording Expenses, License Purchases, or Accounts Payable.', 'Fornecedores atribuídos por categoria comercial para preenchimento rápido em Despesas, Licenças e Contas a Pagar.', 'Fournisseurs classés par catégorie commerciale pour saisie rapide dans Dépenses, Licences et Dettes.'],
+    ['🔍 Buscar proveedor, plataforma o RUC...', '🔍 Search supplier, platform, or Tax ID...', '🔍 Buscar fornecedor, plataforma ou CNPJ...', '🔍 Rechercher fournisseur, plateforme ou SIRET...'],
+    ['Proveedor / Plataforma / Partner', 'Supplier / Platform / Partner', 'Fornecedor / Plataforma / Parceiro', 'Fournisseur / Plateforme / Partenaire'],
+    ['ID Fiscal / RUC / VAT', 'Tax ID / EIN / VAT', 'CNPJ / NIF / VAT', 'SIRET / N° TVA'],
+    ['Contacto / Ejecutivo', 'Contact / Account Executive', 'Contato / Executivo', 'Contact / Responsable'],
+    ['Servicio / Suministro', 'Service / Supply', 'Serviço / Fornecimento', 'Service / Prestation'],
+    ['Equipo de Ventas y Roles (1 Principal + 3 Ejecutivos)', 'Sales Team & Roles (1 Master + 3 Executives)', 'Equipe de Vendas e Perfis (1 Principal + 3 Executivos)', 'Équipe Commerciale & Rôles (1 Principal + 3 Commerciaux)'],
+    ['Nombre del Ejecutivo', 'Executive Name', 'Nome do Executivo', 'Nom du Commercial'],
+    ['Rol Comercial', 'Commercial Role', 'Perfil Comercial', 'Rôle Commercial'],
+    ['ADMIN (Director Comercial)', 'ADMIN (Commercial Director)', 'ADMIN (Diretor Comercial)', 'ADMIN (Directeur Commercial)'],
+    ['CLOSER (Ventas & Cierres)', 'CLOSER (Sales & Closings)', 'CLOSER (Vendas e Fechamentos)', 'CLOSER (Ventes & Signatures)'],
+    ['SDR (Prospección)', 'SDR (Lead Prospecting)', 'SDR (Prospecção)', 'SDR (Prospection)'],
+    ['SOPORTE & COTIZACIONES', 'SUPPORT & QUOTATIONS', 'SUPORTE E ORÇAMENTOS', 'SUPPORT & DEVIS'],
+    ['Teléfono / Soporte', 'Phone / Support', 'Telefone / Suporte', 'Téléphone / Support'],
+    ['Datos Bancarios / Pie de Cotización', 'Bank Details / Quotation Footer', 'Dados Bancários / Rodapé do Orçamento', 'Coordonnées Bancaires / Pied de Devis'],
+    ['Sistema de Gestión Integral para Restaurantes & Cafeterías — Kinetix Gastro ERP Pro', 'All-in-One Restaurant & Cafe Management System — Kinetix Gastro ERP Pro', 'Sistema de Gestão Integral para Restaurantes e Cafeterias — Kinetix Gastro ERP Pro', 'Système de Gestion Intégral pour Restaurants & Cafés — Kinetix Gastro ERP Pro'],
+    ['— Operación del Día', '— Daily Live Operations', '— Operação do Dia', '— Opérations du Jour'],
+    ['Utilidad Bruta s/Receta:', 'Gross Profit on Recipe:', 'Lucro Bruto s/ Receita:', 'Marge Brute s/ Recette :'],
+    ['Abrir Mapa Completo', 'Open Full Table Map', 'Abrir Mapa Completo', 'Ouvrir le Plan Complet'],
+    ['LIBRE', 'AVAILABLE', 'LIVRE', 'LIBRE'],
+    ['Libre', 'Available', 'Livre', 'Libre'],
+    ['EN COCINA', 'IN KITCHEN', 'NA COZINHA', 'EN CUISINE'],
+    ['En Cocina', 'In Kitchen', 'Na Cozinha', 'En Cuisine'],
+    ['OCUPADA', 'OCCUPIED', 'OCUPADA', 'OCCUPÉE'],
+    ['Ocupada', 'Occupied', 'Ocupada', 'Occupée'],
+    ['¡LISTA SERVIR!', 'READY TO SERVE!', 'PRONTA P/ SERVIR!', 'PRÊTE À SERVIR !'],
+    ['¡LISTA PARA SERVIR!', 'READY TO SERVE!', 'PRONTA PARA SERVIR!', 'PRÊTE À SERVIR !'],
+    ['¡Lista Servir!', 'Ready to Serve!', 'Pronta p/ Servir!', 'Prête à Servir !'],
+    ['PREPARANDO', 'PREPARING', 'PREPARANDO', 'EN PRÉPARATION'],
+    ['EN COLA', 'QUEUED', 'NA FILA', 'EN ATTENTE'],
+    ['En Cola KDS', 'Queued in KDS', 'Na Fila KDS', 'En Attente KDS'],
+    ['✓ EN TIEMPO', '✓ ON TIME', '✓ NO PRAZO', '✓ À TEMPS'],
+    ['⏱️ ATENCIÓN (+10 MIN)', '⏱️ WARNING (+10 MIN)', '⏱️ ATENÇÃO (+10 MIN)', '⏱️ ATTENTION (+10 MIN)'],
+    ['⚠️ DEMORA (+20 MIN)', '⚠️ DELAYED (+20 MIN)', '⚠️ ATRASO (+20 MIN)', '⚠️ RETARD (+20 MIN)'],
+    ['🍽️ EN MESA', '🍽️ DINE-IN', '🍽️ NA MESA', '🍽️ SUR PLACE'],
+    ['🛵 DELIVERY', '🛵 DELIVERY', '🛵 DELIVERY', '🛵 LIVRAISON'],
+    ['Para Llevar (Barra Express)', 'Takeout (Express Counter)', 'Para Viagem (Balcão Express)', 'À Emporter (Comptoir Express)'],
+    ['🔥 Cocina Caliente', '🔥 Hot Kitchen', '🔥 Cozinha Quente', '🔥 Cuisine Chaude'],
+    ['☕ Barra Café & Bebidas', '☕ Coffee Bar & Drinks', '☕ Bar de Café e Bebidas', '☕ Bar Café & Boissons'],
+    ['Barra de Café / Bebidas', 'Coffee Bar / Drinks', 'Bar de Café / Bebidas', 'Bar Café / Boissons'],
+    ['Barra & Cafetería', 'Bar & Coffee Counter', 'Bar e Cafeteria', 'Bar & Cafétéria'],
+    ['Semáforo SLA: 🟢 <10m | 🟡 10-19m | 🔴 ≥20m', 'SLA Timer: 🟢 <10m | 🟡 10-19m | 🔴 ≥20m', 'Semáforo SLA: 🟢 <10m | 🟡 10-19m | 🔴 ≥20m', 'Indicateur SLA : 🟢 <10m | 🟡 10-19m | 🔴 ≥20m'],
+    ['Entradas', 'Starters & Appetizers', 'Entradas', 'Entrées'],
+    ['Platos Fuertes', 'Main Courses', 'Pratos Principais', 'Plats Principaux'],
+    ['Cafetería / Bebidas Calientes', 'Coffee Shop / Hot Drinks', 'Cafeteria / Bebidas Quentes', 'Cafétéria / Boissons Chaudes'],
+    ['Bebidas Frías', 'Cold Drinks', 'Bebidas Frias', 'Boissons Fraîches'],
+    ['Postres', 'Desserts', 'Sobremesas', 'Desserts'],
+    ['Extras', 'Add-ons & Extras', 'Adicionais e Extras', 'Suppléments'],
+    ['Comensales', 'Guests', 'Clientes na Mesa', 'Couverts'],
+    ['Mesero:', 'Server:', 'Garçom:', 'Serveur :'],
+    ['Fusionar', 'Merge', 'Juntar', 'Fusionner'],
+    ['Elegir', 'Select', 'Escolher', 'Choisir'],
+    ['Comandar', 'Send Order', 'Comandar', 'Commander'],
+    ['Exacto', 'Exact Cash', 'Valor Exato', 'Montant Exact'],
+    ['Efectivo Recibido del Cliente:', 'Cash Received from Customer:', 'Dinheiro Recebido do Cliente:', 'Espèces Reçues du Client :'],
+    ['Valorización Bodega:', 'Warehouse Valuation:', 'Valorização do Estoque:', 'Valorisation du Stock :'],
+    ['🥕 Insumo Cocina', '🥕 Kitchen Ingredient', '🥕 Insumo de Cozinha', '🥕 Ingrédient Cuisine'],
+    ['🍾 Venta Público', '🍾 Direct Retail', '🍾 Venda Direta', '🍾 Vente Directe'],
+    ['✓ DISPONIBLE', '✓ AVAILABLE', '✓ DISPONÍVEL', '✓ DISPONIBLE'],
+    ['⚠️ STOCK BAJO', '⚠️ LOW STOCK', '⚠️ ESTOQUE BAIXO', '⚠️ STOCK BAS'],
+    ['✓ LISTO', '✓ READY', '✓ PRONTO', '✓ PRÊT'],
+    ['Reabastecer', 'Restock', 'Reabastecer', 'Réapprovisionner'],
+    ['- Merma', '- Spoilage / Waste', '- Perda / Desperdício', '- Perte'],
+    ['Movimientos del Diario Digital en Tiempo Real', 'Real-Time Digital Cash Ledger Transactions', 'Movimentos do Diário Digital em Tempo Real', 'Mouvements du Journal de Caisse en Temps Réel'],
+    ['Registrar Ingreso o Gasto Operativo en Diario', 'Record Operating Income or Expense in Ledger', 'Registrar Receita ou Despesa Operacional no Diário', 'Enregistrer Revenu ou Dépense dans le Journal'],
+    ['Ingresos Operativos + Fondo', 'Operating Income + Opening Float', 'Receitas Operacionais + Fundo Inicial', 'Revenus Opérationnels + Fond Initial'],
+    ['Egresos & Pagos del Día', 'Daily Outflows & Payments', 'Saídas e Pagamentos do Dia', 'Sorties & Paiements du Jour'],
+    ['Balance Neto:', 'Net Balance:', 'Balanço Líquido:', 'Solde Net :'],
+    ['Tipo de Movimiento', 'Transaction Type', 'Tipo de Movimento', 'Type de Mouvement'],
+    ['Concepto / Descripción *', 'Concept / Description *', 'Conceito / Descrição *', 'Libellé / Description *'],
+    ['Categoría Contable', 'Accounting Category', 'Categoria Contábil', 'Catégorie Comptable'],
+    ['Asentar en Libro Diario', 'Post to Daily Ledger', 'Lançar no Livro Diário', 'Enregistrer au Journal'],
+    ['Ingreso', 'Income', 'Receita', 'Revenu'],
+    ['Egreso', 'Expense', 'Despesa', 'Dépense'],
+    ['Fondo Inicial', 'Opening Float', 'Fundo Inicial', 'Fond Initial'],
+    ['Venta Facturada POS', 'POS Billed Sale', 'Venda Faturada PDV', 'Vente Facturée PDV'],
+    ['Egreso / Gasto Operativo', 'Operating Expense / Outflow', 'Saída / Despesa Operacional', 'Sortie / Dépense Opérationnelle'],
+    ['Pago a Proveedor / Insumos', 'Supplier / Ingredients Payment', 'Pagamento a Fornecedor / Insumos', 'Paiement Fournisseur / Ingrédients'],
+    ['Abono Cuenta por Cobrar (CxC)', 'Accounts Receivable (AR) Payment', 'Recebimento de Conta a Receber', 'Règlement Créance Client'],
+    ['Retiro de Efectivo de Caja', 'Cash Drawer Withdrawal', 'Sangria / Retirada de Caixa', 'Retrait d’Espèces en Caisse'],
+    ['Ingreso Extraordinario', 'Extraordinary Income', 'Receita Extraordinária', 'Revenu Extraordinaire'],
+    ['CADENA DE SUMINISTRO GASTRONÓMICO', 'GASTRONOMIC SUPPLY CHAIN', 'CADEIA DE SUPRIMENTOS GASTRONÔMICA', 'CHAÎNE D’APPROVISIONNEMENT GASTRONOMIQUE'],
+    ['CANDADO DE LICENCIA KINETIX.OPS: MÁXIMO 5 USUARIOS ACTIVOS (5/5)', 'KINETIX.OPS LICENSE LOCK: MAX 5 ACTIVE USERS (5/5)', 'TRAVA DE LICENÇA KINETIX.OPS: MÁXIMO 5 USUÁRIOS ATIVOS (5/5)', 'VERROU DE LICENCE KINETIX.OPS : MAX 5 UTILISATEURS ACTIFS (5/5)'],
+    ['5 / 5 Slots Ocupados (Límite Codificado)', '5 / 5 Slots Occupied (Hardcoded Limit)', '5 / 5 Vagas Ocupadas (Limite Codificado)', '5 / 5 Emplacements Occupés (Limite Codée)'],
+    ['SESIÓN ACTUAL', 'CURRENT SESSION', 'SESSÃO ATUAL', 'SESSION ACTUELLE'],
+    ['Sesión Actual', 'Current Session', 'Sessão Atual', 'Session Actuelle'],
+    ['Simular Rol', 'Simulate Role', 'Simular Perfil', 'Simuler ce Rôle'],
+    ['Probar este Rol', 'Test This Role', 'Testar Este Perfil', 'Tester ce Rôle'],
+    ['Probar Esta Vista →', 'Preview This View →', 'Testar Esta Visão →', 'Tester cette Vue →'],
+    ['Editar PIN / Datos', 'Edit PIN / Profile', 'Editar PIN / Dados', 'Modifier PIN / Profil'],
+    ['🖨️ Descargar / Imprimir Manual Oficial Completo (PDF)', '🖨️ Download / Print Full Official Manual (PDF)', '🖨️ Baixar / Imprimir Manual Oficial Completo (PDF)', '🖨️ Télécharger / Imprimer le Manuel Officiel Complet (PDF)'],
+    ['Monitor en Tiempo Real • ERP + TMS + WMS', 'Real-Time Monitor • ERP + TMS + WMS', 'Monitor em Tempo Real • ERP + TMS + WMS', 'Moniteur en Temps Réel • ERP + TMS + WMS'],
+    ['Diario Operativo & Balance Consolidado USA ↔ Nicaragua', 'Consolidated Daily Operations & Balance USA ↔ Destination', 'Diário Operacional e Balanço Consolidado EUA ↔ Destino', 'Journal Opérationnel & Bilan Consolidé USA ↔ Destination'],
+    ['Visualizando:', 'Viewing:', 'Visualizando:', 'Affichage :'],
+    ['Todas las 3 Sucursales Interconectadas', 'All 3 Interconnected Branches', 'Todas as 3 Filiais Interconectadas', 'Les 3 Agences Interconnectées'],
+    ['Nueva Guía / Cobro POS', 'New Airway Bill / POS Billing', 'Nova Guia / Cobrança PDV', 'Nouveau Bordereau / Caisse PDV'],
+    ['Hoja de Ruta Última Milla', 'Last-Mile Delivery Route Sheet', 'Roteiro de Entrega Última Milha', 'Feuille de Route Dernier Kilomètre'],
+    ['Exportar Diario (Excel)', 'Export Daily Ledger (Excel)', 'Exportar Diário (Excel)', 'Exporter le Journal (Excel)'],
+    ['Recibidos Miami / Pre-Alerta', 'Miami Received / Pre-Alert', 'Recebidos Miami / Pré-Alerta', 'Reçus Miami / Pré-Alerte'],
+    ['Doral Hub FL 33198 • Etapas 1-2', 'Doral Hub FL 33198 • Stages 1-2', 'Doral Hub FL 33198 • Etapas 1-2', 'Doral Hub FL 33198 • Étapes 1-2'],
+    ['En Tránsito Aéreo / Marítimo', 'In Air / Sea Transit', 'Em Trânsito Aéreo / Marítimo', 'En Transit Aérien / Maritime'],
+    ['Manifiestos Activos • Etapas 3-4', 'Active Manifests • Stages 3-4', 'Manifestos Ativos • Etapas 3-4', 'Manifestes Actifs • Étapes 3-4'],
+    ['En Aduana & Sucursales', 'In Customs & Branches', 'Na Alfândega e Filiais', 'En Douane & Agences'],
+    ['Desaduanaje & Racks • Etapas 5-6', 'Customs Clearance & Racks • Stages 5-6', 'Desembaraço e Estantes • Etapas 5-6', 'Dédouanement & Rayons • Étapes 5-6'],
+    ['En Ruta & Entregados (POD)', 'Out for Delivery & Delivered (POD)', 'Em Rota e Entregues (POD)', 'En Tournée & Livrés (POD)'],
+    ['Última Milla Puerta a Puerta • Etapas 7-8', 'Door-to-Door Last Mile • Stages 7-8', 'Última Milha Porta a Porta • Etapas 7-8', 'Dernier Kilomètre Porte-à-Porte • Étapes 7-8'],
+    ['Facturación + COD Activo', 'Billing + Active COD', 'Faturamento + COD Ativo', 'Facturation + COD Actif'],
+    ['Cobrado POS:', 'POS Collected:', 'Recebido PDV:', 'Encaissé PDV :'],
+    ['COD Ruta:', 'Route COD:', 'COD em Rota:', 'COD Tournée :'],
+    ['COD en Ruta', 'Route COD', 'COD em Rota', 'COD en Tournée'],
+    ['Facturado POS', 'POS Billed', 'Faturado PDV', 'Facturé PDV'],
+    ['Paquetes', 'Packages', 'Pacotes', 'Colis'],
+    ['Operativa', 'Operational', 'Operacional', 'Opérationnelle'],
+    ['Trazabilidad de Guías Recientes (Amazon, Shein, eBay, Temu, Walmart)', 'Recent Airway Bills Traceability (Amazon, Shein, eBay, Temu, Walmart)', 'Rastreabilidade de Guias Recentes (Amazon, Shein, eBay, Temu, Walmart)', 'Traçabilité des Bordereaux Récents (Amazon, Shein, eBay, Temu, Walmart)'],
+    ['Indexadas por Guía Interna ↔ Order ID de Tienda ↔ Tracking Carrier USA', 'Indexed by Internal AWB ↔ Store Order ID ↔ US Carrier Tracking', 'Indexadas por Guia Interna ↔ Order ID da Loja ↔ Tracking Transportadora EUA', 'Indexés par Bordereau Interne ↔ Order ID Boutique ↔ Suivi Transporteur USA'],
+    ['Ver todas en TMS', 'View all in TMS', 'Ver todas no TMS', 'Tout voir dans le TMS'],
+    ['Guía Interna', 'Internal AWB', 'Guia Interna', 'Bordereau Interne'],
+    ['Tienda & Order ID', 'Store & Order ID', 'Loja e Order ID', 'Boutique & Order ID'],
+    ['Cliente & Sede', 'Client & Branch', 'Cliente e Filial', 'Client & Agence'],
+    ['Peso / Mod.', 'Weight / Mode', 'Peso / Mod.', 'Poids / Mode'],
+    ['Estado (8 Etapas)', 'Status (8 Stages)', 'Status (8 Etapas)', 'Statut (8 Étapes)'],
+    ['Balance Financiero Neto del Día', 'Daily Net Financial Balance', 'Balanço Financeiro Líquido do Dia', 'Bilan Financier Net du Jour'],
+    ['(+) Ingresos Cobrados en POS:', '(+) POS Collected Revenue:', '(+) Receitas Recebidas no PDV:', '(+) Revenus Encaissés au PDV :'],
+    ['(+) Cobros Contra Entrega (COD en Ruta):', '(+) Cash on Delivery (Route COD):', '(+) Cobranças na Entrega (COD em Rota):', '(+) Contre-Remboursement (COD Tournée) :'],
+    ['(-) Fletes, Aduana & Gastos Operativos:', '(-) Freight, Customs & Operating Expenses:', '(-) Fretes, Alfândega e Despesas Operacionais:', '(-) Fret, Douane & Dépenses Opérationnelles :'],
+    ['(=) Flujo Operativo Neto:', '(=) Net Operating Cash Flow:', '(=) Fluxo Operacional Líquido:', '(=) Flux Opérationnel Net :'],
+    ['Bitácora Anti-Fraude Kinetix.ops', 'Kinetix.ops Anti-Fraud Audit Log', 'Auditoria Antifraude Kinetix.ops', 'Journal Anti-Fraude Kinetix.ops'],
+    ['Ver Auditoría', 'View Audit Log', 'Ver Auditoria', 'Voir l’Audit'],
+    ['Terminal POS & Liquidación', 'POS Billing & Settlement Terminal', 'Terminal PDV e Liquidação', 'Terminal PDV & Règlement'],
+    ['Cobro ágil en ventanilla con soporte bimoneda (USD $ / NIO C$), impresión 58mm/80mm y cierre contable.', 'Fast counter checkout with dual-currency support (USD / Local), 58mm/80mm thermal printing, and cash close.', 'Cobrança ágil no balcão com suporte bimoeda, impressão térmica 58mm/80mm e fechamento contábil.', 'Encaissement rapide au guichet avec double devise, impression 58mm/80mm et clôture comptable.'],
+    ['🛡️ Probar Bloqueo Anti-Duplicidad', '🛡️ Test Anti-Duplicate Order Lock', '🛡️ Testar Bloqueio Anti-Duplicidade', '🛡️ Tester le Blocage Anti-Doublon'],
+    ['1. Captura Obligatoria de Origen E-Commerce & Anti-Duplicidad', '1. Mandatory E-Commerce Origin Capture & Anti-Duplication', '1. Captura Obrigatória de Origem E-Commerce e Anti-Duplicidade', '1. Saisie Obligatoire d’Origine E-Commerce & Anti-Doublon'],
+    ['Plataforma de Compra *', 'E-Commerce Store / Platform *', 'Plataforma de Compra *', 'Plateforme d’Achat *'],
+    ['Número de Pedido (Order ID) *', 'Store Order Number (Order ID) *', 'Número do Pedido (Order ID) *', 'Numéro de Commande (Order ID) *'],
+    ['Carrier Original USA *', 'Original US Carrier *', 'Transportadora Original EUA *', 'Transporteur d’Origine USA *'],
+    ['Tracking Number Carrier *', 'Carrier Tracking Number *', 'Código de Rastreio (Tracking) *', 'N° de Suivi Transporteur *'],
+    ['Valor Declarado Factura (USD $) *', 'Declared Invoice Value (USD $) *', 'Valor Declarado na Fatura (USD $) *', 'Valeur Déclarée Facture (USD $) *'],
+    ['Descripción del Contenido del Paquete *', 'Package Contents Description *', 'Descrição do Conteúdo do Pacote *', 'Description du Contenu du Colis *'],
+    ['2. Cliente, Casillero Internacional & Sucursal Destino', '2. Client, International Locker & Destination Branch', '2. Cliente, Locker Internacional e Filial de Destino', '2. Client, Casier International & Agence de Destination'],
+    ['Nombre Completo / Razón Social *', 'Full Name / Company Name *', 'Nome Completo / Razão Social *', 'Nom Complet / Raison Sociale *'],
+    ['Teléfono / WhatsApp *', 'Phone / WhatsApp *', 'Telefone / WhatsApp *', 'Téléphone / WhatsApp *'],
+    ['Cédula / RUC *', 'National ID / Tax ID *', 'CPF / CNPJ *', 'Pièce d’Identité / SIRET *'],
+    ['Código Casillero *', 'Locker Code *', 'Código do Locker *', 'Code Casier *'],
+    ['Categoría Tarifaria Cliente', 'Customer Rate Tier', 'Categoria Tarifária do Cliente', 'Catégorie Tarifaire Client'],
+    ['Sucursal Destino', 'Destination Branch', 'Filial de Destino', 'Agence de Destination'],
+    ['Dirección Exacta para Reparto Puerta a Puerta (Última Milla) *', 'Exact Street Address for Door-to-Door Last-Mile Delivery *', 'Endereço Exato para Entrega Porta a Porta (Última Milha) *', 'Adresse Exacte de Livraison Porte-à-Porte (Dernier Kilomètre) *'],
+    ['3. Calculadora Inteligente por Peso (Libras / Volumen), Modalidad y Categoría', '3. Smart Freight Calculator by Weight (Lbs / Volumetric), Mode & Tier', '3. Calculadora Inteligente por Peso (Libras / Volume), Modalidade e Categoria', '3. Calculateur Intelligent au Poids (Livres / Volume), Mode & Catégorie'],
+    ['Modalidad de Transporte', 'Transport Mode', 'Modalidade de Transporte', 'Mode de Transport'],
+    ['Peso Real Báscula (Libras) *', 'Actual Scale Weight (Lbs) *', 'Peso Real na Balança (Libras) *', 'Poids Réel Balance (Livres) *'],
+    ['Largo (pulgadas)', 'Length (inches)', 'Comprimento (pol)', 'Longueur (pouces)'],
+    ['Ancho (pulgadas)', 'Width (inches)', 'Largura (pol)', 'Largeur (pouces)'],
+    ['Alto (pulgadas)', 'Height (inches)', 'Altura (pol)', 'Hauteur (pouces)'],
+    ['Seguro Mercadería (USD)', 'Cargo Insurance (USD)', 'Seguro de Carga (USD)', 'Assurance Marchandise (USD)'],
+    ['Aforo / Impuesto Aduanal (USD)', 'Customs Duty / Tax (USD)', 'Imposto Alfandegário (USD)', 'Droits de Douane (USD)'],
+    ['Cargo Última Milla (USD)', 'Last-Mile Delivery Fee (USD)', 'Taxa de Última Milha (USD)', 'Frais Dernier Kilomètre (USD)'],
+    ['Descuento Autorizado (USD)', 'Authorized Discount (USD)', 'Desconto Autorizado (USD)', 'Remise Autorisée (USD)'],
+    ['Modalidad de Pago / Ventanilla', 'Payment Method / Counter', 'Forma de Pagamento / Balcão', 'Mode de Paiement / Guichet'],
+    ['Emitir Guía Única + Imprimir Etiqueta QR / Ticket', 'Issue Unique Airway Bill + Print QR Label / Receipt', 'Emitir Guia Única + Imprimir Etiqueta QR / Cupom', 'Émettre Bordereau Unique + Imprimer Étiquette QR / Ticket'],
+    ['Iniciar Sesión Operativa', 'Operational Sign In', 'Iniciar Sessão Operacional', 'Connexion Opérationnelle'],
+    ['Seleccione un rol a la izquierda o ingrese sus credenciales encriptadas.', 'Select a role on the left or enter your encrypted credentials.', 'Selecione um perfil à esquerda ou insira suas credenciais criptografadas.', 'Sélectionnez un rôle à gauche ou saisissez vos identifiants chiffrés.'],
+    ['Nombre de Usuario (ID Licenciado)', 'Username (Licensed ID)', 'Nome de Usuário (ID Licenciado)', 'Nom d’Utilisateur (ID Licencié)'],
+    ['Contraseña Encriptada', 'Encrypted Password', 'Senha Criptografada', 'Mot de Passe Chiffré'],
+    ['Ingresar al Sistema ERP + TMS + WMS', 'Sign In to ERP + TMS + WMS System', 'Entrar no Sistema ERP + TMS + WMS', 'Se Connecter au Système ERP + TMS + WMS'],
+    ['Candado Anti-Duplicidad de Guías & Order ID Activo', 'Anti-Duplicate Airway Bill & Order ID Lock Active', 'Trava Anti-Duplicidade de Guias e Order ID Ativa', 'Verrou Anti-Doublon Bordereaux & Order ID Actif'],
+    ['PWA Instalable en Android, iOS y Desktop', 'Installable PWA on Android, iOS & Desktop', 'PWA Instalável em Android, iOS e Desktop', 'PWA Installable sur Android, iOS & Bureau'],
+    ['CENTRO DE COMANDO EN VIVO • BARBERÍA, SALÓN & SPA', 'LIVE COMMAND CENTER • BARBERSHOP, SALON & SPA', 'CENTRO DE COMANDO AO VIVO • BARBEARIA, SALÃO E SPA', 'CENTRE DE COMMANDE EN DIRECT • BARBIER, SALON & SPA'],
+    ['Control financiero en tiempo real: ingresos brutos, comisiones automáticas de especialistas, utilidad neta del negocio y radar de lealtad VIP.', 'Real-time financial control: gross revenue, automated specialist commissions, net salon profit, and VIP loyalty reactivation radar.', 'Controle financeiro em tempo real: receita bruta, comissões automáticas de especialistas, lucro líquido e radar de fidelidade VIP.', 'Contrôle financier en temps réel : chiffre d’affaires brut, commissions automatiques, bénéfice net et radar de fidélité VIP.'],
+    ['Probar Portal Reservas 24/7', 'Test 24/7 Booking Portal', 'Testar Portal de Reservas 24/7', 'Tester le Portail de Réservation 24/7'],
+    ['Abrir Portal Reservas Online 24/7', 'Open 24/7 Online Booking Portal', 'Abrir Portal de Reservas Online 24/7', 'Ouvrir le Portail de Réservation 24/7'],
+    ['Portal 24/7', '24/7 Portal', 'Portal 24/7', 'Portail 24/7'],
+    ['Registrar Servicio / Cobrar en POS', 'Register Service / Bill in POS', 'Registrar Serviço / Cobrar no PDV', 'Enregistrer Service / Encaisser au PDV'],
+    ['Ingresos Brutos del Día (POS)', 'Daily Gross Revenue (POS)', 'Receita Bruta do Dia (PDV)', 'Chiffre d’Affaires Brut du Jour (PDV)'],
+    ['Total Comisiones + Propinas', 'Total Commissions + Tips', 'Total de Comissões + Gorjetas', 'Total Commissions + Pourboires'],
+    ['Calculado al instante por barbero/estilista (incluye 100% propinas)', 'Calculated instantly per barber/stylist (includes 100% tips)', 'Calculado na hora por barbeiro/estilista (inclui 100% gorjetas)', 'Calculé instantanément par barbier/styliste (inclut 100 % des pourboires)'],
+    ['Utilidad Neta del Negocio', 'Net Business Profit', 'Lucro Líquido do Negócio', 'Bénéfice Net du Salon'],
+    ['Ganancia limpia del salón/barbería tras descontar comisiones', 'Clean salon/barbershop profit after deducting commissions', 'Lucro limpo do salão/barbearia após descontar comissões', 'Bénéfice net du salon après déduction des commissions'],
+    ['Citas Atendidas vs. En Cola', 'Completed vs. Queued Appointments', 'Agendamentos Atendidos vs. Na Fila', 'Rendez-vous Honorés vs. En File'],
+    ['Ranking de Especialistas & Comisiones de Hoy', 'Specialists Ranking & Today’s Commissions', 'Ranking de Especialistas e Comissões de Hoje', 'Classement des Spécialistes & Commissions du Jour'],
+    ['Productividad en tiempo real por silla o cabina', 'Real-time productivity by chair or spa cabin', 'Produtividade em tempo real por cadeira ou cabine', 'Productivité en temps réel par fauteuil ou cabine'],
+    ['Ver Liquidaciones →', 'View Payroll Settlements →', 'Ver Liquidações →', 'Voir les Règlements →'],
+    ['Citas Activas & Clientes en Silla / Recepción', 'Active Appointments & Clients in Chair / Front-Desk', 'Agendamentos Ativos e Clientes na Cadeira / Recepção', 'Rendez-vous Actifs & Clients au Fauteuil / Réception'],
+    ['Pasa cualquier cita a facturación POS en 1 clic', 'Send any appointment to POS checkout in 1 click', 'Envie qualquer agendamento para o caixa PDV em 1 clique', 'Passez tout rendez-vous en caisse PDV en 1 clic'],
+    ['Abrir Agenda 24/7 →', 'Open 24/7 Schedule →', 'Abrir Agenda 24/7 →', 'Ouvrir l’Agenda 24/7 →'],
+    ['En Silla / Cabina', 'In Chair / Cabin', 'Na Cadeira / Cabine', 'Au Fauteuil / Cabine'],
+    ['En Espera', 'Waiting', 'Em Espera', 'En Attente'],
+    ['Completada', 'Completed', 'Concluída', 'Terminé'],
+    ['📡 Radar de Reactivación Automática (+30 Días sin Visita)', '📡 Automated Reactivation Radar (+30 Days Without Visit)', '📡 Radar de Reativação Automática (+30 Dias sem Visita)', '📡 Radar de Réactivation Automatique (+30 Jours sans Visite)'],
+    ['Envía una invitación personalizada por WhatsApp en 1 clic para recuperar su corte o sesión spa', 'Send a personalized 1-click WhatsApp invitation to win back their haircut or spa session', 'Envie um convite personalizado por WhatsApp em 1 clique para recuperar o cliente', 'Envoyez une invitation WhatsApp personnalisée en 1 clic pour relancer le client'],
+    ['Ver Tarjetas VIP →', 'View VIP Stamp Cards →', 'Ver Cartões VIP →', 'Voir les Cartes VIP →'],
+    ['Invitar WhatsApp', 'Invite via WhatsApp', 'Convidar via WhatsApp', 'Inviter par WhatsApp'],
+    ['Reactivar Cliente por WhatsApp (1-Clic)', 'Reactivate Client via WhatsApp (1-Click)', 'Reativar Cliente por WhatsApp (1-Clique)', 'Réactiver Client par WhatsApp (1 Clic)'],
+    ['Últimos Tickets Facturados en Caja POS', 'Latest Billed POS Receipts', 'Últimos Cupons Faturados no Caixa PDV', 'Derniers Tickets Facturés en Caisse PDV'],
+    ['+ Registrar Walk-In (Sin Cita)', '+ Register Walk-In (No Appointment)', '+ Registrar Walk-In (Sem Hora Marcada)', '+ Enregistrer Walk-In (Sans Rendez-vous)'],
+    ['Todos los Especialistas (3 Columnas)', 'All Specialists (3 Columns)', 'Todos os Especialistas (3 Colunas)', 'Tous les Spécialistes (3 Colonnes)'],
+    ['Fecha de Agenda', 'Schedule Date', 'Data da Agenda', 'Date de l’Agenda'],
+    ['Filtrar por Especialista', 'Filter by Specialist', 'Filtrar por Especialista', 'Filtrer par Spécialiste'],
+    ['Pasar a POS →', 'Send to POS →', 'Enviar ao PDV →', 'Passer en Caisse →'],
+    ['1. Selecciona Servicio(s) o Productos Retail', '1. Select Service(s) or Retail Products', '1. Selecione Serviço(s) ou Produtos de Varejo', '1. Sélectionnez Service(s) ou Produits de Vente'],
+    ['Toca en 1 clic para agregar al ticket y calcular la comisión automática', 'Tap in 1 click to add to ticket and calculate automatic commission', 'Toque em 1 clique para adicionar ao cupom e calcular a comissão automática', 'Touchez en 1 clic pour ajouter au ticket et calculer la commission automatique'],
+    ['Todos los Ítems', 'All Items', 'Todos os Itens', 'Tous les Articles'],
+    ['✂️ Servicios (50% Com.)', '✂️ Services (50% Comm.)', '✂️ Serviços (50% Com.)', '✂️ Services (50 % Comm.)'],
+    ['Servicios (50% Com.)', 'Services (50% Comm.)', 'Serviços (50% Com.)', 'Services (50 % Comm.)'],
+    ['🛍️ Productos Retail Reventa (15% Com.)', '🛍️ Retail Products (15% Comm.)', '🛍️ Produtos de Varejo (15% Com.)', '🛍️ Produits de Vente (15 % Comm.)'],
+    ['Productos Retail (15% Com.)', 'Retail Products (15% Comm.)', 'Produtos de Varejo (15% Com.)', 'Produits de Vente (15 % Comm.)'],
+    ['🧴 Insumos de Cabina & Cuchillas', '🧴 Cabin Supplies & Blades', '🧴 Insumos de Cabine e Lâminas', '🧴 Fournitures Cabine & Lames'],
+    ['2. Liquidación, Comisión & Sello VIP', '2. Checkout, Commission & VIP Stamp', '2. Liquidação, Comissão e Selo VIP', '2. Règlement, Commission & Tampon VIP'],
+    ['Cálculo automático de comisión y utilidad en tiempo real', 'Automatic real-time commission and net profit calculation', 'Cálculo automático de comissão e lucro em tempo real', 'Calcul automatique de la commission et du bénéfice en temps réel'],
+    ['Barbero / Estilista / Terapeuta que Realizó el Servicio', 'Barber / Stylist / Therapist Who Performed the Service', 'Barbeiro / Estilista / Terapeuta que Realizou o Serviço', 'Barbier / Styliste / Thérapeute ayant Réalisé le Service'],
+    ['Cliente & Tarjeta VIP Digital', 'Client & Digital VIP Stamp Card', 'Cliente e Cartão VIP Digital', 'Client & Carte VIP Numérique'],
+    ['👤 Cliente Casual / No Registrado (Mostrador)', '👤 Walk-In / Unregistered Guest (Counter)', '👤 Cliente Avulso / Não Cadastrado (Balcão)', '👤 Client de Passage / Non Enregistré'],
+    ['Propina Especialista (100% Especialista)', 'Specialist Tip (100% to Specialist)', 'Gorjeta do Especialista (100% Especialista)', 'Pourboire Spécialiste (100 % Spécialiste)'],
+    ['Acreditar +1 Sello en Tarjeta VIP Digital', 'Credit +1 Stamp on Digital VIP Card', 'Creditar +1 Selo no Cartão VIP Digital', 'Créditer +1 Tampon sur la Carte VIP Numérique'],
+    ['PIN Autorización Caja + Ticket POS', 'Cashier Authorization PIN + POS Receipt', 'PIN de Autorização do Caixa + Cupom PDV', 'PIN d’Autorisation Caisse + Ticket PDV'],
+    ['Monto Total a Cobrar:', 'Total Amount Due:', 'Valor Total a Cobrar:', 'Montant Total à Encaisser :'],
+    ['Comisión Especialista + 100% Propina:', 'Specialist Commission + 100% Tip:', 'Comissão do Especialista + 100% Gorjeta:', 'Commission Spécialiste + 100 % Pourboire :'],
+    ['Utilidad Neta del Salón / Barbería:', 'Net Salon / Barbershop Profit:', 'Lucro Líquido do Salão / Barbearia:', 'Bénéfice Net du Salon / Barbier :'],
+    ['Método de Pago (Soporta Pagos Mixtos)', 'Payment Method (Supports Split Payments)', 'Forma de Pagamento (Suporta Pagamento Misto)', 'Mode de Paiement (Paiement Mixte Supporté)'],
+    ['+ Nuevo Cliente & Tarjeta VIP', '+ New Client & VIP Card', '+ Novo Cliente e Cartão VIP', '+ Nouveau Client & Carte VIP'],
+    ['Buscar cliente por nombre, teléfono o cédula...', 'Search client by name, phone, or ID...', 'Buscar cliente por nome, telefone ou CPF...', 'Rechercher client par nom, téléphone ou ID...'],
+    ['Validar y Sumar +1 Sello', 'Validate & Add +1 Stamp', 'Validar e Somar +1 Selo', 'Valider & Ajouter +1 Tampon'],
+    ['Ficha Técnica Personalizada (Corte, Fórmula de Tinte & Cabina Spa)', 'Custom Technical Sheet (Haircut, Color Formula & Spa Cabin)', 'Ficha Técnica Personalizada (Corte, Fórmula de Tintura e Cabine Spa)', 'Fiche Technique Personnalisée (Coupe, Formule Couleur & Cabine Spa)'],
+    ['✂️ Número de Peine / Degradado (Fade)', '✂️ Guard Number / Fade Style', '✂️ Número do Pente / Degradê (Fade)', '✂️ Numéro de Sabot / Dégradé (Fade)'],
+    ['🎨 Fórmula de Colorimetría / Tinte', '🎨 Hair Color / Dye Formula', '🎨 Fórmula de Colorimetria / Tintura', '🎨 Formule Colorimétrie / Teinture'],
+    ['🧴 Alergias / Sensibilidad / Notas de Cabina', '🧴 Allergies / Sensitivity / Cabin Notes', '🧴 Alergias / Sensibilidade / Notas de Cabine', '🧴 Allergies / Sensibilité / Notes Cabine'],
+    ['☕ Bebida de Cortesía Preferida', '☕ Preferred Complimentary Drink', '☕ Bebida de Cortesia Preferida', '☕ Boisson de Courtoisie Préférée'],
+    ['🔐 Bitácora Inmutable de Sellos & Canjes (`Historial_Canjes`)', '🔐 Immutable VIP Stamps & Redemptions Audit Log (`Historial_Canjes`)', '🔐 Histórico Imutável de Selos e Resgates (`Historial_Canjes`)', '🔐 Journal Immuable des Tampons & Échanges (`Historial_Canjes`)'],
+    ['Motor de Comisiones Automáticas & Liquidación de Especialistas', 'Automated Commissions Engine & Specialist Payroll Settlement', 'Motor de Comissões Automáticas e Liquidação de Especialistas', 'Moteur de Commissions Automatiques & Règlement des Spécialistes'],
+    ['50% en cortes/servicios, 15% en productos retail y 100% de propinas para el barbero/estilista, con descuento automático de vales.', '50% on haircuts/services, 15% on retail products, and 100% of tips for the barber/stylist, with automatic cash advance deductions.', '50% em cortes/serviços, 15% em produtos de varejo e 100% das gorjetas para o barbeiro/estilista, com desconto automático de vales.', '50 % sur coupes/services, 15 % sur produits vente et 100 % des pourboires pour le spécialiste, avec déduction des acomptes.'],
+    ['Exportar Nómina a Excel (CSV)', 'Export Payroll to Excel (CSV)', 'Exportar Folha para Excel (CSV)', 'Exporter la Paie vers Excel (CSV)'],
+    ['Facturado en Silla/Cabina:', 'Billed in Chair/Cabin:', 'Faturado na Cadeira/Cabine:', 'Facturé au Fauteuil/Cabine :'],
+    ['Comisión Bruta + Propinas:', 'Gross Commission + Tips:', 'Comissão Bruta + Gorjetas:', 'Commission Brute + Pourboires :'],
+    ['Adelantos / Vales a Descontar:', 'Advances / Vouchers to Deduct:', 'Adiantamentos / Vales a Descontar:', 'Avances / Acomptes à Déduire :'],
+    ['Neto a Pagar:', 'Net Payable:', 'Líquido a Pagar:', 'Net à Payer :'],
+    ['Registrar Adelanto o Vale a Especialista', 'Record Cash Advance or Voucher for Specialist', 'Registrar Adiantamento ou Vale para Especialista', 'Enregistrer une Avance ou Acompte au Spécialiste'],
+    ['Barbero / Estilista / Terapeuta', 'Barber / Stylist / Therapist', 'Barbeiro / Estilista / Terapeuta', 'Barbier / Styliste / Thérapeute'],
+    ['Concepto del Adelanto', 'Advance Reason / Concept', 'Conceito do Adiantamento', 'Motif de l’Avance'],
+    ['Registrar Vale (Se Descuenta al Liquidar)', 'Record Advance (Deducted Upon Settlement)', 'Registrar Vale (Descontado na Liquidação)', 'Enregistrer l’Avance (Déduite au Règlement)'],
+    ['Historial de Liquidaciones de Comisiones Pagadas', 'Paid Commission Settlements History', 'Histórico de Liquidações de Comissões Pagas', 'Historique des Règlements de Commissions Payés'],
+    ['+ Agregar Servicio / Producto', '+ Add Service / Product', '+ Adicionar Serviço / Produto', '+ Ajouter Service / Produit'],
+    ['Exportar a Excel', 'Export to Excel', 'Exportar para Excel', 'Exporter vers Excel'],
+    ['Fondo Apertura de Caja', 'Opening Cash Float', 'Fundo de Abertura de Caixa', 'Fond d’Ouverture de Caisse'],
+    ['Total Ingresos del Día', 'Total Daily Income', 'Total de Receitas do Dia', 'Total des Revenus du Jour'],
+    ['Egresos, Vales & Gastos', 'Outflows, Advances & Expenses', 'Saídas, Vales e Despesas', 'Sorties, Avances & Dépenses'],
+    ['Efectivo Esperado en Gaveta', 'Expected Cash in Drawer', 'Dinheiro Esperado na Gaveta', 'Espèces Attendues en Caisse'],
+    ['📒 Diario Digital & Caja del Día', '📒 Digital Daily Ledger & Cash Drawer', '📒 Diário Digital e Caixa do Dia', '📒 Journal Numérique & Caisse du Jour'],
+    ['💳 Cuentas por Cobrar (Paquetes Spa) & CxP', '💳 Accounts Receivable (Spa Packages) & AP', '💳 Contas a Receber (Pacotes Spa) e Contas a Pagar', '💳 Créances Clients (Forfaits Spa) & Dettes'],
+    ['🔒 Arqueo Ciego & Cierre Z Diario', '🔒 Blind Cash Count & Daily Z-Close', '🔒 Conferência Cega e Fechamento Z Diário', '🔒 Comptage Aveugle & Clôture Z Quotidienne'],
+    ['Registrar Ingreso / Gasto de Caja', 'Record Cash Drawer Income / Expense', 'Registrar Entrada / Saída de Caixa', 'Enregistrer Entrée / Sortie de Caisse'],
+    ['Egreso / Gasto', 'Outflow / Expense', 'Saída / Despesa', 'Sortie / Dépense'],
+    ['Ingreso Extra', 'Extra Income', 'Receita Extra', 'Revenu Supplémentaire'],
+    ['Categoría de Egreso *', 'Expense Category *', 'Categoria da Despesa *', 'Catégorie de Dépense *'],
+    ['Administrar Categorías', 'Manage Categories', 'Gerenciar Categorias', 'Gérer les Catégories'],
+    ['Proveedor / Acreedor', 'Supplier / Creditor', 'Fornecedor / Credor', 'Fournisseur / Créancier'],
+    ['Ninguno / Gasto Directo sin Proveedor', 'None / Direct Expense Without Supplier', 'Nenhum / Despesa Direta sem Fornecedor', 'Aucun / Dépense Directe sans Fournisseur'],
+    ['Guardar en Diario de Caja', 'Save to Cash Ledger', 'Salvar no Diário de Caixa', 'Enregistrer au Journal de Caisse'],
+    ['⚡ Vista Super Admin (1234)', '⚡ Super Admin View (1234)', '⚡ Visão Super Admin (1234)', '⚡ Vue Super Admin (1234)'],
+    ['✂️ Vista Barbero (5678)', '✂️ Barber / Stylist View (5678)', '✂️ Visão Barbeiro (5678)', '✂️ Vue Barbier / Styliste (5678)'],
+    ['Front-Desk', 'Front-Desk', 'Recepção', 'Accueil'],
+    ['Clientes & Vencimientos', 'Members & Expirations', 'Alunos e Vencimentos', 'Membres & Échéances'],
+    ['POS & Caja', 'POS & Cashier', 'PDV e Caixa', 'PDV & Caisse'],
+    ['Inventario', 'Inventory', 'Estoque', 'Inventaire'],
+    ['Contabilidad & Excel', 'Accounting & Excel', 'Contabilidade e Excel', 'Comptabilité & Excel'],
+    ['Antropometría & IA', 'Body Metrics & AI Workouts', 'Antropometria e IA', 'Anthropométrie & IA'],
+    ['Staff', 'Staff & Roles', 'Equipe e Perfis', 'Personnel & Rôles'],
+    ['Empresa & Config.', 'Gym Profile & Config', 'Empresa e Config.', 'Entreprise & Config.'],
+    ['Cerrar Sesión', 'Log Out', 'Sair', 'Déconnexion'],
+    ['Oscuro', 'Dark', 'Escuro', 'Sombre'],
+    ['Claro', 'Light', 'Claro', 'Clair'],
+    ['Validación de Acceso Diario & Alerta de Días Restantes', 'Daily Check-In Access Scanner & Remaining Days Alert', 'Validação de Acesso Diário e Alerta de Dias Restantes', 'Validation d’Accès Quotidien & Alerte Jours Restants'],
+    ['Escanee código de carnet (ej. GFM-0001), digite Cédula, Teléfono o Nombre del cliente', 'Scan member ID card (ex. GFM-0001), or enter National ID, Phone, or Member Name', 'Escaneie o código do cartão (ex. GFM-0001) ou digite CPF, Telefone ou Nome do aluno', 'Scannez la carte membre (ex. GFM-0001) ou saisissez ID, Téléphone ou Nom'],
+    ['Nuevo Cliente / Vencimientos', 'New Member / Expirations', 'Novo Aluno / Vencimentos', 'Nouveau Membre / Échéances'],
+    ['Validar Acceso', 'Validate Check-In', 'Validar Acesso', 'Valider l’Accès'],
+    ['PERMITIDO', 'ACCESS GRANTED', 'PERMITIDO', 'AUTORISÉ'],
+    ['DÍAS RESTANTES', 'DAYS REMAINING', 'DIAS RESTANTES', 'JOURS RESTANTS'],
+    ['Días Restantes', 'Days Remaining', 'Dias Restantes', 'Jours Restants'],
+    ['Clases Grupales & Control de Cupos Hoy (Asignación de Clientes)', 'Today’s Group Classes & Capacity Control (Member Assignment)', 'Aulas em Grupo e Controle de Vagas Hoje (Inscrição de Alunos)', 'Cours Collectifs & Contrôle des Places Aujourd’hui'],
+    ['Inscriba clientes a las diferentes clases del día y controle el aforo en tiempo real', 'Enroll members into today’s group classes and track live room capacity', 'Inscreva alunos nas aulas do dia e controle a lotação em tempo real', 'Inscrivez les membres aux cours du jour et gérez la capacité en direct'],
+    ['Nueva Clase del Día', 'New Daily Class', 'Nova Aula do Dia', 'Nouveau Cours du Jour'],
+    ['+ Asignar', '+ Assign', '+ Inscrever', '+ Inscrire'],
+    ['+ Registrar Nuevo Cliente & Ficha Médica', '+ Register New Member & Medical Sheet', '+ Cadastrar Novo Aluno e Ficha Médica', '+ Enregistrer Nouveau Membre & Fiche Médicale'],
+    ['🟢 SUSCRIPCIONES AL DÍA', '🟢 ACTIVE MEMBERSHIPS', '🟢 MATRÍCULAS EM DIA', '🟢 ABONNEMENTS À JOUR'],
+    ['Más de 5 días vigentes', 'More than 5 days remaining', 'Mais de 5 dias vigentes', 'Plus de 5 jours restants'],
+    ['🟡 PRÓXIMOS A VENCER (≤5 DÍAS)', '🟡 EXPIRING SOON (≤5 DAYS)', '🟡 PRÓXIMOS DO VENCIMENTO (≤5 DIAS)', '🟡 EXPIRENT BIENTÔT (≤5 JOURS)'],
+    ['Dar seguimiento preventivo', 'Send preventive follow-up', 'Fazer acompanhamento preventivo', 'Effectuer un suivi préventif'],
+    ['🔴 VENCIDOS / POR RENOVAR', '🔴 EXPIRED / TO RENEW', '🔴 VENCIDOS / PARA RENOVAR', '🔴 EXPIRÉS / À RENOUVELER'],
+    ['Cobrar o enviar recordatorio', 'Collect payment or send reminder', 'Cobrar ou enviar lembrete', 'Encaisser ou envoyer un rappel'],
+    ['TOTAL CLIENTES', 'TOTAL MEMBERS', 'TOTAL DE ALUNOS', 'TOTAL MEMBRES'],
+    ['Buscar cliente por nombre, código (GFM-0001), cédula, teléfono o tipo de suscripción...', 'Search member by name, code (GFM-0001), ID, phone, or membership type...', 'Buscar aluno por nome, código (GFM-0001), CPF, telefone ou plano...', 'Rechercher membre par nom, code (GFM-0001), ID, téléphone ou abonnement...'],
+    ['🟢 Al Día', '🟢 Active', '🟢 Em Dia', '🟢 À Jour'],
+    ['🟡 Próximo a Vencer', '🟡 Expiring Soon', '🟡 Próximo a Vencer', '🟡 Expire Bientôt'],
+    ['🟡 PRÓXIMO A VENCER', '🟡 EXPIRING SOON', '🟡 PRÓXIMO A VENCER', '🟡 EXPIRE BIENTÔT'],
+    ['🔴 Vencido', '🔴 Expired', '🔴 Vencido', '🔴 Expiré'],
+    ['Renovar', 'Renew', 'Renovar', 'Renouveler'],
+    ['Abrir WhatsApp', 'Open WhatsApp', 'Abrir WhatsApp', 'Ouvrir WhatsApp'],
+    ['Mensualidad Completa (30 Días)', 'Full Monthly Membership (30 Days)', 'Mensalidade Completa (30 Dias)', 'Abonnement Mensuel Complet (30 Jours)'],
+    ['Suscripción Quincenal (15 Días)', 'Biweekly Membership (15 Days)', 'Plano Quinzenal (15 Dias)', 'Abonnement Quinzaine (15 Jours)'],
+    ['Membresía Quincenal (15 Días)', 'Biweekly Membership (15 Days)', 'Plano Quinzenal (15 Dias)', 'Abonnement Quinzaine (15 Jours)'],
+    ['Suscripción Semanal (7 Días)', 'Weekly Membership (7 Days)', 'Plano Semanal (7 Dias)', 'Abonnement Hebdomadaire (7 Jours)'],
+    ['Membresía Semanal (7 Días)', 'Weekly Membership (7 Days)', 'Plano Semanal (7 Dias)', 'Abonnement Hebdomadaire (7 Jours)'],
+    ['Pase por Día (Acceso General)', 'Day Pass (General Access)', 'Diária / Day Pass (Acesso Geral)', 'Pass Journée (Accès Général)'],
+    ['Plan Trimestral Pro (90 Días)', 'Pro Quarterly Plan (90 Days)', 'Plano Trimestral Pro (90 Dias)', 'Forfait Trimestriel Pro (90 Jours)'],
+    ['+ Nueva Suscripción', '+ New Membership Plan', '+ Novo Plano / Assinatura', '+ Nouvel Abonnement'],
+    ['+ Agregar Producto', '+ Add Product', '+ Adicionar Produto', '+ Ajouter Produit'],
+    ['📊 Corte X (Parcial)', '📊 X-Report (Partial Shift)', '📊 Relatório X (Parcial)', '📊 Rapport X (Partiel)'],
+    ['🔒 Corte Z (Cierre)', '🔒 Z-Report (Register Close)', '🔒 Fechamento Z (Caixa)', '🔒 Clôture Z (Caisse)'],
+    ['Diario Digital de Caja:', 'Digital Cash Drawer Ledger:', 'Diário Digital de Caixa:', 'Journal Numérique de Caisse :'],
+    ['🟢 Día en Curso (Hoy)', '🟢 Current Day (Today)', '🟢 Dia Atual (Hoje)', '🟢 Jour en Cours (Aujourd’hui)'],
+    ['Traslados Caja (+)', 'Cash Transfers In (+)', 'Transferências p/ Caixa (+)', 'Transferts Caisse (+)'],
+    ['Ventas Efectivo (+)', 'Cash Sales (+)', 'Vendas em Dinheiro (+)', 'Ventes Espèces (+)'],
+    ['Salidas Mostrador (-)', 'Counter Payouts (-)', 'Saídas do Balcão (-)', 'Sorties Comptoir (-)'],
+    ['Efectivo Gaveta', 'Cash in Drawer', 'Dinheiro na Gaveta', 'Espèces en Caisse'],
+    ['Ventas Tarjeta', 'Card Sales', 'Vendas no Cartão', 'Ventes par Carte'],
+    ['Transferencias', 'Bank Transfers', 'Transferências', 'Virements'],
+    ['🔍 Buscar suscripción o producto por nombre, SKU o categoría...', '🔍 Search membership or product by name, SKU, or category...', '🔍 Buscar plano ou produto por nome, SKU ou categoria...', '🔍 Rechercher abonnement ou produit par nom, SKU ou catégorie...'],
+    ['Ticket en Curso', 'Current Receipt', 'Cupom em Andamento', 'Ticket en Cours'],
+    ['Cliente Particular Mostrador (Consumidor Final)', 'Walk-In Counter Customer (General)', 'Cliente Avulso Balcão (Consumidor Final)', 'Client Comptoir (Passage)'],
+    ['🏛️ + Factura Formal / Razón Social (RUC o Cédula)', '🏛️ + Formal Tax Invoice / Company Name (Tax ID)', '🏛️ + Fatura Formal / Razão Social (CNPJ ou CPF)', '🏛️ + Facture Formelle / Raison Sociale (SIRET)'],
+    ['Ticket vacío. Haga clic en cualquier producto o suscripción.', 'Empty cart. Click any product or membership plan to add it.', 'Carrinho vazio. Clique em qualquer produto ou plano para adicionar.', 'Panier vide. Cliquez sur un produit ou un abonnement pour l’ajouter.'],
+    ['Total a Cobrar', 'Total Due', 'Total a Cobrar', 'Total à Encaisser'],
+    ['Facturar Venta', 'Complete Sale & Print Receipt', 'Faturar Venda', 'Facturer la Vente'],
+    ['Arqueo de Turno y Cuadre de Caja', 'Shift Cash Count & Register Reconciliation', 'Conferência de Turno e Fechamento de Caixa', 'Comptage d’Équipe & Rapprochement de Caisse'],
+    ['Cerrar Caja del Día', 'Close Daily Cash Register', 'Fechar Caixa do Dia', 'Clôturer la Caisse du Jour'],
+    ['TOTAL PRODUCTOS & UNIDADES', 'TOTAL PRODUCTS & UNITS', 'TOTAL DE PRODUTOS E UNIDADES', 'TOTAL PRODUITS & UNITÉS'],
+    ['unidades físicas en stock', 'physical units in stock', 'unidades físicas em estoque', 'unités physiques en stock'],
+    ['VALORIZACIÓN AL COSTO', 'VALUATION AT COST', 'VALORIZAÇÃO A CUSTO', 'VALORISATION AU COÛT'],
+    ['Capital invertido en inventario', 'Capital invested in inventory', 'Capital investido em estoque', 'Capital investi en stock'],
+    ['VALORIZACIÓN A LA VENTA', 'RETAIL VALUATION', 'VALORIZAÇÃO A VENDA', 'VALORISATION À LA VENTE'],
+    ['Valor proyectado de venta', 'Projected retail sales value', 'Valor projetado de venda', 'Valeur de vente projetée'],
+    ['UTILIDAD PROYECTADA', 'PROJECTED PROFIT', 'LUCRO PROJETADO', 'BÉNÉFICE PROJETÉ'],
+    ['Margen promedio estimado', 'Estimated average profit margin', 'Margem média estimada', 'Marge moyenne estimée'],
+    ['+ Categoría', '+ Category', '+ Categoria', '+ Catégorie'],
+    ['+ Nuevo Producto', '+ New Product', '+ Novo Produto', '+ Nouveau Produit'],
+    ['Exportar CSV', 'Export CSV', 'Exportar CSV', 'Exporter CSV'],
+    ['Buscar por producto, SKU, categoría o proveedor...', 'Search by product, SKU, category, or supplier...', 'Buscar por produto, SKU, categoria ou fornecedor...', 'Rechercher par produit, SKU, catégorie ou fournisseur...'],
+    ['Todos los Proveedores', 'All Suppliers', 'Todos os Fornecedores', 'Tous les Fournisseurs'],
+    ['Módulo de Proveedores, Facturas y Compras', 'Suppliers, Invoices & Purchases Module', 'Módulo de Fornecedores, Faturas e Compras', 'Module Fournisseurs, Factures & Achats'],
+    ['Administre distribuidores de suplementos, bebidas, mantenimiento de máquinas e insumos', 'Manage supplement distributors, beverages, equipment maintenance, and gym supplies', 'Gerencie distribuidores de suplementos, bebidas, manutenção de equipamentos e insumos', 'Gérez les distributeurs de suppléments, boissons, maintenance machines et fournitures'],
+    ['+ Registrar Compra / Factura', '+ Record Purchase / Invoice', '+ Registrar Compra / Fatura', '+ Enregistrer Achat / Facture'],
+    ['Buscar proveedor por empresa, contacto, categoría de suministro, RUC o teléfono...', 'Search supplier by company, contact, supply category, Tax ID, or phone...', 'Buscar fornecedor por empresa, contato, categoria, CNPJ ou telefone...', 'Rechercher fournisseur par entreprise, contact, catégorie, SIRET ou téléphone...'],
+    ['INGRESOS DEL PERÍODO', 'PERIOD INCOME', 'RECEITAS DO PERÍODO', 'REVENUS DE LA PÉRIODE'],
+    ['Suscripciones, pases diarios y mostrador', 'Memberships, day passes, and counter sales', 'Mensalidades, diárias e vendas no balcão', 'Abonnements, pass journée et ventes comptoir'],
+    ['GASTOS Y SALIDAS DEL PERÍODO', 'PERIOD EXPENSES & OUTFLOWS', 'DESPESAS E SAÍDAS DO PERÍODO', 'DÉPENSES & SORTIES DE LA PÉRIODE'],
+    ['Proveedores, Servicios & Nómina', 'Suppliers, Utilities & Payroll', 'Fornecedores, Serviços e Folha', 'Fournisseurs, Services & Paie'],
+    ['DISPONIBILIDAD / UTILIDAD NETA', 'NET AVAILABILITY / PROFIT', 'DISPONIBILIDADE / LUCRO LÍQUIDO', 'DISPONIBILITÉ / BÉNÉFICE NET'],
+    ['Categorías y Conceptos (Gimnasio)', 'Gym Accounting Categories & Concepts', 'Categorias e Conceitos (Academia)', 'Catégories & Concepts (Salle de Sport)'],
+    ['💸 Trasladar a Caja Chica (POS)', '💸 Transfer to Petty Cash (POS Drawer)', '💸 Transferir para Caixa Pequeno (PDV)', '💸 Transférer vers Petite Caisse (PDV)'],
+    ['Descargar Reporte en Excel (CSV)', 'Download Excel Report (CSV)', 'Baixar Relatório em Excel (CSV)', 'Télécharger le Rapport Excel (CSV)'],
+    ['Filtrar Rango de Fechas:', 'Filter Date Range:', 'Filtrar Período de Datas:', 'Filtrer par Plage de Dates :'],
+    ['🟢 Ingresos', '🟢 Income', '🟢 Receitas', '🟢 Revenus'],
+    ['🔴 Gastos', '🔴 Expenses', '🔴 Despesas', '🔴 Dépenses'],
+    ['Registro Rápido de Ingresos y Gastos', 'Quick Income & Expense Entry', 'Registro Rápido de Receitas e Despesas', 'Saisie Rapide des Revenus & Dépenses'],
+    ['🟢 + INGRESO', '🟢 + INCOME', '🟢 + RECEITA', '🟢 + REVENU'],
+    ['🔴 - GASTO', '🔴 - EXPENSE', '🔴 - DESPESA', '🔴 - DÉPENSE'],
+    ['Concepto / Detalle del Movimiento *', 'Transaction Concept / Detail *', 'Conceito / Detalhe do Movimento *', 'Libellé / Détail du Mouvement *'],
+    ['Nº Factura / Comprobante (Opcional)', 'Invoice / Receipt # (Optional)', 'Nº da Fatura / Comprovante (Opcional)', 'N° Facture / Justificatif (Optionnel)'],
+    ['Guardar Ingreso en Contabilidad', 'Save Income to Accounting', 'Salvar Receita na Contabilidade', 'Enregistrer le Revenu en Comptabilité'],
+    ['Guardar Gasto en Contabilidad', 'Save Expense to Accounting', 'Salvar Despesa na Contabilidade', 'Enregistrer la Dépense en Comptabilité'],
+    ['Seleccionar Cliente / Atleta', 'Select Member / Athlete', 'Selecionar Aluno / Atleta', 'Sélectionner Membre / Athlète'],
+    ['Expediente Antropométrico', 'Body Composition & Anthropometry Record', 'Prontuário Antropométrico', 'Dossier Anthropométrique'],
+    ['Peso Corporal (kg)', 'Body Weight (kg)', 'Peso Corporal (kg)', 'Poids Corporel (kg)'],
+    ['% Grasa Corporal', 'Body Fat %', '% Gordura Corporal', '% Masse Grasse'],
+    ['Masa Muscular (kg)', 'Muscle Mass (kg)', 'Massa Muscular (kg)', 'Masse Musculaire (kg)'],
+    ['Medidas Corporales (Perímetros cm)', 'Body Measurements (Circumferences cm)', 'Medidas Corporais (Perímetros cm)', 'Mensurations Corporelles (Périmètres cm)'],
+    ['Pecho / Tórax', 'Chest / Thorax', 'Peito / Tórax', 'Poitrine / Thorax'],
+    ['Cintura Abdominal', 'Waist / Abdomen', 'Cintura Abdominal', 'Tour de Taille'],
+    ['Brazo Contraído', 'Flexed Arm', 'Braço Contraído', 'Bras Contracté'],
+    ['Pierna / Muslo', 'Leg / Thigh', 'Perna / Coxa', 'Jambe / Cuisse'],
+    ['Objetivo Físico', 'Fitness Goal', 'Objetivo Físico', 'Objectif Physique'],
+    ['Nivel de Entrenamiento', 'Training Experience Level', 'Nível de Treinamento', 'Niveau d’Entraînement'],
+    ['Días Disponibles / Semana', 'Available Days / Week', 'Dias Disponíveis / Semana', 'Jours Disponibles / Semaine'],
+    ['Lesiones o Padecimientos a Proteger en la Rutina', 'Injuries or Conditions to Protect in Workout Routine', 'Lesões ou Condições para Proteger no Treino', 'Blessures ou Pathologies à Protéger'],
+    ['Guardar Medidas', 'Save Body Metrics', 'Salvar Medidas', 'Enregistrer les Mesures'],
+    ['Regenerar Rutina con IA', 'Regenerate AI Workout Routine', 'Regenerar Treino com IA', 'Régénérer le Programme avec l’IA'],
+    ['Ver JSON Gemini', 'View Gemini JSON', 'Ver JSON Gemini', 'Voir JSON Gemini'],
+    ['Hipertrofia Muscular', 'Muscle Hypertrophy', 'Hipertrofia Muscular', 'Hypertrophie Musculaire'],
+    ['Definición / Pérdida Grasa', 'Fat Loss / Cutting', 'Definição / Perda de Gordura', 'Sèche / Perte de Gras'],
+    ['Fuerza Máxima Power', 'Max Strength / Powerlifting', 'Força Máxima / Power', 'Force Maximale / Power'],
+    ['Rehabilitación Funcional', 'Functional Rehabilitation', 'Reabilitação Funcional', 'Rééducation Fonctionnelle'],
+    ['Principiante', 'Beginner', 'Iniciante', 'Débutant'],
+    ['Intermedio', 'Intermediate', 'Intermediário', 'Intermédiaire'],
+    ['Avanzado / Atleta', 'Advanced / Athlete', 'Avançado / Atleta', 'Avancé / Athlète'],
+    ['Adaptación Biomecánica & Seguridad Articular:', 'Biomechanical Adaptation & Joint Safety:', 'Adaptação Biomecânica e Segurança Articular:', 'Adaptation Biomécanique & Sécurité Articulaire :'],
+    ['Personalice los nombres, correos, roles de acceso y asigne las contraseñas de su equipo de trabajo', 'Customize names, emails, access roles, and assign passwords for your team members', 'Personalize nomes, e-mails, perfis de acesso e defina as senhas da sua equipe', 'Personnalisez les noms, e-mails, rôles d’accès et mots de passe de votre équipe'],
+    ['Nombre Completo del Personal', 'Staff Full Name', 'Nome Completo do Membro', 'Nom Complet du Personnel'],
+    ['Usuario / Correo de Acceso', 'Login Username / Email', 'Usuário / E-mail de Acesso', 'Identifiant / E-mail de Connexion'],
+    ['Rol y Nivel de Acceso', 'Role & Access Level', 'Perfil e Nível de Acesso', 'Rôle & Niveau d’Accès'],
+    ['PIN / Contraseña de Seguridad', 'Security PIN / Password', 'PIN / Senha de Segurança', 'PIN / Mot de Passe de Sécurité'],
+    ['Guardar Usuario y Contraseña', 'Save User & Password', 'Salvar Usuário e Senha', 'Enregistrer Utilisateur & Mot de Passe'],
+    ['Cargue el logotipo oficial y personalice toda la información del gimnasio', 'Upload your official logo and customize all gym profile settings', 'Carregue o logotipo oficial e personalize todas as informações da academia', 'Importez le logo officiel et personnalisez toutes les informations du club'],
+    ['Nombre Comercial del Gimnasio / Empresa *', 'Gym / Fitness Club Commercial Name *', 'Nome Comercial da Academia / Empresa *', 'Nom Commercial de la Salle de Sport / Entreprise *'],
+    ['Dirección Física de la Sucursal', 'Branch Street Address', 'Endereço Físico da Unidade', 'Adresse Physique de l’Établissement'],
+    ['Número de Teléfono / WhatsApp', 'Phone / WhatsApp Number', 'Número de Telefone / WhatsApp', 'Numéro de Téléphone / WhatsApp'],
+    ['Acceso por Semáforo', 'Traffic-Light Access Control', 'Acesso por Semáforo', 'Contrôle d’Accès par Feu'],
+    ['POS & Ticket 58mm', 'POS & 58mm Thermal Receipt', 'PDV e Cupom 58mm', 'PDV & Ticket 58mm'],
+    ['Rutinas Gemini IA', 'Gemini AI Workouts', 'Treinos Gemini IA', 'Programmes Gemini IA'],
+    ['Plataforma Cloud 2026 • 100% Gratuita', 'Cloud Platform 2026 • Active License', 'Plataforma Cloud 2026 • Licença Ativa', 'Plateforme Cloud 2026 • Licence Active'],
+    ['Acceso Seguro • Personal Autorizado', 'Secure Access • Authorized Staff', 'Acesso Seguro • Pessoal Autorizado', 'Accès Sécurisé • Personnel Autorisé'],
+    ['Usuario o Correo Electrónico', 'Username or Email Address', 'Usuário ou E-mail', 'Identifiant ou Adresse E-mail'],
+    ['Descargar Manual Oficial Kinetix Gym ERP (PDF)', 'Download Official Kinetix Gym ERP Manual (PDF)', 'Baixar Manual Oficial Kinetix Gym ERP (PDF)', 'Télécharger le Manuel Officiel Kinetix Gym ERP (PDF)'],
+    ['Categorías', 'Categories', 'Categorias', 'Catégories'],
+    ['Conceptos', 'Concepts', 'Conceitos', 'Concepts'],
+    ['Proveedores', 'Suppliers', 'Fornecedores', 'Fournisseurs'],
+    ['Clientes', 'Clients', 'Clientes', 'Clients'],
+    ['Pacientes', 'Patients', 'Pacientes', 'Patients'],
+    ['Fechas', 'Dates', 'Datas', 'Dates'],
+    ['Productos', 'Products', 'Produtos', 'Produits'],
+    ['Servicios', 'Services', 'Serviços', 'Services'],
+    ['Compras', 'Purchases', 'Compras', 'Achats'],
+    ['Gastos', 'Expenses', 'Despesas', 'Dépenses'],
+    ['Ventas', 'Sales', 'Vendas', 'Ventes'],
+    ['Facturas', 'Invoices', 'Faturas', 'Factures'],
+    ['Usuarios', 'Users', 'Usuários', 'Utilisateurs'],
+    ['Insumos', 'Supplies', 'Insumos', 'Fournitures'],
+    ['Movimientos', 'Transactions', 'Movimentos', 'Mouvements'],
+    ['Sucursales', 'Branches', 'Filiais', 'Agences'],
+    ['Especialistas', 'Specialists', 'Especialistas', 'Spécialistes'],
+    ['Comisiones', 'Commissions', 'Comissões', 'Commissions'],
+    ['Suscripciones', 'Memberships', 'Assinaturas', 'Abonnements'],
+    ['Cotizaciones', 'Quotations', 'Orçamentos', 'Devis'],
+    ['Consultas', 'Consultations', 'Consultas', 'Consultations'],
+    ['Expedientes', 'Medical Records', 'Prontuários', 'Dossiers'],
+    ['Recordatorios', 'Reminders', 'Lembretes', 'Rappels'],
+    ['Ingresos', 'Income', 'Receitas', 'Revenus'],
+    ['Egresos', 'Outflows', 'Saídas', 'Sorties'],
+    ['Cuentas por Cobrar', 'Accounts Receivable (AR)', 'Contas a Receber', 'Créances Clients'],
+    ['Cuentas por Pagar', 'Accounts Payable (AP)', 'Contas a Pagar', 'Dettes Fournisseurs'],
+    ['Cuenta por Cobrar', 'Accounts Receivable (AR)', 'Conta a Receber', 'Créance Client'],
+    ['Cuenta por Pagar', 'Accounts Payable (AP)', 'Conta a Pagar', 'Dette Fournisseur'],
+    ['% Margen Ganancia:', '% Profit Margin:', '% Margem de Lucro:', '% Marge Bénéficiaire :'],
+    ['% s/ costo', '% on cost', '% s/ custo', '% sur coût'],
+    ['(Aplicar)', '(Apply)', '(Aplicar)', '(Appliquer)'],
+    ['-- Compra General / Sin vincular a SKU específico --', '-- General Purchase / Not linked to specific SKU --', '-- Compra Geral / Sem vínculo com SKU específico --', '-- Achat Général / Non lié à un SKU spécifique --'],
+    ['Abono Inicial ($):', 'Initial Down Payment ($):', 'Entrada / Abono Inicial ($):', 'Acompte Initial ($) :'],
+    ['Abono Inicial ($)', 'Initial Down Payment ($)', 'Entrada / Abono Inicial ($)', 'Acompte Initial ($)'],
+    ['Buscar Proveedor (Nombre o RUC):', 'Search Supplier (Name or Tax ID):', 'Buscar Fornecedor (Nome ou CNPJ):', 'Rechercher Fournisseur (Nom ou SIRET) :'],
+    ['Categoría / Concepto', 'Category / Concept', 'Categoria / Conceito', 'Catégorie / Concept'],
+    ['Categoría / Estado', 'Category / Status', 'Categoria / Status', 'Catégorie / Statut'],
+    ['Categoría de Compra / Rubro:', 'Purchase Category / Line:', 'Categoria da Compra / Ramo:', 'Catégorie d’Achat :'],
+    ['Categoría del Gasto:', 'Expense Category:', 'Categoria da Despesa:', 'Catégorie de Dépense :'],
+    ['Concepto / Detalle:', 'Concept / Detail:', 'Conceito / Detalhe:', 'Concept / Détail :'],
+    ['Concepto o Descripción:', 'Concept or Description:', 'Conceito ou Descrição:', 'Concept ou Description :'],
+    ['Condición', 'Terms', 'Condição', 'Condition'],
+    ['Condición de Pago:', 'Payment Terms:', 'Condição de Pagamento:', 'Condition de Paiement :'],
+    ['Confirmar Gasto', 'Confirm Expense', 'Confirmar Despesa', 'Confirmer la Dépense'],
+    ['Control de obligaciones, vencimientos y abonos a proveedores.', 'Track supplier obligations, due dates, and partial payments.', 'Controle de obrigações, vencimentos e pagamentos a fornecedores.', 'Suivi des échéances, obligations et acomptes fournisseurs.'],
+    ['Cálculo de Margen, Ganancia y Precio de Venta', 'Profit Margin, Markup & Sale Price Calculator', 'Cálculo de Margem, Lucro e Preço de Venda', 'Calcul de Marge, Bénéfice et Prix de Vente'],
+    ['Datos generales, categoría, proveedor relacionado y vencimiento', 'General details, category, linked supplier, and expiration date', 'Dados gerais, categoria, fornecedor vinculado e validade', 'Détails généraux, catégorie, fournisseur lié et expiration'],
+    ['Descargar Reporte Financiero Completo', 'Download Full Financial Report', 'Baixar Relatório Financeiro Completo', 'Télécharger le Rapport Financier Complet'],
+    ['Descargar solo Compras a Proveedores', 'Download Supplier Purchases Only', 'Baixar Apenas Compras de Fornecedores', 'Télécharger Uniquement les Achats Fournisseurs'],
+    ['Descargar solo Cuentas por Cobrar', 'Download Accounts Receivable Only', 'Baixar Apenas Contas a Receber', 'Télécharger Uniquement les Créances Clients'],
+    ['Descargar solo Cuentas por Pagar', 'Download Accounts Payable Only', 'Baixar Apenas Contas a Pagar', 'Télécharger Uniquement les Dettes Fournisseurs'],
+    ['Descargar solo Gastos Operativos', 'Download Operating Expenses Only', 'Baixar Apenas Despesas Operacionais', 'Télécharger Uniquement les Dépenses Opérationnelles'],
+    ['Descargar solo Gastos Médicos e Insumos', 'Download Medical Expenses & Supplies Only', 'Baixar Apenas Despesas Médicas e Insumos', 'Télécharger Uniquement les Dépenses Médicales'],
+    ['Descargar solo Ingresos y Consultas', 'Download Income & Consultations Only', 'Baixar Apenas Receitas e Consultas', 'Télécharger Uniquement les Revenus & Consultations'],
+    ['Descargar solo Gastos y Ads', 'Download Expenses & Ads Only', 'Baixar Apenas Despesas e Anúncios', 'Télécharger Uniquement les Dépenses & Pub'],
+    ['Descargar solo Ingresos y Cierres', 'Download Revenue & Closings Only', 'Baixar Apenas Receitas e Fechamentos', 'Télécharger Uniquement les Revenus & Ventes'],
+    ['Detalle de Productos / Observación:', 'Products Detail / Notes:', 'Detalhe dos Produtos / Observação:', 'Détail des Produits / Observation :'],
+    ['Factura al crédito / Pedido pendiente de liquidar', 'Credit invoice / Order pending settlement', 'Fatura a prazo / Pedido pendente de quitação', 'Facture à crédit / Commande en attente de règlement'],
+    ['Facturas de proveedores', 'Supplier invoices', 'Faturas de fornecedores', 'Factures fournisseurs'],
+    ['Clientes con crédito activo', 'Clients with active credit', 'Clientes com crédito ativo', 'Clients avec crédit actif'],
+    ['Fecha Emisión:', 'Issue Date:', 'Data de Emissão:', 'Date d’Émission :'],
+    ['Fecha de Compra:', 'Purchase Date:', 'Data da Compra:', 'Date d’Achat :'],
+    ['Fecha del Gasto:', 'Expense Date:', 'Data da Despesa:', 'Date de la Dépense :'],
+    ['Fecha y Hora:', 'Date & Time:', 'Data e Hora:', 'Date & Heure :'],
+    ['Filtrado por categoría', 'Filtered by category', 'Filtrado por categoria', 'Filtré par catégorie'],
+    ['Folio / Referencia:', 'Receipt / Reference #:', 'Fólio / Referência:', 'N° / Référence :'],
+    ['Folio Factura:', 'Invoice #:', 'Nº da Fatura:', 'N° de Facture :'],
+    ['Ganancia Estimada ($):', 'Estimated Profit ($):', 'Lucro Estimado ($):', 'Bénéfice Estimé ($) :'],
+    ['Guardar Compra', 'Save Purchase', 'Salvar Compra', 'Enregistrer l’Achat'],
+    ['Guardar Cuenta', 'Save Account', 'Salvar Conta', 'Enregistrer le Compte'],
+    ['Guardar Producto', 'Save Product', 'Salvar Produto', 'Enregistrer le Produit'],
+    ['Guardar Proveedor', 'Save Supplier', 'Salvar Fornecedor', 'Enregistrer le Fournisseur'],
+    ['Guardar Proveedor Médico', 'Save Medical Supplier', 'Salvar Fornecedor Médico', 'Enregistrer le Fournisseur Médical'],
+    ['Guardar Expediente', 'Save Medical Record', 'Salvar Prontuário', 'Enregistrer le Dossier'],
+    ['Guardar Consulta / Receta', 'Save Consultation / Prescription', 'Salvar Consulta / Receita', 'Enregistrer Consultation / Ordonnance'],
+    ['Guardar Lead', 'Save Lead', 'Salvar Lead', 'Enregistrer le Prospect'],
+    ['Guardar Registro', 'Save Record', 'Salvar Registro', 'Enregistrer'],
+    ['Hacer clic para fijar precio sugerido', 'Click to apply suggested price', 'Clique para aplicar o preço sugerido', 'Cliquez pour appliquer le prix suggéré'],
+    ['Incluye ventas al crédito desde el POS y créditos directos registrados.', 'Includes POS credit sales and directly recorded receivables.', 'Inclui vendas a prazo do PDV e créditos diretos registrados.', 'Inclut les ventes à crédit du PDV et les créances directes.'],
+    ['Inmediata / Lote', 'Immediate / Batch', 'Imediata / Lote', 'Immédiate / Lot'],
+    ['Manual o Sugerido', 'Manual or Suggested', 'Manual ou Sugerido', 'Manuel ou Suggéré'],
+    ['Nombre del Cliente / Deudor:', 'Client / Debtor Name:', 'Nome do Cliente / Devedor:', 'Nom du Client / Débiteur :'],
+    ['Nombre del Proveedor / Acreedor:', 'Supplier / Creditor Name:', 'Nome do Fornecedor / Credor:', 'Nom du Fournisseur / Créancier :'],
+    ['Nombre del proveedor seleccionado o escribe uno...', 'Selected supplier name or type a new one...', 'Nome do fornecedor selecionado ou digite um...', 'Nom du fournisseur sélectionné ou saisissez-en un...'],
+    ['N° Factura / Referencia:', 'Invoice / Reference #:', 'Nº Fatura / Referência:', 'N° Facture / Référence :'],
+    ['Presets:', 'Presets:', 'Predefinições:', 'Préréglages :'],
+    ['Sugerido:', 'Suggested:', 'Sugerido:', 'Suggéré :'],
+    ['Proveedor / Categoría', 'Supplier / Category', 'Fornecedor / Categoria', 'Fournisseur / Catégorie'],
+    ['Proveedor Asignado / Lista de Proveedores:', 'Assigned Supplier / Suppliers List:', 'Fornecedor Atribuído / Lista de Fornecedores:', 'Fournisseur Assigné / Liste des Fournisseurs :'],
+    ['🏢 Proveedor Asignado / Seleccionar o Buscar:', '🏢 Assigned Supplier / Select or Search:', '🏢 Fornecedor Atribuído / Selecionar ou Buscar:', '🏢 Fournisseur Assigné / Sélectionner ou Rechercher :'],
+    ['🏢 Proveedor Relacionado al Producto:', '🏢 Supplier Linked to Product:', '🏢 Fornecedor Vinculado ao Produto:', '🏢 Fournisseur Lié au Produit :'],
+    ['🏢 Seleccionar Proveedor Registrado:', '🏢 Select Registered Supplier:', '🏢 Selecionar Fornecedor Cadastrado:', '🏢 Sélectionner un Fournisseur Enregistré :'],
+    ['🏢 Selección de Categoría y Proveedor Registrado:', '🏢 Category & Registered Supplier Selection:', '🏢 Seleção de Categoria e Fornecedor Cadastrado:', '🏢 Sélection de Catégorie & Fournisseur Enregistré :'],
+    ['Proveedor Confirmado:', 'Confirmed Supplier:', 'Fornecedor Confirmado:', 'Fournisseur Confirmé :'],
+    ['Referencia / Comprobante', 'Reference / Receipt #', 'Referência / Comprovante', 'Référence / Justificatif'],
+    ['Registrar Cuenta por Cobrar (CxC)', 'Record Accounts Receivable (AR)', 'Registrar Conta a Receber (AR)', 'Enregistrer Créance Client'],
+    ['📥 Registrar Cuenta por Cobrar (Cliente)', '📥 Record Accounts Receivable (Client)', '📥 Registrar Conta a Receber (Cliente)', '📥 Enregistrer Créance Client'],
+    ['📤 Registrar Cuenta por Pagar (Proveedor)', '📤 Record Accounts Payable (Supplier)', '📤 Registrar Conta a Pagar (Fornecedor)', '📤 Enregistrer Dette Fournisseur'],
+    ['Total Facturado ($):', 'Total Billed ($):', 'Total Faturado ($):', 'Total Facturé ($) :'],
+    ['Unidades Compradas:', 'Purchased Units:', 'Unidades Compradas:', 'Unités Achetées :'],
+    ['Vinculado a categorías de productos, compras y gastos operativos', 'Linked to product categories, purchases, and operating expenses', 'Vinculado a categorias de produtos, compras e despesas operacionais', 'Lié aux catégories de produits, achats et dépenses opérationnelles'],
+    ['Vincular a Producto de Inventario (Opcional - Suma al Stock):', 'Link to Inventory Product (Optional - Adds to Stock):', 'Vincular a Produto do Estoque (Opcional - Soma ao Estoque):', 'Lier à un Produit du Stock (Optionnel - Ajoute au Stock) :'],
+    ['Acciones Rápidas', 'Quick Actions', 'Ações Rápidas', 'Actions Rapides'],
+    ['Agendar Cita', 'Schedule Appointment', 'Agendar Consulta', 'Planifier Rendez-vous'],
+    ['Confirmar y Agendar', 'Confirm & Schedule', 'Confirmar e Agendar', 'Confirmer & Planifier'],
+    ['Registrar Paciente', 'Register Patient', 'Cadastrar Paciente', 'Enregistrer le Patient'],
+    ['Registrar Ingreso Clínico', 'Record Clinical Income', 'Registrar Receita Clínica', 'Enregistrer Revenu Clinique'],
+    ['Registrar Movimiento', 'Record Transaction', 'Registrar Movimento', 'Enregistrer Mouvement'],
+    ['Registrar Movimiento Comercial', 'Record Commercial Transaction', 'Registrar Movimento Comercial', 'Enregistrer Mouvement Commercial'],
+    ['Registrar Lead', 'Register Lead', 'Cadastrar Lead', 'Enregistrer le Prospect'],
+    ['Crear Cotización', 'Create Quotation', 'Criar Orçamento', 'Créer un Devis'],
+    ['Correo Electrónico', 'Email Address', 'E-mail', 'Adresse E-mail'],
+    ['Edad / Fecha Nac.', 'Age / Birth Date', 'Idade / Data Nasc.', 'Âge / Date de Naissance'],
+    ['Tipo Sangre / DNI', 'Blood Type / National ID', 'Tipo Sanguíneo / CPF', 'Groupe Sanguin / ID'],
+    ['Nombre Completo del Paciente / Cliente', 'Patient / Client Full Name', 'Nome Completo do Paciente / Cliente', 'Nom Complet du Patient / Client'],
+    ['Nombre del Paciente / Cliente:', 'Patient / Client Name:', 'Nome do Paciente / Cliente:', 'Nom du Patient / Client :'],
+    ['Nombre del Laboratorio / Distribuidora Médica', 'Lab / Medical Distributor Name', 'Nome do Laboratório / Distribuidora Médica', 'Nom du Laboratoire / Distributeur Médical'],
+    ['Visitador / Contacto', 'Medical Rep / Contact', 'Representante / Contato', 'Visiteur / Contact'],
+    ['🏥 Proveedor Médico Asignado / Buscar en Lista:', '🏥 Assigned Medical Supplier / Search List:', '🏥 Fornecedor Médico Atribuído / Buscar na Lista:', '🏥 Fournisseur Médical Assigné / Rechercher :'],
+    ['🏥 Registrar Proveedor Médico / Laboratorio', '🏥 Register Medical Supplier / Lab', '🏥 Cadastrar Fornecedor Médico / Laboratório', '🏥 Enregistrer Fournisseur Médical / Laboratoire'],
+    ['📥 Registrar Cuenta por Cobrar (Paciente / Aseguradora)', '📥 Record Accounts Receivable (Patient / Insurer)', '📥 Registrar Conta a Receber (Paciente / Convênio)', '📥 Enregistrer Créance (Patient / Assurance)'],
+    ['📤 Registrar Cuenta por Pagar (Proveedor Médico / Laboratorio)', '📤 Record Accounts Payable (Medical Supplier / Lab)', '📤 Registrar Conta a Pagar (Fornecedor Médico / Laboratório)', '📤 Enregistrer Dette (Fournisseur Médical / Labo)'],
+    ['🩺 Consulta Médica', '🩺 Medical Consultation', '🩺 Consulta Médica', '🩺 Consultation Médicale'],
+    ['Consulta Médica', 'Medical Consultation', 'Consulta Médica', 'Consultation Médicale'],
+    ['🦷 Odontología / Estética', '🦷 Dentistry / Aesthetics', '🦷 Odontologia / Estética', '🦷 Dentisterie / Esthétique'],
+    ['Odontología / Ortodoncia', 'Dentistry / Orthodontics', 'Odontologia / Ortodontia', 'Dentisterie / Orthodontie'],
+    ['🔬 Procedimiento / Ecografía', '🔬 Procedure / Ultrasound', '🔬 Procedimento / Ultrassom', '🔬 Acte Médical / Échographie'],
+    ['Procedimiento / Cirugía Menor', 'Procedure / Minor Surgery', 'Procedimento / Pequena Cirurgia', 'Acte / Petite Chirurgie'],
+    ['🧪 Laboratorio Externo', '🧪 External Laboratory', '🧪 Laboratório Externo', '🧪 Laboratoire Externe'],
+    ['Laboratorio Externo', 'External Laboratory', 'Laboratório Externo', 'Laboratoire Externe'],
+    ['💉 Insumos Médicos & Material', '💉 Medical Supplies & Materials', '💉 Insumos Médicos e Materiais', '💉 Fournitures & Matériel Médical'],
+    ['Insumos Médicos & Material', 'Medical Supplies & Materials', 'Insumos Médicos e Materiais', 'Fournitures & Matériel Médical'],
+    ['💊 Medicamentos & Reactivos', '💊 Medications & Reagents', '💊 Medicamentos e Reagentes', '💊 Médicaments & Réactifs'],
+    ['Medicamentos & Reactivos', 'Medications & Reagents', 'Medicamentos e Reagentes', 'Médicaments & Réactifs'],
+    ['🔬 Equipos & Mantenimiento Médico', '🔬 Medical Equipment & Maintenance', '🔬 Equipamentos e Manutenção Médica', '🔬 Équipements & Maintenance Médicale'],
+    ['Equipos & Mantenimiento Médico', 'Medical Equipment & Maintenance', 'Equipamentos e Manutenção Médica', 'Équipements & Maintenance Médicale'],
+    ['🏥 Renta / Servicios / Nómina', '🏥 Rent / Utilities / Payroll', '🏥 Aluguel / Serviços / Folha', '🏥 Loyer / Services / Paie'],
+    ['Renta / Servicios / Nómina', 'Rent / Utilities / Payroll', 'Aluguel / Serviços / Folha', 'Loyer / Services / Paie'],
+    ['🏦 Transferencia / Seguro', '🏦 Bank Transfer / Insurance', '🏦 Transferência / Convênio', '🏦 Virement / Assurance'],
+    ['Transferencia / Seguro', 'Bank Transfer / Insurance', 'Transferência / Convênio', 'Virement / Assurance'],
+    ['📝 Crédito / Pendiente', '📝 Credit / Pending', '📝 Crédito / Pendente', '📝 Crédit / En Attente'],
+    ['Crédito / Pendiente', 'Credit / Pending', 'Crédito / Pendente', 'Crédit / En Attente'],
+    ['⏳ Crédito / Saldo Pendiente', '⏳ Credit / Pending Balance', '⏳ Crédito / Saldo Pendente', '⏳ Crédit / Solde en Attente'],
+    ['👶 Parámetros Pediátricos (Peso, Talla, PC, Vacunas)', '👶 Pediatric Parameters (Weight, Height, HC, Vaccines)', '👶 Parâmetros Pediátricos (Peso, Estatura, PC, Vacinas)', '👶 Paramètres Pédiatriques (Poids, Taille, PC, Vaccins)'],
+    ['🤰 Control Gineco-Obstétrico (FUM, Gestas, Semanas, FCF)', '🤰 OB/GYN Monitoring (LMP, Gravida, Weeks, FHR)', '🤰 Controle Gineco-Obstétrico (DUM, Gestas, Semanas, BCF)', '🤰 Suivi Gynéco-Obstétrique (DDR, Semaines, RCF)'],
+    ['🩺 Medicina Interna (Glucemia, Función Renal, Riesgo CV)', '🩺 Internal Medicine (Glucose, Renal Function, CV Risk)', '🩺 Medicina Interna (Glicemia, Função Renal, Risco CV)', '🩺 Médecine Interne (Glycémie, Fonction Rénale, Risque CV)'],
+    ['🎗️ Control Oncológico (Estadio, ECOG, Ciclo Quimio/Inmuno)', '🎗️ Oncology Monitoring (Stage, ECOG, Chemo/Immuno Cycle)', '🎗️ Controle Oncológico (Estágio, ECOG, Ciclo Quimio/Imuno)', '🎗️ Suivi Oncologique (Stade, ECOG, Cycle Chimio/Immuno)'],
+    ['✨ Detalles Técnicos del Servicio / Orden de Trabajo', '✨ Service Technical Details / Work Order', '✨ Detalhes Técnicos do Serviço / Ordem de Serviço', '✨ Détails Techniques du Service / Ordre de Travail'],
+    ['Nombre del Cliente o Empresa', 'Client or Company Name', 'Nome do Cliente ou Empresa', 'Nom du Client ou de l’Entreprise'],
+    ['Teléfono Comercial', 'Business Phone', 'Telefone Comercial', 'Téléphone Commercial'],
+    ['🏢 Proveedor / Plataforma Asignada o Buscar', '🏢 Assigned Supplier / Platform or Search', '🏢 Fornecedor / Plataforma Atribuída ou Buscar', '🏢 Fournisseur / Plateforme Assignée ou Rechercher'],
+    ['🏢 Registrar Proveedor B2B / Plataforma / Partner', '🏢 Register B2B Supplier / Platform / Partner', '🏢 Cadastrar Fornecedor B2B / Plataforma / Parceiro', '🏢 Enregistrer Fournisseur B2B / Plateforme / Partenaire'],
+    ['💵 Registrar Ingreso / Cierre Comercial', '💵 Record Revenue / Commercial Deal Closing', '💵 Registrar Receita / Fechamento Comercial', '💵 Enregistrer Revenu / Vente Commerciale'],
+    ['💸 Registrar Gasto / Inversión en Ads / Compra SaaS', '💸 Record Expense / Ad Spend / SaaS Purchase', '💸 Registrar Despesa / Investimento em Ads / Compra SaaS', '💸 Enregistrer Dépense / Budget Pub / Achat SaaS'],
+    ['📤 Registrar Cuenta por Pagar (Comisión / Proveedor)', '📤 Record Accounts Payable (Commission / Supplier)', '📤 Registrar Conta a Pagar (Comissão / Fornecedor)', '📤 Enregistrer Dette (Commission / Fournisseur)'],
+    ['Publicidad Meta / Google Ads', 'Meta / Google Ads Advertising', 'Publicidade Meta / Google Ads', 'Publicité Meta / Google Ads'],
+    ['Suscripciones Software / Servidores', 'Software Subscriptions / Cloud Servers', 'Assinaturas de Software / Servidores', 'Abonnements Logiciels / Serveurs'],
+    ['Comisiones de Ventas (Closers)', 'Sales Commissions (Closers)', 'Comissões de Vendas (Closers)', 'Commissions Commerciales (Closers)'],
+    ['Comisiones / Freelancers', 'Commissions / Freelancers', 'Comissões / Freelancers', 'Commissions / Freelances'],
+    ['Producción & Marketing', 'Production & Marketing', 'Produção e Marketing', 'Production & Marketing'],
+    ['Operación & Servicios Corporativos', 'Operations & Corporate Services', 'Operação e Serviços Corporativos', 'Opérations & Services Corporatifs'],
+    ['Cierre de Proyecto / Licencia', 'Project Closing / License Sale', 'Fechamento de Projeto / Licença', 'Clôture de Projet / Licence'],
+    ['Iguala Mensual / Retainer', 'Monthly Retainer', 'Retainer / Mensalidade B2B', 'Abonnement Mensuel / Retainer'],
+    ['Anticipo 50% Cotización', '50% Quotation Down Payment', 'Adiantamento 50% Orçamento', 'Acompte 50 % sur Devis'],
+    ['💳 Tarjeta / Link de Pago', '💳 Card / Payment Link', '💳 Cartão / Link de Pagamento', '💳 Carte / Lien de Paiement'],
+    ['Tarjeta / Link', 'Card / Payment Link', 'Cartão / Link', 'Carte / Lien'],
+    ['🏦 Transferencia Corporativa', '🏦 Corporate Bank Transfer', '🏦 Transferência Corporativa', '🏦 Virement Bancaire Entreprise'],
+    ['🤝 Referido', '🤝 Referral', '🤝 Indicação', '🤝 Recommandation'],
+    ['Referido', 'Referral', 'Indicação', 'Recommandation'],
+    ['🌐 Landing Web', '🌐 Website Landing Page', '🌐 Landing Page Web', '🌐 Page Web / Landing'],
+    ['Landing Web', 'Website Landing Page', 'Landing Page Web', 'Page Web'],
+    ['Café Espresso Doble / Bebida', 'Double Espresso Coffee / Drink', 'Café Espresso Duplo / Bebida', 'Café Espresso Double / Boisson'],
+    ['Combo Ejecutivo / Menú Especial', 'Executive Combo / Special Menu', 'Combo Executivo / Menu Especial', 'Menu Exécutif / Formule Spéciale'],
+    ['Corte Clásico + Barba VIP', 'Classic Haircut + VIP Beard Trim', 'Corte Clássico + Barba VIP', 'Coupe Classique + Barbe VIP'],
+    ['Kit Cuidado Personal / Farmacia', 'Personal Care / Pharmacy Kit', 'Kit Cuidados Pessoais / Farmácia', 'Kit Soins Personnels / Pharmacie'],
+    ['Audífonos Inalámbricos Pro', 'Pro Wireless Headphones', 'Fones de Ouvido Sem Fio Pro', 'Écouteurs Sans Fil Pro'],
+    ['Camiseta Algodón Premium', 'Premium Cotton T-Shirt', 'Camiseta de Algodão Premium', 'T-Shirt Coton Premium'],
+    ['Pago de Suministros y Bolsas Empaque', 'Packaging Bags & Supplies Payment', 'Pagamento de Suprimentos e Sacolas', 'Paiement Fournitures et Sacs d’Emballage'],
+    ['Pago Servicio de Internet y Energía', 'Internet & Electric Utility Bill Payment', 'Pagamento de Internet e Energia Elétrica', 'Paiement Facture Internet et Électricité'],
+    ['Bolsas impresas con logo y papelería térmica', 'Custom printed bags & thermal paper rolls', 'Sacolas impressas com logo e bobinas térmicas', 'Sacs imprimés avec logo et rouleaux thermiques'],
+    ['Servicio de fibra óptica empresarial y electricidad local', 'Business fiber internet & local electricity service', 'Internet fibra empresarial e energia elétrica', 'Fibre optique professionnelle et électricité'],
+    ['Reabastecimiento Café Premium y Bebidas (25 uds)', 'Premium Coffee & Beverages Restock (25 units)', 'Reabastecimento Café Premium e Bebidas (25 un)', 'Réapprovisionnement Café Premium & Boissons (25 u)'],
+    ['Lote Audífonos Inalámbricos y Accesorios', 'Wireless Headphones & Accessories Batch', 'Lote Fones Sem Fio e Acessórios', 'Lot Écouteurs Sans Fil et Accessoires'],
+    ['Venta al crédito de productos seleccionados', 'Credit sale of selected products', 'Venda a prazo de produtos selecionados', 'Vente à crédit de produits sélectionnés'],
+    ['Pedido empresarial al crédito 15 días', 'Corporate order on 15-day credit terms', 'Pedido corporativo a prazo 15 dias', 'Commande entreprise à crédit 15 jours'],
+    ['Suministros & Empaques Comerciales S.A.', 'Commercial Supplies & Packaging Co.', 'Suprimentos e Embalagens Comerciais S.A.', 'Fournitures & Emballages Commerciaux SA'],
+    ['🏢 Suministros & Empaques Comerciales S.A.', '🏢 Commercial Supplies & Packaging Co.', '🏢 Suprimentos e Embalagens Comerciais S.A.', '🏢 Fournitures & Emballages Commerciaux SA'],
+    ['Distribuidora Mayorista Central', 'Central Wholesale Distributor', 'Distribuidora Atacadista Central', 'Distributeur Grossiste Central'],
+    ['🏢 Distribuidora Mayorista Central', '🏢 Central Wholesale Distributor', '🏢 Distribuidora Atacadista Central', '🏢 Distributeur Grossiste Central'],
+    ['Importadora Tecnológica Global', 'Global Tech Importers Inc.', 'Importadora Tecnológica Global', 'Importateur Technologique Global'],
+    ['🏢 Importadora Tecnológica Global', '🏢 Global Tech Importers Inc.', '🏢 Importadora Tecnológica Global', '🏢 Importateur Technologique Global'],
+    ['Empresa de Energía & Telecomunicaciones', 'Power & Telecom Utility Co.', 'Empresa de Energia e Telecomunicações', 'Compagnie d’Énergie & Télécoms'],
+    ['🏢 Empresa de Energía & Telecomunicaciones', '🏢 Power & Telecom Utility Co.', '🏢 Empresa de Energia e Telecomunicações', '🏢 Compagnie d’Énergie & Télécoms'],
+    ['Inmobiliaria Comercial Centro', 'Downtown Commercial Properties', 'Imobiliária Comercial Centro', 'Immobilier Commercial Centre'],
+    ['🏢 Inmobiliaria Comercial Centro', '🏢 Downtown Commercial Properties', '🏢 Imobiliária Comercial Centro', '🏢 Immobilier Commercial Centre'],
+    ['Planilla Interna & Comisiones de Venta', 'Internal Payroll & Sales Commissions', 'Folha Interna e Comissões de Venda', 'Paie Interne & Commissions de Vente'],
+    ['🏢 Planilla Interna & Comisiones de Venta', '🏢 Internal Payroll & Sales Commissions', '🏢 Folha Interna e Comissões de Venda', '🏢 Paie Interne & Commissions de Vente'],
+    ['Supermercado & Caja Chica Express', 'Express Supermarket & Petty Cash', 'Supermercado e Caixa Pequeno Express', 'Supermarché & Petite Caisse Express'],
+    ['🏢 Supermercado & Caja Chica Express', '🏢 Express Supermarket & Petty Cash', '🏢 Supermercado e Caixa Pequeno Express', '🏢 Supermarché & Petite Caisse Express'],
+    ['Atención Corporativa', 'Corporate Support', 'Atendimento Corporativo', 'Support Entreprise'],
+    ['Administración Local', 'Property Management', 'Administração Predial', 'Administration Locale'],
+    ['Recursos Humanos', 'Human Resources', 'Recursos Humanos', 'Ressources Humaines'],
+    ['Sucursal Central', 'Main Branch', 'Unidade Central', 'Agence Centrale'],
+    ['Empresa Corporativa Delta', 'Delta Corporate Group', 'Empresa Corporativa Delta', 'Entreprise Corporative Delta'],
+    ['🇳🇮 Nicaragua', '🇳🇮 Nicaragua', '🇳🇮 Nicarágua', '🇳🇮 Nicaragua'],
+    ['🇲🇽 México', '🇲🇽 Mexico', '🇲🇽 México', '🇲🇽 Mexique'],
+    ['🇨🇴 Colombia', '🇨🇴 Colombia', '🇨🇴 Colômbia', '🇨🇴 Colombie'],
+    ['🇨🇷 Costa Rica', '🇨🇷 Costa Rica', '🇨🇷 Costa Rica', '🇨🇷 Costa Rica'],
+    ['🇵🇦 Panamá', '🇵🇦 Panama', '🇵🇦 Panamá', '🇵🇦 Panama'],
+    ['🇬🇹 Guatemala', '🇬🇹 Guatemala', '🇬🇹 Guatemala', '🇬🇹 Guatemala'],
+    ['🇸🇻 El Salvador', '🇸🇻 El Salvador', '🇸🇻 El Salvador', '🇸🇻 Salvador'],
+    ['🇭🇳 Honduras', '🇭🇳 Honduras', '🇭🇳 Honduras', '🇭🇳 Honduras'],
+    ['🇩🇴 República Dominicana', '🇩🇴 Dominican Republic', '🇩🇴 República Dominicana', '🇩🇴 République Dominicaine'],
+    ['🇵🇪 Perú', '🇵🇪 Peru', '🇵🇪 Peru', '🇵🇪 Pérou'],
+    ['🇪🇨 Ecuador', '🇪🇨 Ecuador', '🇪🇨 Equador', '🇪🇨 Équateur'],
+    ['🇨🇱 Chile', '🇨🇱 Chile', '🇨🇱 Chile', '🇨🇱 Chili'],
+    ['🇦🇷 Argentina', '🇦🇷 Argentina', '🇦🇷 Argentina', '🇦🇷 Argentine'],
+    ['🇺🇾 Uruguay', '🇺🇾 Uruguay', '🇺🇾 Uruguai', '🇺🇾 Uruguay'],
+    ['🇵🇾 Paraguay', '🇵🇾 Paraguay', '🇵🇾 Paraguai', '🇵🇾 Paraguay'],
+    ['🇧🇴 Bolivia', '🇧🇴 Bolivia', '🇧🇴 Bolívia', '🇧🇴 Bolivie'],
+    ['🇻🇪 Venezuela', '🇻🇪 Venezuela', '🇻🇪 Venezuela', '🇻🇪 Venezuela'],
+    ['🇪🇸 España', '🇪🇸 Spain', '🇪🇸 Espanha', '🇪🇸 Espagne'],
+    ['🇺🇸 Estados Unidos', '🇺🇸 United States', '🇺🇸 Estados Unidos', '🇺🇸 États-Unis'],
+    ['🌐 Otro País / Internacional', '🌐 Other Country / International', '🌐 Outro País / Internacional', '🌐 Autre Pays / International'],
+    ['+ Registrar', '+ Record', '+ Registrar', '+ Enregistrer'],
+    ['Ej: Lote de mercancía y suministros para almacén', 'Ex: Merchandise batch and warehouse supplies', 'Ex: Lote de mercadorias e suprimentos para estoque', 'Ex : Lot de marchandises et fournitures d’entrepôt'],
+    ['comprobantes', 'receipts', 'comprovantes', 'reçus'],
+    ['¡Gracias por su compra! Comprobante emitido con Kinetix POS.', 'Thank you for your purchase! Receipt issued with Kinetix POS.', 'Obrigado pela sua compra! Comprovante emitido com Kinetix POS.', 'Merci pour votre achat ! Reçu émis avec Kinetix POS.'],
+    ['Nueva Consulta & Receta', 'New Consultation & Prescription', 'Nova Consulta e Receita', 'Nouvelle Consultation & Ordonnance'],
+    ['🔍 Buscar proveedor o lab...', '🔍 Search supplier or lab...', '🔍 Buscar fornecedor ou lab...', '🔍 Rechercher fournisseur ou labo...'],
+    ['Base de Clientes & Seguimiento', 'Client Database & Follow-Up', 'Base de Clientes e Acompanhamento', 'Base Clients & Suivi'],
+    ['Captación, Cotizaciones & Seguimiento · Máx. 4 Usuarios', 'Lead Capture, Quotations & Follow-Up · Max 4 Users', 'Captação, Orçamentos e Acompanhamento · Máx. 4 Usuários', 'Prospection, Devis & Suivi · Max 4 Utilisateurs'],
+    ['Requiere sistema de citas y expedientes para 4 doctores.', 'Requires appointment & medical records system for 4 doctors.', 'Requer sistema de agendamento e prontuários para 4 médicos.', 'Nécessite un système de rendez-vous et dossiers pour 4 médecins.'],
+    ['Sistema de facturación POS y control de inventario multi-bodega.', 'POS billing and multi-warehouse inventory control system.', 'Sistema de faturamento PDV e controle de estoque multi-depósito.', 'Système de facturation PDV et gestion de stock multi-entrepôts.'],
+    ['Interesado en automatización y cotización...', 'Interested in automation and formal quotation...', 'Interessado em automação e orçamento...', 'Intéressé par l’automatisation et un devis...'],
+    ['🔍 Buscar proveedor, Ads o RUC...', '🔍 Search supplier, Ads platform, or Tax ID...', '🔍 Buscar fornecedor, Ads ou CNPJ...', '🔍 Rechercher fournisseur, plateforme Pub ou SIRET...'],
+    ['Salón de Belleza', 'Beauty Salon', 'Salão de Beleza', 'Salon de Beauté'],
+    ['Salones de Belleza', 'Beauty Salons', 'Salões de Beleza', 'Salons de Beauté'],
+    ['Tarjeta VIP Digital', 'Digital VIP Card', 'Cartão VIP Digital', 'Carte VIP Numérique'],
+    ['Tarjetas VIP Digitales', 'Digital VIP Cards', 'Cartões VIP Digitais', 'Cartes VIP Numériques'],
+    ['Tarjeta VIP', 'VIP Card', 'Cartão VIP', 'Carte VIP'],
+    ['Tarjetas VIP', 'VIP Cards', 'Cartões VIP', 'Cartes VIP'],
+    ['facturas', 'invoices', 'faturas', 'factures'],
+    ['Contado Diario', 'Daily Cash', 'Pagamento Diário', 'Comptant Quotidien'],
+    ['📅 1. Diario Digital / Caja del Día (', '📅 1. Digital Daily Ledger / Cash Drawer (', '📅 1. Diário Digital / Caixa do Dia (', '📅 1. Journal Numérique / Caisse du Jour ('],
+    ['💳 2. Cuentas por Cobrar — CxC (', '💳 2. Accounts Receivable — AR (', '💳 2. Contas a Receber — AR (', '💳 2. Créances Clients — AR ('],
+    ['🧾 3. Cuentas por Pagar & Gastos — CxP (', '🧾 3. Accounts Payable & Expenses — AP (', '🧾 3. Contas a Pagar e Despesas — AP (', '🧾 3. Dettes Fournisseurs & Dépenses — AP ('],
+    ['🥕 Insumos de Receta (', '🥕 Recipe Ingredients (', '🥕 Insumos de Receita (', '🥕 Ingrédients de Recette ('],
+    ['Insumos de Receta', 'Recipe Ingredients', 'Insumos de Receita', 'Ingrédients de Recette'],
+    ['1. Registrar Insumos (Café en g, Leche en ml, Carne en g) → 2. Crear Platillo en Categoría y Estación KDS → 3. Vincular Escandallo (Receta por Porción) → 4. Cálculo Automático de Costo y Margen % → 5. Descuento Automático de Stock al Vender', '1. Register Ingredients (Coffee in g, Milk in ml, Meat in g) → 2. Create Dish in Category & KDS Station → 3. Link Recipe (BOM per Serving) → 4. Auto Cost & Margin % Calculation → 5. Auto Stock Deduction on Sale', '1. Cadastrar Insumos (Café em g, Leite em ml, Carne em g) → 2. Criar Prato na Categoria e Estação KDS → 3. Vincular Ficha Técnica → 4. Cálculo Automático de Custo e Margem % → 5. Baixa Automática de Estoque', '1. Enregistrer Ingrédients (g, ml) → 2. Créer Plat par Catégorie & Poste KDS → 3. Lier Fiche Recette → 4. Calcul Auto Coût & Marge % → 5. Déduction Auto du Stock'],
+    ['Al finalizar el turno, abre la pestaña "Arqueo Ciego & Corte Z", cuenta el efectivo físico en gaveta e ingrésalo para generar el reporte de cuadre. En el módulo "💸 Finanzas" controla el Libro Diario Digital, las Cuentas por Cobrar (consumo corporativo) y las Cuentas por Pagar a proveedores.', 'At the end of the shift, open the "Blind Cash Count & Z-Close" tab, count physical cash in drawer, and enter it to generate the reconciliation report. In the "💸 Finance" module, manage the Digital Daily Ledger, Accounts Receivable (corporate accounts), and Accounts Payable to suppliers.', 'Ao final do turno, abra a aba "Conferência Cega e Fechamento Z", conte o dinheiro físico na gaveta e gere o relatório. No módulo "💸 Finanças" controle o Livro Diário Digital, Contas a Receber e Contas a Pagar.', 'En fin de service, ouvrez l’onglet "Comptage Aveugle & Clôture Z", saisissez les espèces comptées et générez le rapport. Dans "💸 Finances", gérez le Journal, les Créances et les Dettes.'],
+    ['Aprende a personalizar la identidad White-Label del restaurante o cafetería, cargar tu logotipo corporativo, definir moneda local, porcentaje de IVA/ISC, propina legal sugerida y el flujo de disparo hacia Cocina (KDS).', 'Learn how to customize your restaurant or cafe White-Label identity, upload your corporate logo, set local currency, tax percentage, suggested tip, and KDS kitchen routing workflow.', 'Aprenda a personalizar a identidade White-Label do restaurante ou cafeteria, carregar seu logotipo, definir moeda local, impostos, gorjeta sugerida e fluxo para a Cozinha (KDS).', 'Apprenez à personnaliser l’identité White-Label du restaurant ou café, importer votre logo, définir la devise, la TVA, le pourboire suggéré et le flux vers la Cuisine (KDS).'],
+    ['Arqueo de Caja Ciego (Cierre Z) y Finanzas Integrales (Diario, CxC y CxP)', 'Blind Cash Count (Z-Close) & Comprehensive Finance (Ledger, AR & AP)', 'Conferência Cega de Caixa (Fechamento Z) e Finanças Integrais (Diário, AR e AP)', 'Comptage de Caisse Aveugle (Clôture Z) & Finances Intégrales (Journal, Créances & Dettes)'],
+    ['Cada tarjeta de comanda muestra un cronómetro segundo a segundo: permanece en Verde durante los primeros 10 minutos, cambia a Amarillo/Ámbar a los 10 minutos como alerta preventiva, y pasa a Rojo Coral parpadeante a los 20 minutos.', 'Each order ticket displays a live second-by-second timer: stays Green for the first 10 minutes, turns Amber at 10 minutes as a warning, and flashes Coral Red at 20 minutes.', 'Cada comanda exibe um cronômetro ao vivo: permanece Verde nos primeiros 10 minutos, muda para Âmbar aos 10 minutos e pisca em Vermelho aos 20 minutos.', 'Chaque bon affiche un minuteur en direct : Vert pendant 10 minutes, Ambre à 10 minutes en alerte, et Rouge clignotant à 20 minutes.'],
+    ['Cada vez que ingresa una nueva comanda suena automáticamente la campana gastronómica KDS.', 'Whenever a new order arrives, the KDS kitchen bell chimes automatically.', 'Sempre que entra uma nova comanda, a campainha KDS toca automaticamente.', 'À chaque nouvelle commande, la cloche cuisine KDS retentit automatiquement.'],
+    ['Configura tus insumos en gramos (g), mililitros (ml) y unidades (und), vincula el escandallo de cada platillo o bebida y activa el descuento automático de inventario en cada venta.', 'Configure ingredients in grams (g), milliliters (ml), and units (und), link each dish or drink recipe, and enable automatic inventory deduction on every sale.', 'Configure seus insumos em gramas (g), mililitros (ml) e unidades (un), vincule a ficha técnica de cada prato ou bebida e ative a baixa automática de estoque.', 'Configurez vos ingrédients en grammes (g), millilitres (ml) et unités, liez la fiche recette de chaque plat et activez la déduction automatique du stock.'],
+    ['Define siempre el "Stock Mínimo" para que el Dashboard Ejecutivo te alerte en rojo antes de quedarte sin insumos clave.', 'Always set the "Minimum Stock" threshold so the Executive Dashboard alerts you in red before running out of key ingredients.', 'Defina sempre o "Estoque Mínimo" para que o Dashboard Executivo alerte em vermelho antes de faltar insumos.', 'Définissez toujours le "Stock Minimum" pour que le Tableau de Bord vous alerte avant toute rupture.'],
+    ['El cocinero puede tocar cada platillo individualmente dentro de la tarjeta para marcarlo como listo a medida que emplata.', 'The chef can tap each dish individually inside the ticket card to mark it ready as it is plated.', 'O cozinheiro pode tocar em cada prato individualmente no cartão para marcá-lo como pronto.', 'Le cuisinier peut toucher chaque plat individuellement sur la carte pour le marquer prêt au dressage.'],
+    ['El sistema calcula automáticamente el Costo de Receta, el Margen Bruto (%) y cuántas porciones exactas puedes preparar con el stock actual.', 'The system automatically calculates Recipe Cost, Gross Margin (%), and how many exact servings you can prepare with current stock.', 'O sistema calcula automaticamente o Custo da Receita, a Margem Bruta (%) e quantas porções exatas podem ser preparadas.', 'Le système calcule automatiquement le Coût de Recette, la Marge Brute (%) et le nombre exact de portions disponibles.'],
+    ['En la Columna Derecha selecciona cuándo viaja la orden a la pantalla de cocina: "Al confirmar pedido por mesero" (ideal para restaurantes con servicio en salón) o "Al facturar en caja POS" (ideal para cafeterías express y food trucks). Luego visita "👥 Control de 5 Usuarios" para personalizar los nombres y PINs de tu Cajero, Mesero 1, Mesero 2 y Cocina KDS.', 'In the Right Column, choose when orders route to the kitchen screen: "When server confirms order" (ideal for full-service restaurants) or "When billed at POS cashier" (ideal for express cafes and food trucks). Then visit "👥 5 Users Control" to customize names and PINs for Cashier, Server 1, Server 2, and Kitchen KDS.', 'Na Coluna Direita escolha quando o pedido vai para a cozinha: "Ao confirmar pedido pelo garçom" ou "Ao faturar no caixa PDV". Depois acesse "👥 Controle de 5 Usuários" para definir nomes e PINs da equipe.', 'Dans la Colonne Droite, choisissez quand la commande part en cuisine : dès confirmation serveur ou dès facturation PDV. Puis configurez les 5 utilisateurs et leurs PINs.'],
+    ['Exporta el Libro Diario Financiero a Excel al cierre de cada jornada para tu contabilidad.', 'Export the Financial Daily Ledger to Excel at the end of each day for your accounting.', 'Exporte o Livro Diário Financeiro para Excel ao final de cada dia para sua contabilidade.', 'Exportez le Journal Financier vers Excel à la clôture de chaque journée pour votre comptabilité.'],
+    ['Oculta platos sin insumos y soporta modificadores de carne, leche y extras.', 'Hides out-of-stock dishes and supports meat doneness, milk type, and add-on modifiers.', 'Oculta pratos sem estoque e suporta modificadores de ponto da carne, leite e extras.', 'Masque les plats en rupture et gère les cuissons, types de lait et suppléments.'],
+    ['Pago en efectivo de hielo cristalino y hierbabuena fresca para barra', 'Cash payment for crystal ice and fresh mint for the bar', 'Pagamento em dinheiro de gelo cristalino e hortelã fresca para o bar', 'Paiement en espèces de glace et menthe fraîche pour le bar'],
+    ['Para cafeterías express o ventas de mostrador sin mesa, utiliza la pestaña "Venta Directa en Barra".', 'For express coffee shops or counter sales without a table, use the "Direct Bar Sale" tab.', 'Para cafeterias express ou vendas de balcão sem mesa, utilize a aba "Venda Direta no Balcão".', 'Pour les cafés express ou ventes au comptoir sans table, utilisez l’onglet "Vente Directe au Comptoir".'],
+    ['Si necesitas eliminar un platillo que ya había sido enviado a cocina, el sistema solicitará el motivo y lo registrará en la bitácora del Super Admin.', 'If you need to remove a dish already sent to the kitchen, the system requires a reason and logs it in the Super Admin audit trail.', 'Se precisar remover um prato já enviado à cozinha, o sistema solicitará o motivo e registrará na auditoria do Super Admin.', 'Si vous devez supprimer un plat déjà envoyé en cuisine, le système demande un motif et l’enregistre dans l’audit Super Admin.'],
+    ['Si un insumo obligatorio de la receta llega a cero, el Portal del Menú Digital QR oculta o bloquea automáticamente ese platillo en tiempo real para evitar que un mesero o cliente ordene un plato agotado.', 'If a required recipe ingredient reaches zero, the Digital QR Menu Portal automatically hides or locks that dish in real time to prevent ordering out-of-stock items.', 'Se um insumo obrigatório chegar a zero, o Portal do Cardápio Digital QR oculta ou bloqueia o prato automaticamente em tempo real.', 'Si un ingrédient obligatoire tombe à zéro, le Menu Numérique QR masque ou bloque automatiquement le plat en temps réel.'],
+    ['. Control integral de pre-alertas Amazon/Shein/eBay, bodega Miami, manifiestos aéreos/marítimos, facturación térmica POS y reparto puerta a puerta con firma digital.', '. End-to-end management of Amazon/Shein/eBay pre-alerts, Miami warehouse, air/sea manifests, thermal POS billing, and door-to-door delivery with digital signature.', '. Controle integral de pré-alertas Amazon/Shein/eBay, galpão Miami, manifestos aéreos/marítimos, faturamento PDV térmico e entrega porta a porta com assinatura digital.', '. Gestion intégrale des pré-alertes Amazon/Shein/eBay, entrepôt Miami, manifestes aériens/maritimes, facturation PDV et livraison porte-à-porte avec signature.'],
+    ['Acceso total a las 3 sucursales, finanzas, corte global, configuración White-Label y bitácora de auditoría.', 'Full access to all 3 branches, finances, global cash close, White-Label settings, and immutable audit log.', 'Acesso total às 3 filiais, finanças, fechamento global, configuração White-Label e auditoria.', 'Accès total aux 3 agences, finances, clôture globale, configuration Marque Blanche et journal d’audit.'],
+    ['Aduana', 'Customs', 'Alfândega', 'Douane'],
+    ['En Aduana', 'In Customs', 'Na Alfândega', 'En Douane'],
+    ['🛃 En Aduana (DGA)', '🛃 In Customs Clearance (DGA)', '🛃 Na Alfândega (DGA)', '🛃 En Douane (DGA)'],
+    ['Nicaragua (Aduana Aérea & Central)', 'Destination (Air & Central Customs)', 'Destino (Alfândega Aérea e Central)', 'Destination (Douane Aérienne & Centrale)'],
+    ['Al finalizar el turno (Matutino, Vespertino o Jornada Completa), el cajero ingresa el efectivo físico contado. El sistema compara contra el saldo esperado y genera el Acta de Corte.', 'At the end of the shift (Morning, Afternoon, or Full Day), the cashier enters physical counted cash. The system compares it against expected balance and issues the Cash Close Report.', 'Ao final do turno, o operador informa o dinheiro físico contado. O sistema compara com o saldo esperado e emite a Ata de Fechamento.', 'En fin de service, le caissier saisit les espèces comptées. Le système compare au solde attendu et génère le Procès-Verbal de Clôture.'],
+    ['Arqueo & Corte de Caja Diario', 'Daily Cash Count & Register Close', 'Conferência e Fechamento de Caixa Diário', 'Comptage & Clôture de Caisse Quotidienne'],
+    ['Consolidación de Carga & Manifiestos (', 'Cargo Consolidation & Manifests (', 'Consolidação de Carga e Manifestos (', 'Consolidation de Fret & Manifestes ('],
+    ['Control del corredor logístico USA ↔ Nicaragua, liberación en Aduana (DGA) y enrutamiento multi-sede.', 'Control of the USA ↔ Destination logistics corridor, Customs clearance, and multi-branch routing.', 'Controle do corredor logístico EUA ↔ Destino, desembaraço alfandegário e roteamento multi-filial.', 'Contrôle du corridor logistique USA ↔ Destination, dédouanement et routage multi-agences.'],
+    ['Diario', 'Daily Ledger', 'Diário', 'Journal'],
+    ['Direcciones de sede central en Nicaragua, casillero en Miami/USA y canales oficiales.', 'Headquarters address, Miami/USA locker shipping address, and official contact channels.', 'Endereços da sede central, locker em Miami/EUA e canais oficiais de atendimento.', 'Adresses du siège principal, casier à Miami/USA et canaux officiels.'],
+    ['Dirección Oficial de Casillero en Miami / USA (Shipping Address)', 'Official Miami / USA Locker Shipping Address', 'Endereço Oficial do Locker em Miami / EUA (Shipping Address)', 'Adresse Officielle du Casier à Miami / USA (Shipping Address)'],
+    ['El sistema aplica automáticamente la tarifa por libra según modalidad (Aéreo/Marítimo) y categoría (VIP/Regular), mostrando el total exacto en Dólares (USD) y Córdobas (NIO) junto con el cálculo de vuelto.', 'The system automatically applies the per-pound rate by mode (Air/Sea) and tier (VIP/Regular), displaying exact totals in USD and local currency with change calculation.', 'O sistema aplica automaticamente a tarifa por libra segundo modalidade (Aéreo/Marítimo) e categoria (VIP/Regular), exibindo o total em USD e moeda local com troco.', 'Le système applique automatiquement le tarif à la livre selon le mode (Aérien/Maritime) et la catégorie (VIP/Standard) en double devise.'],
+    ['En "Personalizar Marca & Seguridad", se carga el logo desde la PC y se configuran los datos fiscales, dirección de casillero en Miami, tasas de cambio y pie de ticket térmico.', 'In "Customize Brand & Security", upload your logo from PC and configure tax details, Miami locker address, exchange rates, and thermal receipt footer.', 'Em "Personalizar Marca e Segurança", carregue o logo do PC e configure dados fiscais, endereço do locker em Miami, câmbio e rodapé do cupom.', 'Dans "Personnaliser Marque & Sécurité", importez le logo et configurez les données fiscales, l’adresse à Miami, le taux de change et le pied de ticket.'],
+    ['En el módulo "4 Usuarios, Roles & 3 Sucursales", el Super Admin administra las credenciales, sucursales asignadas y estado operativo de los 4 roles sin exceder el límite de licencia.', 'In the "4 Users, Roles & 3 Branches" module, the Super Admin manages credentials, assigned branches, and operational status for all 4 roles within the license limit.', 'No módulo "4 Usuários, Perfis e 3 Filiais", o Super Admin gerencia credenciais, filiais atribuídas e status dos 4 perfis.', 'Dans le module "4 Utilisateurs, Rôles & 3 Agences", le Super Admin gère les identifiants, agences et statuts des 4 rôles.'],
+    ['En la pestaña de Manifiestos del WMS, el operador agrupa múltiples guías en una valija aérea (AWB) o contenedor marítimo (BL), avanzando todas las guías a Etapa 3 en un solo clic.', 'In the WMS Manifests tab, the operator consolidates multiple airway bills into an air master bag (AWB) or sea container (BL), advancing all packages to Stage 3 in one click.', 'Na aba de Manifestos do WMS, o operador agrupa múltiplas guias em uma mala aérea (AWB) ou contêiner marítimo (BL), avançando para a Etapa 3 em 1 clique.', 'Dans l’onglet Manifestes du WMS, l’opérateur regroupe plusieurs colis dans un manifeste aérien (AWB) ou maritime (BL) en un clic.'],
+    ['Escaneo de paquetes en Miami, pesaje digital, vinculación de Order ID de Amazon/Shein y despacho de manifiestos.', 'Package scanning in Miami, digital scale weighing, Amazon/Shein Order ID linking, and manifest dispatch.', 'Escaneamento de pacotes em Miami, pesagem digital, vinculação de Order ID Amazon/Shein e despacho de manifestos.', 'Scan des colis à Miami, pesée numérique, liaison Order ID Amazon/Shein et expédition des manifestes.'],
+    ['Facturación térmica 58mm/80mm, atención en ventanilla, cobros bimoneda USD/NIO y corte de caja diario.', '58mm/80mm thermal billing, counter service, dual-currency collections, and daily cash register close.', 'Faturamento térmico 58mm/80mm, atendimento de balcão, cobrança bimoeda e fechamento de caixa diário.', 'Facturation thermique 58mm/80mm, service au guichet, encaissement double devise et clôture quotidienne.'],
+    ['Guardar Movimiento Financiero', 'Save Financial Transaction', 'Salvar Movimento Financeiro', 'Enregistrer la Transaction Financière'],
+    ['Guía & Casillero', 'AWB & Locker', 'Guia e Locker', 'Bordereau & Casier'],
+    ['Guía visual paso a paso con infografías de alta resolución para el personal de bodega en Miami, cajeros POS, flota de reparto de última milla y gerencia general.', 'Step-by-step visual guide with high-resolution infographics for Miami warehouse staff, POS cashiers, last-mile delivery fleet, and general management.', 'Guia visual passo a passo com infográficos em alta definição para equipe de galpão em Miami, caixas PDV, frota de entrega e gerência.', 'Guide visuel pas à pas avec infographies HD pour l’entrepôt de Miami, les caissiers PDV, la flotte de livraison et la direction.'],
+    ['Ir a Bodega WMS & Manifiestos', 'Go to WMS Warehouse & Manifests', 'Ir para Galpão WMS e Manifestos', 'Aller à l’Entrepôt WMS & Manifestes'],
+    ['Ir a Control de Manifiestos', 'Go to Manifests Control', 'Ir para Controle de Manifestos', 'Aller au Contrôle des Manifestes'],
+    ['Kinetix Cargo & Casillero Internacional Express', 'Kinetix Cargo & International Locker Express', 'Kinetix Cargo & Locker Internacional Express', 'Kinetix Cargo & Casier International Express'],
+    ['Logística / Flota y Reparto (Última Milla)', 'Logistics / Fleet & Last-Mile Delivery', 'Logística / Frota e Entrega (Última Milha)', 'Logistique / Flotte & Livraison (Dernier Kilomètre)'],
+    ['Logística / Flota y Reparto', 'Logistics / Fleet & Delivery', 'Logística / Frota e Entrega', 'Logistique / Flotte & Livraison'],
+    ['Usuario 4 - Logística / Flota y Reparto (Última Milla)', 'User 4 - Logistics / Fleet & Last-Mile Delivery', 'Usuário 4 - Logística / Frota e Entrega (Última Milha)', 'Utilisateur 4 - Logistique / Flotte & Livraison'],
+    ['Usuario 4 - Logística / Flota y Reparto', 'User 4 - Logistics / Fleet & Delivery', 'Usuário 4 - Logística / Frota e Entrega', 'Utilisateur 4 - Logistique / Flotte & Livraison'],
+    ['Marcar como pagado/liquidado de inmediato', 'Mark as paid/settled immediately', 'Marcar como pago/quitado imediatamente', 'Marquer comme payé/réglé immédiatement'],
+    ['Paso 4.3 — Ejecución del Corte de Caja Diario por Turno', 'Step 4.3 — Executing Daily Shift Cash Register Close', 'Passo 4.3 — Execução do Fechamento de Caixa Diário por Turno', 'Étape 4.3 — Exécution de la Clôture de Caisse par Équipe'],
+    ['Pesaje digital en Doral, FL, impresión de etiqueta adhesiva 4x6" y armado de manifiestos aéreos y marítimos.', 'Digital weighing in Doral, FL, 4x6" adhesive thermal label printing, and air/sea manifest assembly.', 'Pesagem digital em Doral, FL, impressão de etiqueta adesiva 4x6" e montagem de manifestos aéreos e marítimos.', 'Pesée numérique à Doral, FL, impression d’étiquette 4x6" et création des manifestes aériens et maritimes.'],
+    ['Proceso 4: Facturación en POS, Tarifas VIP/Regular y Corte de Caja Diario', 'Process 4: POS Billing, VIP/Regular Rates & Daily Cash Register Close', 'Processo 4: Faturamento no PDV, Tarifas VIP/Regular e Fechamento de Caixa Diário', 'Processus 4 : Facturation PDV, Tarifs VIP/Standard & Clôture de Caisse'],
+    ['Proceso 5: Operación de Última Milla (Reparto Puerta a Puerta Mobile PWA)', 'Process 5: Last-Mile Operations (Mobile PWA Door-to-Door Delivery)', 'Processo 5: Operação de Última Milha (Entrega Porta a Porta Mobile PWA)', 'Processus 5 : Opérations Dernier Kilomètre (Livraison Porte-à-Porte Mobile PWA)'],
+    ['Puede exportar en cualquier momento el historial de facturación y balance diario a Microsoft Excel (CSV) o PDF ejecutivo.', 'Export billing history and daily financial balance to Microsoft Excel (CSV) or executive PDF at any time.', 'Exporte a qualquer momento o histórico de faturamento e balanço diário para Microsoft Excel (CSV) ou PDF executivo.', 'Exportez à tout moment l’historique de facturation et le bilan quotidien vers Excel (CSV) ou PDF.'],
+    ['Registrar Agente en Directorio', 'Register Carrier / Agent in Directory', 'Cadastrar Agente no Diretório', 'Enregistrer l’Agent dans l’Annuaire'],
+    ['Registrar Entrega POD (Etapa 8)', 'Record POD Delivery (Stage 8)', 'Registrar Entrega POD (Etapa 8)', 'Enregistrer Livraison POD (Étape 8)'],
+    ['Se imprime la etiqueta térmica 4x6" con el código QR, código de barras, casillero del cliente y Order ID de origen, asignando el paquete a un estante físico (ej. MIA-RACK-A1-08).', 'Prints the 4x6" thermal label with QR code, barcode, customer locker, and origin Order ID, assigning the package to a physical warehouse rack (e.g., MIA-RACK-A1-08).', 'Imprime a etiqueta térmica 4x6" com QR Code, código de barras, locker do cliente e Order ID, atribuindo o pacote a uma estante física.', 'Imprime l’étiquette thermique 4x6" avec QR code, code-barres, casier client et Order ID en assignant le colis à un rayon WMS.'],
+    ['Se ingresa el código de seguimiento del transportista estadounidense (USPS, UPS, FedEx, Amazon Logistics TBA o DHL) junto con la factura comercial adjunta y el valor declarado en dólares.', 'Enter the US carrier tracking number (USPS, UPS, FedEx, Amazon Logistics TBA, or DHL) along with the attached commercial invoice and declared USD value.', 'Insira o código de rastreamento da transportadora dos EUA (USPS, UPS, FedEx, Amazon TBA ou DHL) com a fatura comercial e valor declarado.', 'Saisissez le numéro de suivi du transporteur américain (USPS, UPS, FedEx, Amazon TBA ou DHL) avec la facture commerciale et la valeur déclarée.'],
+    ['Si el paquete tiene saldo "Pendiente COD", la tarjeta muestra en alerta ámbar el monto exacto a cobrar en Dólares o Córdobas antes de entregar el paquete.', 'If the package has a "Pending COD" balance, the card highlights in amber the exact amount to collect before handing over the package.', 'Se o pacote tiver saldo "Pendente COD", o cartão destaca em âmbar o valor exato a cobrar antes da entrega.', 'Si le colis a un solde "COD en Attente", la carte affiche en ambre le montant exact à encaisser à la livraison.'],
+    ['Todo paquete viaja asegurado hasta por $100 USD declarados en pre-alerta. Prohibido el transporte de aerosoles, armas, efectivo o sustancias inflamables según regulaciones TSA/DGA.', 'Every package is insured up to $100 USD declared in pre-alert. Transport of aerosols, weapons, cash, or flammable substances is prohibited under TSA/Customs regulations.', 'Todo pacote viaja segurado até $100 USD declarados. Proibido o transporte de aerossóis, armas, dinheiro ou inflamáveis segundo normas TSA/Alfândega.', 'Tout colis est assuré jusqu’à 100 $ USD déclarés. Transport d’aérosols, armes, espèces ou produits inflammables interdit selon les règles TSA/Douane.'],
+    ['Utilice el selector superior del Header para filtrar el inventario y balance financiero por cualquiera de las 3 sucursales o ver el consolidado global.', 'Use the top Header selector to filter inventory and financial balance by any of the 3 branches or view the global consolidated report.', 'Use o seletor superior do cabeçalho para filtrar o estoque e balanço financeiro por qualquer uma das 3 filiais ou ver o consolidado global.', 'Utilisez le sélecteur supérieur pour filtrer le stock et le bilan par agence ou afficher le consolidé global.'],
+    ['Vincular Nuevo Proveedor / Agente', 'Link New Carrier / Freight Agent', 'Vincular Novo Fornecedor / Agente', 'Lier Nouveau Transporteur / Agent'],
+    ['Buscar en tiempo real en el manual (ej: Amazon, Order ID, Miami, Manifiesto, POS, Corte, PIN, Firma, RBAC)...', 'Search manual in real time (e.g., Amazon, Order ID, Miami, Manifest, POS, Close, PIN, Signature, RBAC)...', 'Buscar em tempo real no manual (ex: Amazon, Order ID, Miami, Manifesto, PDV, Fechamento, PIN, Assinatura, RBAC)...', 'Rechercher en temps réel dans le manuel (ex : Amazon, Order ID, Miami, Manifeste, PDV, Clôture, PIN, Signature, RBAC)...'],
+    ['Buscar por Teléfono/Cédula, Order ID Amazon o Guía...', 'Search by Phone/ID, Amazon Order ID, or Internal AWB...', 'Buscar por Telefone/CPF, Order ID Amazon ou Guia...', 'Rechercher par Téléphone/ID, Order ID Amazon ou Bordereau...'],
+    ['Ubicación opcional (ej: Aduana Central Managua)', 'Optional location (e.g., Central Customs Hub)', 'Localização opcional (ex: Alfândega Central)', 'Emplacement optionnel (ex : Douane Centrale)'],
+    ['¡Gracias por confiar sus compras de Amazon, Shein y eBay con nosotros! Revise su mercadería al recibir. Reclamos máximo 24h con factura comercial adjunta.', 'Thank you for trusting us with your Amazon, Shein, and eBay purchases! Please inspect your merchandise upon receipt. Claims within 24h with commercial invoice.', 'Obrigado por confiar suas compras da Amazon, Shein e eBay conosco! Confira sua mercadoria ao receber.', 'Merci de nous confier vos achats Amazon, Shein et eBay ! Vérifiez votre marchandise à la réception.'],
+    ['. Finanzas globales, caja del día, ingresos de otros compañeros, inventarios y proveedores están 100% ocultos.', '. Global finances, daily cash register, other staff earnings, inventory, and suppliers are 100% hidden.', '. Finanças globais, caixa do dia, ganhos de colegas, estoques e fornecedores ficam 100% ocultos.', '. Les finances globales, la caisse du jour, les revenus des collègues, les stocks et fournisseurs sont 100 % masqués.'],
+    ['2. Atención en Silla / Cabina', '2. Chair / Cabin Service', '2. Atendimento na Cadeira / Cabine', '2. Service au Fauteuil / Cabine'],
+    ['ARQUITECTURA DE LICENCIA KINETIX.OPS — LÍMITE ESTRICTO 5 USUARIOS', 'KINETIX.OPS LICENSE ARCHITECTURE — STRICT 5-USER LIMIT', 'ARQUITETURA DE LICENÇA KINETIX.OPS — LIMITE ESTRITO DE 5 USUÁRIOS', 'ARCHITECTURE DE LICENCE KINETIX.OPS — LIMITE STRICTE 5 UTILISATEURS'],
+    ['Actualiza logo, moneda, hitos de Tarjeta VIP (6 y 12 sellos), comisión base y horarios del Portal 24/7 al instante.', 'Instantly updates logo, currency, VIP Card milestones (6 & 12 stamps), base commission, and 24/7 Portal hours.', 'Atualiza logo, moeda, metas do Cartão VIP (6 e 12 selos), comissão base e horários do Portal 24/7 na hora.', 'Met à jour instantanément logo, devise, paliers Carte VIP (6 et 12 tampons), commission de base et horaires 24/7.'],
+    ['Barbero/Estilista:', 'Barber/Stylist:', 'Barbeiro/Estilista:', 'Barbier/Styliste :'],
+    ['Candado Anti-Fraude en Sellos y Canjes (Exige PIN Supervisor 1234 u OTP del Cliente #', 'Anti-Fraud Lock on Stamps & Redemptions (Requires Supervisor PIN 1234 or Client OTP #', 'Trava Antifraude em Selos e Resgates (Exige PIN Supervisor 1234 ou OTP do Cliente #', 'Verrou Anti-Fraude Tampons & Échanges (Exige PIN Superviseur 1234 ou OTP Client #'],
+    ['Capítulo 2: Uso del Portal Público de Reservas Online 24/7 y Gestión de Citas + Walk-Ins en Recepción', 'Chapter 2: Using the 24/7 Public Online Booking Portal & Managing Appointments + Walk-Ins at Front-Desk', 'Capítulo 2: Uso do Portal Público de Reservas Online 24/7 e Gestão de Agenda + Walk-Ins na Recepção', 'Chapitre 2 : Utilisation du Portail Public de Réservation 24/7 & Gestion des Rendez-vous + Walk-Ins'],
+    ['Capítulo 4: Operación de Tarjetas VIP Digitales (6 y 12 Sellos), Candado Anti-Fraude y Radar de Reactivación 30 Días', 'Chapter 4: Operating Digital VIP Cards (6 & 12 Stamps), Anti-Fraud Lock & 30-Day Reactivation Radar', 'Capítulo 4: Operação de Cartões VIP Digitais (6 e 12 Selos), Trava Antifraude e Radar de Reativação 30 Dias', 'Chapitre 4 : Cartes VIP Numériques (6 et 12 Tampons), Verrou Anti-Fraude & Radar de Réactivation 30 Jours'],
+    ['Ciclo administrativo diario: cobro multimoneda en caja, liquidación de comisiones descontando vales, arqueo ciego y control de paquetes spa en cuotas.', 'Daily administrative cycle: multi-currency POS checkout, commission settlement deducting advances, blind cash count, and spa package installments.', 'Ciclo administrativo diário: cobrança multimoeda no caixa, liquidação de comissões descontando vales, conferência cega e pacotes spa.', 'Cycle administratif quotidien : encaissement multidevise, règlement des commissions, comptage caisse et suivi des forfaits spa.'],
+    ['Cola Rápida de Recepción (Walk-Ins & Clientes en Silla / Cabina:', 'Front-Desk Fast Queue (Walk-Ins & Clients in Chair / Cabin:', 'Fila Rápida da Recepção (Walk-Ins e Clientes na Cadeira / Cabine:', 'File Rapide de Réception (Walk-Ins & Clients au Fauteuil / Cabine :'],
+    ['Dirección del local, todas las zonas horarias globales, apertura/cierre de citas y WhatsApp de confirmaciones.', 'Studio address, all global timezones, booking opening/closing hours, and confirmations WhatsApp.', 'Endereço do local, todos os fusos horários globais, abertura/fechamento da agenda e WhatsApp de confirmação.', 'Adresse du salon, tous les fuseaux horaires, heures d’ouverture/fermeture et WhatsApp de confirmation.'],
+    ['El cliente abre el "Portal Público de Reservas 24/7", elige categoría y servicio(s) (viendo duración y precio).', 'The client opens the "24/7 Public Booking Portal", selects category and service(s) (viewing duration and price).', 'O cliente abre o "Portal Público de Reservas 24/7", escolhe categoria e serviço(s) (vendo duração e preço).', 'Le client ouvre le "Portail Public de Réservation 24/7", choisit la catégorie et le(s) service(s) avec durée et tarif.'],
+    ['El especialista ingresa con su PIN personal (ej. Usuario 3 Barbero: PIN 5678). Por regla crítica RBAC, el sistema oculta finanzas globales, caja del día, ingresos de compañeros, costos y proveedores.', 'The specialist signs in with their personal PIN (e.g., User 3 Barber: PIN 5678). Under strict RBAC isolation, global finances, daily cash, peer earnings, costs, and suppliers are hidden.', 'O especialista entra com seu PIN pessoal (ex. Usuário 3 Barbeiro: PIN 5678). Por regra RBAC, finanças globais, caixa, ganhos de colegas e fornecedores ficam ocultos.', 'Le spécialiste se connecte avec son PIN personnel (ex. Utilisateur 3 Barbier : PIN 5678). Par règle RBAC, finances globales, caisse et fournisseurs sont masqués.'],
+    ['En "Clientes, Fichas Técnicas & Tarjetas VIP", selecciona al cliente para ver su Ficha Técnica (número de peine/degradado, fórmula de tinte, alergias y bebida de cortesía) y su Tarjeta VIP de 12 sellos.', 'In "Clients, Technical Sheets & VIP Stamp Cards", select a client to view their Technical Sheet (guard/fade number, hair dye formula, allergies, complimentary drink) and their 12-stamp VIP Card.', 'Em "Clientes, Fichas Técnicas e Cartões VIP", selecione o cliente para ver sua Ficha Técnica (pente/degradê, fórmula de tintura, alergias e bebida) e seu Cartão VIP de 12 selos.', 'Dans "Clients, Fiches Techniques & Cartes VIP", sélectionnez le client pour voir sa Fiche Technique (sabot/dégradé, formule couleur, allergies) et sa Carte VIP 12 tampons.'],
+    ['En "Finanzas Completas", administra el Diario Digital, cobra cuotas pendientes de paquetes Spa en Cuentas por Cobrar (CxC), paga facturas de distribuidores en CxP y ejecuta el Arqueo Ciego / Cierre Z al final de la jornada.', 'In "Full Finance", manage the Digital Daily Ledger, collect pending Spa package installments in Accounts Receivable (AR), pay distributor invoices in AP, and run the Blind Cash Count / Z-Close at end of day.', 'Em "Finanças Completas", gerencie o Diário Digital, receba parcelas de pacotes Spa em Contas a Receber, pague faturas em Contas a Pagar e execute o Fechamento Z.', 'Dans "Finances Complètes", gérez le Journal Numérique, encaissez les échéances Spa dans Créances Clients, réglez les fournisseurs et exécutez la Clôture Z.'],
+    ['En "Comisiones & Liquidación Personal", registra adelantos o vales de efectivo durante la semana; al hacer clic en "Liquidar y Pagar", el sistema descuenta los vales y registra el egreso neto en caja.', 'In "Staff Commissions & Payroll Settlement", record cash advances or vouchers during the week; clicking "Settle & Pay" automatically deducts advances and posts the net payout to the cash ledger.', 'Em "Comissões e Liquidação da Equipe", registre adiantamentos ou vales na semana; ao clicar em "Liquidar e Pagar", o sistema desconta os vales e lança a saída líquida no caixa.', 'Dans "Commissions & Règlement du Personnel", enregistrez les avances durant la semaine ; cliquez sur "Régler & Payer" pour déduire les acomptes et enregistrer le paiement net.'],
+    ['En Recepción ("Agenda 24/7 & Cola Walk-Ins"), el personal visualiza las 3 columnas de especialistas, registra clientes sin cita ("+ Registrar Walk-In") y cambia estados (Agendada -> En Espera -> En Silla / Cabina -> Pasar a POS).', 'At Front-Desk ("24/7 Booking & Walk-In Queue"), staff view all 3 specialist columns, register walk-in guests ("+ Register Walk-In"), and update statuses (Scheduled -> Waiting -> In Chair / Cabin -> Send to POS).', 'Na Recepção ("Agenda 24/7 e Fila Walk-Ins"), a equipe visualiza as 3 colunas de especialistas, registra clientes sem hora marcada ("+ Registrar Walk-In") e atualiza status.', 'À la Réception ("Agenda 24/7 & File Walk-Ins"), l’équipe visualise les 3 colonnes de spécialistes, inscrit les clients sans rendez-vous et met à jour les statuts.'],
+    ['Fidelización de clientes con tarjeta digital de sellos vinculada a su teléfono/cédula, validación por PIN/OTP y recuperación automática de clientes inactivos.', 'Client loyalty with digital stamp card linked to phone/ID, PIN/OTP anti-fraud validation, and automated inactive client reactivation.', 'Fidelização de clientes com cartão digital de selos vinculado ao telefone/CPF, validação por PIN/OTP e recuperação automática de inativos.', 'Fidélisation client par carte numérique de tampons liée au téléphone/ID, validation PIN/OTP et relance automatique des clients inactifs.'],
+    ['Frasco Cabina', 'Cabin Bottle', 'Frasco Cabine', 'Flacon Cabine'],
+    ['Hito 1 (Sellos)', 'Milestone 1 (Stamps)', 'Meta 1 (Selos)', 'Palier 1 (Tampons)'],
+    ['Hito 2 Mayor (Sellos)', 'Major Milestone 2 (Stamps)', 'Meta Maior 2 (Selos)', 'Palier Majeur 2 (Tampons)'],
+    ['Ingresa tu Usuario/Correo y PIN asignado, o utiliza los botones de 1 clic para probar Super Admin (`1234`) o Barbero/Estilista (`5678`).', 'Enter your assigned Username/Email and PIN, or use the 1-click buttons to test Super Admin (`1234`) or Barber/Stylist (`5678`).', 'Digite seu Usuário/E-mail e PIN ou use os botões de 1 clique para testar Super Admin (`1234`) ou Barbeiro/Estilista (`5678`).', 'Saisissez votre Identifiant/E-mail et PIN, ou utilisez les boutons 1 clic pour tester Super Admin (`1234`) ou Barbier/Styliste (`5678`).'],
+    ['Intervalo Citas', 'Booking Slot Interval', 'Intervalo de Agendamento', 'Intervalle des Créneaux'],
+    ['Los usuarios 3, 4 y 5 (Barberos, Estilistas y Terapeutas) operan en Vista Ultra-Restringida: solo ven su Registro de Servicios, su Agenda del Día y su contador personal de comisiones.', 'Users 3, 4, and 5 (Barbers, Stylists, and Therapists) operate in Ultra-Restricted View: they only see their Service Registration, Daily Schedule, and personal commission counter.', 'Os usuários 3, 4 e 5 (Barbeiros, Estilistas e Terapeutas) operam em Visão Ultra-Restrita: veem apenas seu Registro de Serviços, Agenda do Dia e comissões pessoais.', 'Les utilisateurs 3, 4 et 5 (Barbiers, Stylistes et Thérapeutes) opèrent en Vue Ultra-Restreinte : uniquement leurs services, agenda du jour et commissions personnelles.'],
+    ['Modelo Lealtad VIP 6 y 12 Sellos + Radar 30 Días', '6 & 12 Stamps VIP Loyalty Model + 30-Day Radar', 'Modelo Fidelidade VIP 6 e 12 Selos + Radar 30 Dias', 'Modèle Fidélité VIP 6 & 12 Tampons + Radar 30 Jours'],
+    ['Nombre del salón/barbería, multi-moneda global, hitos de sellos VIP y pie de ticket térmico.', 'Salon/barbershop name, global multi-currency, VIP stamp milestones, and thermal receipt footer.', 'Nome do salão/barbearia, multimoeda global, metas de selos VIP e rodapé do cupom térmico.', 'Nom du salon/barbier, multidevise globale, paliers de tampons VIP et pied de ticket thermique.'],
+    ['Operación desde el celular del especialista bajo aislamiento estricto: registro de servicios realizados y consulta de comisiones propias sin acceso a finanzas del negocio.', 'Mobile operation from the specialist’s smartphone under strict isolation: record completed chair services and check personal commissions with zero access to business finances.', 'Operação pelo celular do especialista sob isolamento estrito: registro de serviços realizados e consulta das próprias comissões sem acesso às finanças.', 'Opération mobile depuis le smartphone du spécialiste sous isolation stricte : saisie des prestations et suivi des commissions personnelles.'],
+    ['POS / Silla', 'POS / Chair', 'PDV / Cadeira', 'PDV / Fauteuil'],
+    ['Personaliza la identidad corporativa de tu Barbería, Salón de Belleza o Spa, define tu moneda local, los hitos de 6 y 12 sellos de tu Tarjeta VIP Digital y los horarios de tu Portal Público de Reservas 24/7.', 'Customize the corporate identity of your Barbershop, Beauty Salon, or Spa, set your local currency, the 6 & 12 stamp milestones of your Digital VIP Card, and your 24/7 Public Booking Portal hours.', 'Personalize a identidade da sua Barbearia, Salão de Beleza ou Spa, defina sua moeda local, as metas de 6 e 12 selos do Cartão VIP Digital e os horários do Portal 24/7.', 'Personnalisez l’identité de votre Barbier, Salon de Beauté ou Spa, définissez votre devise, les paliers 6 et 12 tampons de la Carte VIP et les horaires du Portail 24/7.'],
+    ['Registra cada cobro POS, acreditación o canje de sellos VIP, liquidación de comisiones y cierre Z.', 'Logs every POS checkout, VIP stamp credit or redemption, commission payroll settlement, and Z-close.', 'Registra cada cobrança PDV, crédito ou resgate de selos VIP, liquidação de comissões e fechamento Z.', 'Enregistre chaque encaissement PDV, crédit ou échange de tampons VIP, règlement de commissions et clôture Z.'],
+    ['Registrar Proveedor de Barbería / Cosmética / Spa', 'Register Barbershop / Cosmetics / Spa Supplier', 'Cadastrar Fornecedor de Barbearia / Cosméticos / Spa', 'Enregistrer Fournisseur Barbier / Cosmétique / Spa'],
+    ['Selecciona a su Barbero, Estilista o Terapeuta preferido (o "Cualquier disponible") y escoge fecha y bloque horario libre (el sistema bloquea descansos y citas ocupadas).', 'Selects their preferred Barber, Stylist, or Therapist (or "Any available") and picks a date and open time slot (the system automatically blocks breaks and booked slots).', 'Seleciona seu Barbeiro, Estilista ou Terapeuta preferido (ou "Qualquer disponível") e escolhe data e horário livre.', 'Sélectionne son Barbier, Styliste ou Thérapeute préféré (ou "Tout disponible") et choisit une date et un créneau libre.'],
+    ['Sellos (Premio Intermedio)', 'Stamps (Mid-Tier Reward)', 'Selos (Prêmio Intermediário)', 'Tampons (Récompense Intermédiaire)'],
+    ['Sellos (Premio Mayor VIP)', 'Stamps (Major VIP Reward)', 'Selos (Prêmio Maior VIP)', 'Tampons (Récompense Majeure VIP)'],
+    ['Sellos Acumulados', 'Accumulated Stamps', 'Selos Acumulados', 'Tampons Cumulés'],
+    ['Sofía Altamirano (Colorista & Estilista)', 'Sofía Altamirano (Colorist & Stylist)', 'Sofía Altamirano (Colorista e Estilista)', 'Sofía Altamirano (Coloriste & Styliste)'],
+    ['Sérum Ácido Hialurónico & Vitamina C Cabina Facial 250ml', 'Hyaluronic Acid & Vitamin C Facial Cabin Serum 250ml', 'Sérum Ácido Hialurônico e Vitamina C Cabine Facial 250ml', 'Sérum Acide Hyaluronique & Vitamine C Cabine Visage 250ml'],
+    ['TARJETA VIP DIGITAL DE LEALTAD • ANTI-FRAUDE OTP #', 'DIGITAL VIP LOYALTY STAMP CARD • ANTI-FRAUD OTP #', 'CARTÃO VIP DIGITAL DE FIDELIDADE • ANTIFRAUDE OTP #', 'CARTE VIP NUMÉRIQUE DE FIDÉLITÉ • ANTI-FRAUDE OTP #'],
+    ['Tarjetas VIP de Sellos Anti-Fraude', 'Anti-Fraud VIP Loyalty Stamp Cards', 'Cartões VIP de Selos Antifraude', 'Cartes VIP de Tampons Anti-Fraude'],
+    ['Tiene 12 sellos acumulados en Tarjeta VIP.', 'Has 12 accumulated stamps on VIP Card.', 'Possui 12 selos acumulados no Cartão VIP.', 'Possède 12 tampons cumulés sur sa Carte VIP.'],
+    ['Usuario 3 — Barbero / Estilista 1 (Vista Ultra-Restringida)', 'User 3 — Barber / Stylist 1 (Ultra-Restricted View)', 'Usuário 3 — Barbeiro / Estilista 1 (Visão Ultra-Restrita)', 'Utilisateur 3 — Barbier / Styliste 1 (Vue Ultra-Restreinte)'],
+    ['Usuario 4 — Barbero / Estilista 2 (Vista Ultra-Restringida)', 'User 4 — Barber / Stylist 2 (Ultra-Restricted View)', 'Usuário 4 — Barbeiro / Estilista 2 (Visão Ultra-Restrita)', 'Utilisateur 4 — Barbier / Styliste 2 (Vue Ultra-Restreinte)'],
+    ['Usuario 5 — Terapeuta Facial / Spa 3 (Vista Ultra-Restringida)', 'User 5 — Facial / Spa Therapist 3 (Ultra-Restricted View)', 'Usuário 5 — Terapeuta Facial / Spa 3 (Visão Ultra-Restrita)', 'Utilisateur 5 — Thérapeute Visage / Spa 3 (Vue Ultra-Restreinte)'],
+    ['Vale de efectivo a Alejandro Rivas (se descuenta en liquidación)', 'Cash advance to Alejandro Rivas (deducted upon settlement)', 'Vale em dinheiro para Alejandro Rivas (descontado na liquidação)', 'Avance en espèces à Alejandro Rivas (déduite au règlement)'],
+    ['Vale de efectivo por $5.00 registrado a Alejandro Rivas.', '$5.00 cash advance recorded for Alejandro Rivas.', 'Adiantamento de $5.00 registrado para Alejandro Rivas.', 'Avance de 5,00 $ enregistrée pour Alejandro Rivas.'],
+    ['Walk-in en recepción lista para pasar a Cabina Spa 1.', 'Walk-in guest at front-desk ready for Spa Cabin 1.', 'Cliente walk-in na recepção pronta para a Cabine Spa 1.', 'Client walk-in à la réception prêt pour la Cabine Spa 1.'],
+    ['Ej: Compra café espresso clientes, factura insumos...', 'Ex: Guest espresso coffee purchase, supplies invoice...', 'Ex: Compra de café espresso para clientes, fatura de insumos...', 'Ex : Achat café espresso clients, facture fournitures...'],
+    ['citas', 'appointments', 'agendamentos', 'rendez-vous'],
+    ['sellos VIP', 'VIP stamps', 'selos VIP', 'tampons VIP'],
+    ['sellos', 'stamps', 'selos', 'tampons'],
+    ['Última visita:', 'Last visit:', 'Última visita:', 'Dernière visite :'],
+    ['¡Gracias por tu visita a Kinetix Barber & Spa Studio! Suma sellos en tu Tarjeta VIP Digital en cada servicio. Reserva 24/7 online.', 'Thank you for visiting Kinetix Barber & Spa Studio! Earn stamps on your Digital VIP Card with every service. Book 24/7 online.', 'Obrigado pela visita ao Kinetix Barber & Spa Studio! Acumule selos no seu Cartão VIP Digital a cada serviço. Agende 24/7 online.', 'Merci de votre visite chez Kinetix Barber & Spa Studio ! Cumulez des tampons sur votre Carte VIP à chaque prestation. Réservez 24/7 en ligne.'],
+    ['🏆 Reglas de Tarjeta VIP de Sellos & Comisión Base', '🏆 VIP Stamp Card Rules & Base Commission', '🏆 Regras do Cartão VIP de Selos e Comissão Base', '🏆 Règles de la Carte VIP & Commission de Base'],
+    ['🔒 Vista Restringida (Solo Silla/Comisión)', '🔒 Restricted View (Chair/Commission Only)', '🔒 Visão Restrita (Apenas Cadeira/Comissão)', '🔒 Vue Restreinte (Fauteuil/Commission Uniquement)'],
+    ['EFECTIVO', 'CASH', 'DINHEIRO', 'ESPÈCES'],
+    ['TRANSFERENCIA', 'TRANSFER', 'TRANSFERÊNCIA', 'VIREMENT'],
+    ['TARJETA', 'CARD', 'CARTÃO', 'CARTE'],
+    ['Listado de Clientes, Suscripciones y Seguimiento de Vencimientos (', 'Members, Subscriptions & Expirations Directory (', 'Lista de Alunos, Assinaturas e Vencimentos (', 'Liste des Membres, Abonnements & Échéances ('],
+    ['Registro de ingresos y gastos, categorías contables, inventario y arqueos de caja.', 'Record income and expenses, accounting categories, inventory, and cash register counts.', 'Registro de receitas e despesas, categorias contábeis, estoque e fechamento de caixa.', 'Saisie des revenus et dépenses, catégories comptables, inventaire et comptages de caisse.'],
+    ['Ver todos los expedientes', 'View all records', 'Ver todos os prontuários', 'Voir tous les dossiers']
   ];
 
   // Ordenar por longitud descendente para que frases largas se reemplacen antes que subfrases
@@ -703,7 +1997,32 @@
     EXACT_TRANSLATION_MAP.fr.set(esText, frText);
   });
 
-  // Reglas dinámicas para textos con números/variables incrustadas (ej. "Mesa 02", "6 Abiertas", "Usuario #1/5", "4 Activas")
+  const WORD_CHAR_RE = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/;
+
+  function replaceWholePhraseWithToken(text, search, tokenFn) {
+    let pos = 0;
+    let idx = text.indexOf(search, pos);
+    if (idx === -1) return text;
+    const checkStart = WORD_CHAR_RE.test(search.charAt(0));
+    const checkEnd = WORD_CHAR_RE.test(search.charAt(search.length - 1));
+    let result = '';
+    while (idx !== -1) {
+      const prevChar = idx > 0 ? text.charAt(idx - 1) : '';
+      const nextChar = (idx + search.length < text.length) ? text.charAt(idx + search.length) : '';
+      const startOk = !checkStart || !prevChar || !WORD_CHAR_RE.test(prevChar);
+      const endOk = !checkEnd || !nextChar || !WORD_CHAR_RE.test(nextChar);
+      if (startOk && endOk) {
+        result += text.slice(pos, idx) + tokenFn();
+      } else {
+        result += text.slice(pos, idx + search.length);
+      }
+      pos = idx + search.length;
+      idx = text.indexOf(search, pos);
+    }
+    result += text.slice(pos);
+    return result;
+  }
+
   function applyDynamicPatterns(text, targetLang) {
     if (targetLang === 'es' || !text) return text;
     let out = text;
@@ -712,31 +2031,160 @@
       out = out
         .replace(/\bMesa\s+(\d+|VIP|QR)/g, 'Table $1')
         .replace(/\bMesas\b/g, 'Tables')
-        .replace(/\bUsuario #(\d+\/\d+)/g, 'User #$1')
-        .replace(/\bUsuario (\d+) —/g, 'User $1 —')
+        .replace(/\bUsuario #(\d+\s*\/\s*\d+)/gi, 'User #$1')
+        .replace(/\bUSUARIO ADICIONAL #(\d+)/gi, 'ADDITIONAL USER #$1')
+        .replace(/\bEJECUTIVO ADICIONAL #(\d+)/gi, 'ADDITIONAL EXECUTIVE #$1')
+        .replace(/\bUsuario (\d+)\s*[—\-]/g, 'User $1 —')
+        .replace(/\bUsuarios Activos:\s*(\d+\s*\/\s*\d+)\s*\(Límite de Licencia\)/gi, 'Active Users: $1 (License Limit)')
+        .replace(/\bUsuarios Activos:\s*(\d+\s*\/\s*\d+)/gi, 'Active Users: $1')
+        .replace(/\bCupos:\s*(\d+\s*\/\s*\d+)/gi, 'Slots: $1')
+        .replace(/(\d+\s*\/\s*\d+)\s+Usuarios\b/gi, '$1 Users')
+        .replace(/(\d+\s*\/\s*\d+)\s+Cupos\b/gi, '$1 Spots')
         .replace(/(\d+)\s+Abiertas\b/g, '$1 Open')
         .replace(/(\d+)\s+Activas\b/g, '$1 Active')
+        .replace(/(\d+)\s+Alertas\b/g, '$1 Alerts')
         .replace(/(\d+)\s+¡Listas!/g, '$1 Ready!')
+        .replace(/(\d+\/\d+)\s+Sellos\b/gi, '$1 Stamps')
+        .replace(/(\d+)\s+facturas?\s+emitidas?\s+hoy\b/gi, '$1 invoices issued today')
+        .replace(/(\d+)\s+facturas?\s+hoy\b/gi, '$1 invoices today')
+        .replace(/(\d+)\s+facturas?\s+pendientes?\s+de\s+pago\b/gi, '$1 pending payable invoices')
+        .replace(/(\d+)\s+cuentas?\s+pendientes?\s+de\s+cobro\b/gi, '$1 pending receivable accounts')
+        .replace(/(\d+)\s+compras?\s+registradas?\b/gi, '$1 recorded purchases')
+        .replace(/(\d+)\s+gastos?\s+registrados?\b/gi, '$1 recorded expenses')
+        .replace(/(\d+)\s+gastos?\s*\+\s*(\d+)\s+compras?\b/gi, '$1 expenses + $2 purchases')
+        .replace(/(\d+)\s+comprobantes?(\s+emitidos?)?\b/gi, '$1 receipts')
+        .replace(/(\d+)\s+transacciones?(\s+registradas?)?\b/gi, '$1 transactions')
+        .replace(/(\d+)\s+movimientos?\b/gi, '$1 movements')
+        .replace(/(\d+)\s+registros?(\s+de\s+gasto)?\b/gi, '$1 records')
+        .replace(/(\d+)\s+órdenes?\s+de\s+compra\b/gi, '$1 purchase orders')
+        .replace(/(\d+)\s+guías\b/gi, '$1 airway bills')
+        .replace(/(\d+)\s+unidades\s+despachadas\b/gi, '$1 units served')
+        .replace(/(\d+)\s+comandas\b/gi, '$1 kitchen orders')
+        .replace(/\blistas\s+o\s+entregadas\s+hoy\b/gi, 'ready or delivered today')
+        .replace(/\bmesa\(s\)\s+lista\(s\)\s+para\s+servir\b/gi, 'table(s) ready to serve')
+        .replace(/(\d+)\s+en\s+Cocina\b/g, '$1 in Kitchen')
+        .replace(/\bBasado en\b/g, 'Based on')
+        .replace(/\bemitidas\b/g, 'issued')
+        .replace(/(\d+)\s+tickets\s+cobrados\s+hoy\s*•\s*Bimoneda/gi, '$1 tickets billed today • Dual-Currency')
+        .replace(/(\d+)\s+atendidas\b/gi, '$1 completed')
+        .replace(/(\d+)\s+servicios\b/gi, '$1 services')
+        .replace(/\bTop Servicio:/gi, 'Top Service:')
+        .replace(/\bFacturado:/gi, 'Billed:')
+        .replace(/\bComisión:/gi, 'Commission:')
+        .replace(/\bCosto Almacén:/gi, 'Warehouse Cost:')
+        .replace(/\bFlujo Caja Neto:/gi, 'Net Cash Flow:')
+        .replace(/\bCaja Chica\s*\/\s*Insumos:/gi, 'Petty Cash / Supplies:')
+        .replace(/\bCaja Neta:/gi, 'Net Cash:')
+        .replace(/\bGastos:\s*([^|]+)\|\s*Compras:/gi, 'Expenses: $1| Purchases:')
+        .replace(/\bEf:\s*([^|]+)\|\s*Tarj:/gi, 'Cash: $1| Card:')
+        .replace(/\((\d+)\s*vtas\)/gi, '($1 sales)')
+        .replace(/\bEfectivo en gaveta\s*\(([^)]+)\)\s*\+\s*Tarjeta\s*\(([^)]+)\)/gi, 'Cash in drawer ($1) + Card ($2)')
+        .replace(/\bMargen Neto Real:\s*([^\s]+)\s*s\/\s*ventas/gi, 'Actual Net Margin: $1 on sales')
+        .replace(/\bMargen Neto:/gi, 'Net Margin:')
+        .replace(/\bGanancia:/gi, 'Profit:')
+        .replace(/\bPor Cobrar \(Pacientes\):/gi, 'Receivables (Patients):')
+        .replace(/\bPor Pagar \(Proveedores\):/gi, 'Payables (Suppliers):')
+        .replace(/\bIngresos de Hoy:/gi, 'Today’s Income:')
+        .replace(/\bAbonado:/gi, 'Paid:')
+        .replace(/\bNeto:/gi, 'Net:')
+        .replace(/\bHoy:/gi, 'Today:')
+        .replace(/\bGastos:/gi, 'Expenses:')
+        .replace(/\bCosto:/gi, 'Cost:')
+        .replace(/\bVenta:/gi, 'Sale:')
+        .replace(/\bMargen:/gi, 'Margin:')
+        .replace(/\bVence en\s+(\d+)\s*d(?:ías)?\b/gi, 'Expires in $1d')
+        .replace(/\bVencido hace\s+(\d+)\s*d(?:ías)?\b/gi, 'Expired $1d ago')
+        .replace(/\bHora actual en\s+([^:]+):/gi, 'Current time in $1:')
+        .replace(/\bAtletas Inscritos Hoy\s*\((\d+)\):/gi, 'Enrolled Athletes Today ($1):')
+        .replace(/\bCatálogo de Inventario & Márgenes\s*\((\d+)\s*ítems?\)/gi, 'Inventory & Margins Catalog ($1 items)')
+        .replace(/\bMovimientos Contables del Período\s*\((\d+)\)/gi, 'Period Accounting Transactions ($1)')
+        .replace(/\bListado de Clientes, Suscripciones y Seguimiento de Vencimientos\s*\((\d+)\)/gi, 'Members, Subscriptions & Expirations Directory ($1)')
+        .replace(/\bHistorial de Compras \/ Facturas a Proveedores\s*\((\d+)\)/gi, 'Supplier Purchases / Invoices History ($1)')
+        .replace(/\bAdministración de Usuarios del Sistema y Contraseñas\s*\(([^)]+)\)/gi, 'System Users & Passwords Administration ($1)')
+        .replace(/\bSuscripciones Disponibles\s*\((\d+)\)/gi, 'Available Memberships ($1)')
+        .replace(/\bProductos de Mostrador\s*\((\d+)\)/gi, 'Counter Products ($1)')
+        .replace(/\bCobrar y Renovar\s*\(([^)]+)\)/gi, 'Collect & Renew ($1)')
+        .replace(/\bCobrar POS\s*\(([^)]+)\)/gi, 'Bill in POS ($1)')
+        .replace(/\(Hoy\)/gi, '(Today)')
+        .replace(/\b(lun|lunes),\s*/gi, 'Mon, ')
+        .replace(/\b(mar|martes),\s*/gi, 'Tue, ')
+        .replace(/\b(mié|mie|miércoles),\s*/gi, 'Wed, ')
+        .replace(/\b(jue|jueves),\s*/gi, 'Thu, ')
+        .replace(/\b(vie|viernes),\s*/gi, 'Fri, ')
+        .replace(/\b(sáb|sab|sábado),\s*/gi, 'Sat, ')
+        .replace(/\b(dom|domingo),\s*/gi, 'Sun, ')
+        .replace(/\b(\d+)\s+de\s+noviembre\s+de\s+(\d{4})/gi, 'November $1, $2')
+        .replace(/(\d+)\s+años\s*·\s*Sangre:/gi, '$1 yrs · Blood:')
+        .replace(/\((\d+)\s+años\)/gi, '($1 yrs)')
+        .replace(/ÚLTIMA CONSULTA\s*\(([^)]+)\):/gi, 'LAST CONSULTATION ($1):')
         .replace(/Detalle de Consumo en /g, 'Order Details for ')
         .replace(/\bSaldo Mesa:/g, 'Table Balance:')
         .replace(/\bPersonaliza también el Mensaje al Pie/g, 'Also customize the Footer Message');
     } else if (targetLang === 'pt') {
       out = out
-        .replace(/\bUsuario #(\d+\/\d+)/g, 'Usuário #$1')
-        .replace(/\bUsuario (\d+) —/g, 'Usuário $1 —')
+        .replace(/\bUsuario #(\d+\s*\/\s*\d+)/gi, 'Usuário #$1')
+        .replace(/\bUSUARIO ADICIONAL #(\d+)/gi, 'USUÁRIO ADICIONAL #$1')
+        .replace(/\bEJECUTIVO ADICIONAL #(\d+)/gi, 'EXECUTIVO ADICIONAL #$1')
+        .replace(/\bUsuario (\d+)\s*[—\-]/g, 'Usuário $1 —')
+        .replace(/\bUsuarios Activos:\s*(\d+\s*\/\s*\d+)\s*\(Límite de Licencia\)/gi, 'Usuários Ativos: $1 (Limite da Licença)')
+        .replace(/\bUsuarios Activos:\s*(\d+\s*\/\s*\d+)/gi, 'Usuários Ativos: $1')
+        .replace(/(\d+\s*\/\s*\d+)\s+Usuarios\b/gi, '$1 Usuários')
+        .replace(/(\d+\s*\/\s*\d+)\s+Cupos\b/gi, '$1 Vagas')
         .replace(/(\d+)\s+Abiertas\b/g, '$1 Abertas')
         .replace(/(\d+)\s+Activas\b/g, '$1 Ativas')
+        .replace(/(\d+)\s+Alertas\b/g, '$1 Alertas')
         .replace(/(\d+)\s+¡Listas!/g, '$1 Prontas!')
+        .replace(/(\d+\/\d+)\s+Sellos\b/gi, '$1 Selos')
+        .replace(/(\d+)\s+facturas?\s+emitidas?\s+hoy\b/gi, '$1 faturas emitidas hoje')
+        .replace(/(\d+)\s+facturas?\s+hoy\b/gi, '$1 faturas hoje')
+        .replace(/(\d+)\s+facturas?\s+pendientes?\s+de\s+pago\b/gi, '$1 faturas pendentes de pagamento')
+        .replace(/(\d+)\s+cuentas?\s+pendientes?\s+de\s+cobro\b/gi, '$1 contas pendentes de recebimento')
+        .replace(/(\d+)\s+compras?\s+registradas?\b/gi, '$1 compras registradas')
+        .replace(/(\d+)\s+gastos?\s*\+\s*(\d+)\s+compras?\b/gi, '$1 despesas + $2 compras')
+        .replace(/(\d+)\s+comprobantes?(\s+emitidos?)?\b/gi, '$1 comprovantes')
+        .replace(/(\d+)\s+transacciones?(\s+registradas?)?\b/gi, '$1 transações')
+        .replace(/(\d+)\s+movimientos?\b/gi, '$1 movimentos')
+        .replace(/\bCosto Almacén:/gi, 'Custo Estoque:')
+        .replace(/\bFlujo Caja Neto:/gi, 'Fluxo de Caixa Líquido:')
+        .replace(/\bCaja Chica\s*\/\s*Insumos:/gi, 'Caixa Pequeno / Insumos:')
+        .replace(/\bVence en\s+(\d+)\s*d(?:ías)?\b/gi, 'Vence em $1d')
+        .replace(/\bVencido hace\s+(\d+)\s*d(?:ías)?\b/gi, 'Vencido há $1d')
+        .replace(/\bHora actual en\s+([^:]+):/gi, 'Hora atual em $1:')
+        .replace(/\(Hoy\)/gi, '(Hoje)')
         .replace(/Detalle de Consumo en /g, 'Detalhes do Consumo na ');
     } else if (targetLang === 'fr') {
       out = out
         .replace(/\bMesa\s+(\d+|VIP|QR)/g, 'Table $1')
         .replace(/\bMesas\b/g, 'Tables')
-        .replace(/\bUsuario #(\d+\/\d+)/g, 'Utilisateur #$1')
-        .replace(/\bUsuario (\d+) —/g, 'Utilisateur $1 —')
+        .replace(/\bUsuario #(\d+\s*\/\s*\d+)/gi, 'Utilisateur #$1')
+        .replace(/\bUSUARIO ADICIONAL #(\d+)/gi, 'UTILISATEUR SUPPLÉMENTAIRE #$1')
+        .replace(/\bEJECUTIVO ADICIONAL #(\d+)/gi, 'COMMERCIAL SUPPLÉMENTAIRE #$1')
+        .replace(/\bUsuario (\d+)\s*[—\-]/g, 'Utilisateur $1 —')
+        .replace(/\bUsuarios Activos:\s*(\d+\s*\/\s*\d+)\s*\(Límite de Licencia\)/gi, 'Utilisateurs Actifs : $1 (Limite de Licence)')
+        .replace(/\bUsuarios Activos:\s*(\d+\s*\/\s*\d+)/gi, 'Utilisateurs Actifs : $1')
+        .replace(/(\d+\s*\/\s*\d+)\s+Usuarios\b/gi, '$1 Utilisateurs')
+        .replace(/(\d+\s*\/\s*\d+)\s+Cupos\b/gi, '$1 Places')
         .replace(/(\d+)\s+Abiertas\b/g, '$1 Ouvertes')
         .replace(/(\d+)\s+Activas\b/g, '$1 Actives')
+        .replace(/(\d+)\s+Alertas\b/g, '$1 Alertes')
         .replace(/(\d+)\s+¡Listas!/g, '$1 Prêtes !')
+        .replace(/(\d+\/\d+)\s+Sellos\b/gi, '$1 Tampons')
+        .replace(/(\d+)\s+facturas?\s+emitidas?\s+hoy\b/gi, '$1 factures émises aujourd’hui')
+        .replace(/(\d+)\s+facturas?\s+hoy\b/gi, '$1 factures aujourd’hui')
+        .replace(/(\d+)\s+facturas?\s+pendientes?\s+de\s+pago\b/gi, '$1 factures en attente de paiement')
+        .replace(/(\d+)\s+cuentas?\s+pendientes?\s+de\s+cobro\b/gi, '$1 créances en attente')
+        .replace(/(\d+)\s+compras?\s+registradas?\b/gi, '$1 achats enregistrés')
+        .replace(/(\d+)\s+gastos?\s*\+\s*(\d+)\s+compras?\b/gi, '$1 dépenses + $2 achats')
+        .replace(/(\d+)\s+comprobantes?(\s+emitidos?)?\b/gi, '$1 reçus')
+        .replace(/(\d+)\s+transacciones?(\s+registradas?)?\b/gi, '$1 transactions')
+        .replace(/(\d+)\s+movimientos?\b/gi, '$1 mouvements')
+        .replace(/\bCosto Almacén:/gi, 'Coût Entrepôt :')
+        .replace(/\bFlujo Caja Neto:/gi, 'Flux de Trésorerie Net :')
+        .replace(/\bCaja Chica\s*\/\s*Insumos:/gi, 'Petite Caisse / Fournitures :')
+        .replace(/\bVence en\s+(\d+)\s*d(?:ías)?\b/gi, 'Expire dans $1j')
+        .replace(/\bVencido hace\s+(\d+)\s*d(?:ías)?\b/gi, 'Expiré il y a $1j')
+        .replace(/\bHora actual en\s+([^:]+):/gi, 'Heure actuelle à $1 :')
+        .replace(/\(Hoy\)/gi, '(Aujourd’hui)')
         .replace(/Detalle de Consumo en /g, 'Détails de Commande ')
         .replace(/\bSaldo Mesa:/g, 'Solde Table :');
     }
@@ -755,14 +2203,32 @@
       return origEsText.replace(trimmed, map.get(trimmed));
     }
 
-    // Reemplazo por coincidencia de subcadenas (ordenadas de mayor a menor longitud)
-    let out = origEsText;
+    // Aplicar patrones dinámicos primero (contadores, fechas, montos compuestos)
+    let out = applyDynamicPatterns(origEsText, targetLang);
+    const outTrimmed = out.trim();
+    if (map.has(outTrimmed)) {
+      return out.replace(outTrimmed, map.get(outTrimmed));
+    }
+
+    // Reemplazo protegido por tokens y límites de palabra Unicode (de mayor a menor longitud)
     const idx = targetLang === 'en' ? 1 : targetLang === 'pt' ? 2 : 3;
+    const tokens = [];
     for (let i = 0; i < UI_PHRASE_TABLE.length; i++) {
       const esPhrase = UI_PHRASE_TABLE[i][0];
-      if (esPhrase.length >= 4 && out.includes(esPhrase)) {
-        out = out.split(esPhrase).join(UI_PHRASE_TABLE[i][idx]);
+      if (esPhrase.length >= 3 && out.indexOf(esPhrase) !== -1) {
+        const targetText = UI_PHRASE_TABLE[i][idx];
+        out = replaceWholePhraseWithToken(out, esPhrase, function () {
+          const tIdx = tokens.length;
+          tokens.push(targetText);
+          return '\x01' + tIdx + '\x02';
+        });
       }
+    }
+
+    if (tokens.length > 0) {
+      out = out.replace(/\x01(\d+)\x02/g, function (_, n) {
+        return tokens[parseInt(n, 10)];
+      });
     }
 
     return applyDynamicPatterns(out, targetLang);
@@ -796,6 +2262,22 @@
       const parent = node.parentElement;
       if (!parent) continue;
       if (parent.closest && (parent.closest('#kinetix-cloud-guard-bar') || parent.closest('#kinetix-settings-i18n-card') || parent.closest('#kinetix-cloud-device-modal') || parent.closest('#kinetix-demo-limit-modal') || parent.closest('#kinetix-security-lockout-modal'))) {
+        continue;
+      }
+      if (parent.tagName === 'OPTION' && parent.value && /^[A-Z]{3}$/.test(parent.value) && (node.nodeValue || '').indexOf('—') !== -1) {
+        if (typeof node.__kinetixOrigEs === 'undefined') node.__kinetixOrigEs = node.nodeValue;
+        if (currentLang === 'es') {
+          if (node.nodeValue !== node.__kinetixOrigEs) node.nodeValue = node.__kinetixOrigEs;
+        } else {
+          try {
+            const dn = new Intl.DisplayNames([currentLang], { type: 'currency' });
+            const cname = dn.of(parent.value) || parent.value;
+            const prefix = node.__kinetixOrigEs.split('—')[0];
+            const defSuffix = parent.value === 'USD' ? (currentLang === 'en' ? ' (Default)' : currentLang === 'pt' ? ' (Padrão)' : ' (Par défaut)') : '';
+            const nextOpt = prefix + '— ' + cname.charAt(0).toUpperCase() + cname.slice(1) + defSuffix;
+            if (node.nodeValue !== nextOpt) node.nodeValue = nextOpt;
+          } catch (e) {}
+        }
         continue;
       }
       const tag = parent.tagName;
@@ -843,6 +2325,12 @@
       document.documentElement.lang = clean;
     } catch (e) {}
 
+    if (window.KinetixGlobalIntl) {
+      ['set-currency-code', 'set-clinic-currency-code', 'set-crm-currency-code'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) window.KinetixGlobalIntl.populateCurrencySelect(el, null, el.value, true);
+      });
+    }
     translateDOMTree(document.body);
     updateBadgeUI();
     if (isDemo) {
@@ -938,7 +2426,7 @@
   } else if (pathName.includes('crm')) {
     appKey = 'crm';
     appTitle = 'Kinetix CRM & Cotizador Cloud';
-  } else if (pathName.includes('gym')) {
+  } else if (pathName.includes('gym') || window.location.hostname.toLowerCase().includes('gym') || (document.title && document.title.toLowerCase().includes('gym'))) {
     appKey = 'gym';
     appTitle = 'Kinetix Gym ERP Pro Cloud';
   } else if (pathName.includes('logistics') || pathName.includes('transporte') || pathName.includes('courier')) {
@@ -1415,6 +2903,20 @@
       document.head.appendChild(link);
     }
 
+    if (!document.getElementById('kinetix-cloud-guard-style')) {
+      const st = document.createElement('style');
+      st.id = 'kinetix-cloud-guard-style';
+      st.textContent = `
+        #kinetix-cloud-guard-pill { background-color: rgba(2, 6, 23, 0.92); color: #f1f5f9; border: 1px solid rgba(16, 185, 129, 0.45); }
+        #kinetix-cloud-guard-lang-pill { background-color: rgba(2, 6, 23, 0.92); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+        #kinetix-cloud-guard-lang-pill option { background-color: #0f172a; color: #f8fafc; }
+        html.light #kinetix-cloud-guard-pill, body.light-theme #kinetix-cloud-guard-pill { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+        html.light #kinetix-cloud-guard-lang-pill, body.light-theme #kinetix-cloud-guard-lang-pill { background-color: #ffffff !important; color: #047857 !important; border-color: #cbd5e1 !important; }
+        html.light #kinetix-cloud-guard-lang-pill option, body.light-theme #kinetix-cloud-guard-lang-pill option { background-color: #ffffff; color: #0f172a; }
+      `;
+      document.head.appendChild(st);
+    }
+
     const t = GUARD_UI_TEXTS[currentLang] || GUARD_UI_TEXTS.es;
     const bar = document.createElement('div');
     bar.id = 'kinetix-cloud-guard-bar';
@@ -1425,9 +2927,9 @@
     pill.type = 'button';
     pill.onclick = window.openKinetixDeviceGuardModal;
     pill.title = t.cloudPillTitle(MAX_AUTHORIZED_DEVICES);
-    pill.className = 'px-3 py-1.5 rounded-full bg-slate-950/90 hover:bg-slate-900 border border-emerald-500/40 text-[11px] font-semibold text-slate-200 flex items-center gap-2 shadow-lg backdrop-blur-md transition cursor-pointer';
+    pill.className = 'px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-2 shadow-lg backdrop-blur-md transition cursor-pointer';
     pill.innerHTML = `
-      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
       <span id="kinetix-cloud-guard-badge-text">${t.cloudPill(1, MAX_AUTHORIZED_DEVICES)}</span>
     `;
 
@@ -1435,7 +2937,7 @@
     langSel.id = 'kinetix-cloud-guard-lang-pill';
     langSel.setAttribute('data-kinetix-lang-select', '1');
     langSel.title = 'Language / Idioma / Langue';
-    langSel.className = 'px-2.5 py-1.5 rounded-full bg-slate-950/90 hover:bg-slate-900 border border-emerald-500/40 text-[11px] font-extrabold text-emerald-300 shadow-lg backdrop-blur-md transition cursor-pointer focus:outline-none';
+    langSel.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-extrabold shadow-lg backdrop-blur-md transition cursor-pointer focus:outline-none';
     langSel.innerHTML = `
       <option value="es">🇪🇸 ES</option>
       <option value="en">🇺🇸 EN</option>
@@ -1673,11 +3175,24 @@
       } catch (e) { return code; }
     }
 
-    function getCurrencies() {
-      const seen = new Set(PRIORITY_CURRENCIES.map(function (c) { return c.code; }));
-      const list = PRIORITY_CURRENCIES.slice();
+    function getCurrencies(langOverride) {
+      const lang = langOverride || currentLang || 'es';
+      const defWord = lang === 'en' ? 'Default' : lang === 'pt' ? 'Padrão' : lang === 'fr' ? 'Par défaut' : 'Predeterminado';
       let names = null;
-      try { names = new Intl.DisplayNames(['es'], { type: 'currency' }); } catch (e) {}
+      try { names = new Intl.DisplayNames([lang], { type: 'currency' }); } catch (e) {}
+      const seen = new Set();
+      const list = [];
+      PRIORITY_CURRENCIES.forEach(function (c) {
+        seen.add(c.code);
+        if (lang === 'es') {
+          list.push(c);
+        } else {
+          const locName = (names && names.of(c.code)) || c.code;
+          const capName = locName.charAt(0).toUpperCase() + locName.slice(1);
+          const suffix = c.code === 'USD' ? ' (' + defWord + ')' : '';
+          list.push({ code: c.code, symbol: c.symbol, label: c.symbol + ' ' + c.code + ' — ' + capName + suffix });
+        }
+      });
       let all = [];
       try {
         if (typeof Intl.supportedValuesOf === 'function') all = Intl.supportedValuesOf('currency');
@@ -1737,10 +3252,11 @@
       selectEl.dataset.kinetixAllTz = '1';
     }
 
-    function populateCurrencySelect(selectEl, symbolInputEl, preserveCode) {
-      if (!selectEl || selectEl.dataset.kinetixAllCur === '1') return;
+    function populateCurrencySelect(selectEl, symbolInputEl, preserveCode, forceRefresh) {
+      if (!selectEl) return;
+      if (selectEl.dataset.kinetixAllCur === '1' && !forceRefresh) return;
       const cur = preserveCode || selectEl.value || 'USD';
-      const list = getCurrencies();
+      const list = getCurrencies(currentLang);
       selectEl.innerHTML = '';
       list.forEach(function (c) {
         const opt = document.createElement('option');
@@ -1749,9 +3265,11 @@
         selectEl.appendChild(opt);
       });
       selectEl.value = list.some(function (c) { return c.code === cur; }) ? cur : 'USD';
-      selectEl.addEventListener('change', function () {
-        if (symbolInputEl) symbolInputEl.value = getCurrencySymbol(selectEl.value);
-      });
+      if (selectEl.dataset.kinetixAllCur !== '1') {
+        selectEl.addEventListener('change', function () {
+          if (symbolInputEl) symbolInputEl.value = getCurrencySymbol(selectEl.value);
+        });
+      }
       selectEl.dataset.kinetixAllCur = '1';
     }
 
