@@ -30,9 +30,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <!-- Google Search Console: pega aquí tu código cuando lo verifiques -->
   <!-- <meta name="google-site-verification" content="TU_CODIGO_DE_VERIFICACION" /> -->
-  <!-- Google Analytics 4 (GA4) -->
+  <!-- Google Analytics 4 (GA4) & Meta Pixel (Opcional) -->
   <script>
     window.KINETIX_GA4_ID = 'G-6H53P6TVEC';
+    window.KINETIX_META_PIXEL_ID = ''; // Pega aquí tu ID de Meta Pixel (ej: '123456789012345') cuando lances anuncios en Meta Ads
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     if (window.KINETIX_GA4_ID) {
@@ -43,9 +44,28 @@
       gtag('js', new Date());
       gtag('config', window.KINETIX_GA4_ID);
     }
+    if (window.KINETIX_META_PIXEL_ID) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', window.KINETIX_META_PIXEL_ID);
+      fbq('track', 'PageView');
+    }
     window.kinetixTrack = function(eventName, params) {
       if (window.KINETIX_GA4_ID && typeof gtag === 'function') {
         gtag('event', eventName, params || {});
+      }
+      if (window.KINETIX_META_PIXEL_ID && typeof fbq === 'function') {
+        var metaMap = {
+          view_demo: 'ViewContent',
+          begin_checkout: 'InitiateCheckout',
+          add_payment_info: 'AddPaymentInfo',
+          purchase: 'Purchase',
+          contact_whatsapp: 'Contact'
+        };
+        fbq('track', metaMap[eventName] || 'CustomEvent', params || {});
       }
     };
   </script>
@@ -1223,15 +1243,33 @@
   <!-- FOOTER -->
   <footer class="border-t border-slate-900 bg-slate-950 py-10 text-slate-500 text-xs">
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3 flex-wrap justify-center">
         <img src="kinetix-logo.png" alt="Kinetix.ops Logo" class="w-8 h-8 rounded-lg object-cover border border-emerald-500/40" />
         <span class="text-base font-black text-white">Kinetix<span class="text-emerald-400">.</span>ops</span>
         <span>|</span>
         <span data-i18n="footer_sub">Sistemas Empresariales Cloud &amp; PWA de Automatización</span>
       </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] font-semibold">
+        <button type="button" onclick="openLegalModal('terms')" class="hover:text-emerald-400 transition cursor-pointer">Términos de Licencia</button>
+        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-emerald-400 transition cursor-pointer">Política de Privacidad</button>
+        <button type="button" onclick="openLegalModal('warranty')" class="hover:text-emerald-400 transition cursor-pointer">Garantía &amp; Soporte</button>
+      </div>
       <div data-i18n="footer_copy">&copy; 2026 Kinetix Systems. Todos los derechos reservados.</div>
     </div>
   </footer>
+
+  <!-- MODAL LEGAL: TÉRMINOS DE LICENCIA, PRIVACIDAD Y GARANTÍA -->
+  <div id="legal-modal" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card max-w-xl w-full rounded-3xl p-6 sm:p-8 border border-emerald-500/40 space-y-4 relative max-h-[90dvh] overflow-y-auto my-auto">
+      <button type="button" onclick="closeLegalModal()" class="absolute top-4 right-5 text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold block">DOCUMENTACIÓN LEGAL &amp; CONFIANZA KINETIX.OPS</span>
+      <h3 id="legal-modal-title" class="text-xl font-black text-white">Términos de Licencia</h3>
+      <div id="legal-modal-body" class="text-xs text-slate-300 leading-relaxed space-y-3"></div>
+      <div class="pt-3 border-t border-slate-800 flex justify-end">
+        <button type="button" onclick="closeLegalModal()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <!-- BOTÓN FLOTANTE CIRCULAR DE WHATSAPP (+50587931852) CENTRADO ÓPTICAMENTE -->
   <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-end group">
@@ -1600,9 +1638,14 @@
       document.getElementById('chk-hotmart-btn').href = HOTMART_LINKS[key] || HOTMART_LINKS.pos;
       const ppBtn = document.getElementById('chk-paypal-btn');
       const ppUrl = PAYPAL_LINKS[key];
+      document.getElementById('chk-hotmart-btn').onclick = function() {
+        if (window.kinetixTrack) window.kinetixTrack('add_payment_info', { system: key, method: 'Hotmart', value: 89, currency: 'USD' });
+      };
       if (ppUrl) {
         ppBtn.href = ppUrl;
-        ppBtn.onclick = null;
+        ppBtn.onclick = function() {
+          if (window.kinetixTrack) window.kinetixTrack('add_payment_info', { system: key, method: 'PayPal', value: 89, currency: 'USD' });
+        };
         ppBtn.classList.remove('opacity-70');
       } else {
         ppBtn.href = '#';
@@ -2342,6 +2385,39 @@
       if (isHidden) {
         content.classList.remove('hidden');
         icon.textContent = '−';
+      }
+    }
+
+    function openLegalModal(section) {
+      const titleEl = document.getElementById('legal-modal-title');
+      const bodyEl = document.getElementById('legal-modal-body');
+      const modal = document.getElementById('legal-modal');
+      if (!titleEl || !bodyEl || !modal) return;
+      const content = {
+        terms: {
+          title: 'Términos de Licencia Vitalicia White-Label',
+          html: '<p><strong>1. Alcance de Licencia:</strong> Cada compra de $89 USD otorga una licencia vitalicia de uso comercial para 1 empresa/negocio sin mensualidades ni rentas recurrentes.</p><p><strong>2. Capacidad de Usuarios y Dispositivos:</strong> Habilita hasta <strong>5 dispositivos simultáneos</strong> (1 por usuario) en Gastro ERP + KDS y Salon &amp; Barber ERP Pro, y hasta <strong>4 dispositivos simultáneos</strong> en POS &amp; Inventarios, Gym ERP, Clínica &amp; Citas, CRM &amp; Cotizador y Logistics ERP.</p><p><strong>3. Propiedad White-Label:</strong> Puedes cargar tu propio logotipo, nombre comercial, moneda e identidad fiscal en documentos impresos y tickets térmicos.</p><p><strong>4. Prohibición de Reventa de Código:</strong> La licencia autoriza el uso operativo del sistema en tu negocio, quedando prohibida la redistribución o reventa del código fuente sin autorización escrita de Kinetix.ops.</p>'
+        },
+        privacy: {
+          title: 'Política de Privacidad & Arquitectura Local-First / Cloud',
+          html: '<p><strong>1. Soberanía de tus Datos:</strong> Los registros operativos (ventas, clientes, expedientes clínicos, inventario y finanzas) se almacenan localmente en tu navegador y dispositivo bajo arquitectura PWA.</p><p><strong>2. Respaldos y Sincronización Cloud Opcional:</strong> Puedes exportar e importar toda tu base de datos en formato <code>.JSON</code> en 1 clic, o conectar tu propio proyecto gratuito de Firebase/Supabase para sincronización multi-sucursal sin que Kinetix.ops venda ni comparta tu información comercial.</p><p><strong>3. Pagos Seguros:</strong> Todas las transacciones se procesan directamente en las pasarelas certificadas de PayPal y Hotmart; Kinetix.ops nunca almacena números de tarjeta.</p>'
+        },
+        warranty: {
+          title: 'Garantía Técnica, Actualizaciones & Soporte',
+          html: '<p><strong>1. Activación Inmediata Garantizada:</strong> Al completar tu pago recibes acceso inmediato a la Bóveda de Activación Cloud &amp; PWA y tu código de licencia firmado.</p><p><strong>2. Soporte Técnico Incluido:</strong> Incluye <strong>7 asistencias técnicas anuales gratuitas</strong> por WhatsApp (+505 8793-1852) para puesta en marcha, carga de marca o configuración inicial. Asistencias adicionales tienen un costo de $15 USD.</p><p><strong>3. Garantía de Funcionamiento:</strong> Si presentas algún inconveniente técnico en la activación o ejecución en dispositivos compatibles durante los primeros 7 días, nuestro equipo de ingeniería lo resuelve sin costo o tramita la garantía correspondiente.</p>'
+        }
+      }[section] || { title: 'Información Legal', html: '' };
+      titleEl.textContent = content.title;
+      bodyEl.innerHTML = content.html;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legal-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
       }
     }
   </script>

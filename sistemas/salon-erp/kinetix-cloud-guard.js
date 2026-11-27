@@ -2481,6 +2481,9 @@
           <button type="button" onclick="window.KinetixBackup && window.KinetixBackup.triggerImport()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold cursor-pointer transition">
             ⬆️ Restaurar Respaldo (.JSON)
           </button>
+          <button type="button" onclick="window.KinetixCloudSync && window.KinetixCloudSync.openModal()" class="px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 text-xs font-extrabold cursor-pointer transition">
+            ☁️ Sync Cloud Multi-Sucursal
+          </button>
         </div>
       `;
       if (existingCard && existingCard.nextSibling) {
@@ -2769,6 +2772,239 @@
       inp.click();
     }
   };
+
+  // ============================================================================
+  // E6. MOTOR UNIVERSAL DE SINCRONIZACIÓN CLOUD MULTI-SUCURSAL (FIREBASE / SUPABASE)
+  // Permite conectar 2+ PCs/sucursales usando tu propio proyecto gratuito REST
+  // ============================================================================
+  const CLOUD_SYNC_CFG_KEY = 'KINETIX_CLOUD_SYNC_CFG_' + appKey.toUpperCase();
+  window.KinetixCloudSync = (function () {
+    let syncTimer = null;
+
+    function getConfig() {
+      try {
+        const raw = localStorage.getItem(CLOUD_SYNC_CFG_KEY);
+        return raw ? JSON.parse(raw) : { provider: 'firebase', endpoint: '', apiKey: '', syncId: 'SUCURSAL-01', autoSync: false, lastSyncAt: '' };
+      } catch (e) {
+        return { provider: 'firebase', endpoint: '', apiKey: '', syncId: 'SUCURSAL-01', autoSync: false, lastSyncAt: '' };
+      }
+    }
+
+    function saveConfig(cfg) {
+      try {
+        localStorage.setItem(CLOUD_SYNC_CFG_KEY, JSON.stringify(cfg));
+      } catch (e) {}
+    }
+
+    async function pushNow(silent) {
+      const cfg = getConfig();
+      if (!cfg.endpoint || !cfg.syncId) {
+        if (!silent) alert('Configura primero la URL de tu base de datos Firebase o Supabase y el ID de Sincronización.');
+        return false;
+      }
+      const mainKey = MAIN_STORAGE_KEYS[appKey] || 'KINETIX_POS_SUITE_V3';
+      const raw = localStorage.getItem(mainKey);
+      let parsed = null;
+      try { parsed = raw ? JSON.parse(raw) : null; } catch (e) { parsed = raw; }
+      const payload = {
+        appKey: appKey,
+        syncId: cfg.syncId,
+        updatedAt: new Date().toISOString(),
+        data: parsed
+      };
+
+      try {
+        const cleanUrl = cfg.endpoint.replace(/\/+$/, '');
+        if (cfg.provider === 'supabase') {
+          const url = `${cleanUrl}/rest/v1/kinetix_sync?on_conflict=sync_id`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': cfg.apiKey || '',
+              'Authorization': 'Bearer ' + (cfg.apiKey || ''),
+              'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify({ sync_id: cfg.syncId + '_' + appKey, payload: payload, updated_at: payload.updatedAt })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        } else {
+          const safeId = encodeURIComponent(cfg.syncId + '_' + appKey);
+          const authQ = cfg.apiKey ? `?auth=${encodeURIComponent(cfg.apiKey)}` : '';
+          const url = `${cleanUrl}/kinetix_sync/${safeId}.json${authQ}`;
+          const res = await fetch(url, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        }
+        cfg.lastSyncAt = payload.updatedAt;
+        saveConfig(cfg);
+        if (!silent) alert('✅ Datos sincronizados y respaldados en la Nube correctamente.');
+        return true;
+      } catch (err) {
+        if (!silent) alert('❌ Error al sincronizar con la nube: ' + err.message);
+        return false;
+      }
+    }
+
+    async function pullNow() {
+      const cfg = getConfig();
+      if (!cfg.endpoint || !cfg.syncId) {
+        alert('Configura primero la URL de tu base de datos Firebase o Supabase y el ID de Sincronización.');
+        return false;
+      }
+      const mainKey = MAIN_STORAGE_KEYS[appKey] || 'KINETIX_POS_SUITE_V3';
+      try {
+        const cleanUrl = cfg.endpoint.replace(/\/+$/, '');
+        let remotePayload = null;
+        if (cfg.provider === 'supabase') {
+          const sid = encodeURIComponent(cfg.syncId + '_' + appKey);
+          const url = `${cleanUrl}/rest/v1/kinetix_sync?sync_id=eq.${sid}&select=payload`;
+          const res = await fetch(url, {
+            headers: {
+              'apikey': cfg.apiKey || '',
+              'Authorization': 'Bearer ' + (cfg.apiKey || '')
+            }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const rows = await res.json();
+          remotePayload = rows && rows[0] ? rows[0].payload : null;
+        } else {
+          const safeId = encodeURIComponent(cfg.syncId + '_' + appKey);
+          const authQ = cfg.apiKey ? `?auth=${encodeURIComponent(cfg.apiKey)}` : '';
+          const url = `${cleanUrl}/kinetix_sync/${safeId}.json${authQ}`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          remotePayload = await res.json();
+        }
+        if (!remotePayload || typeof remotePayload.data === 'undefined' || remotePayload.data === null) {
+          alert('ℹ️ No se encontraron datos previos en la nube para el ID "' + cfg.syncId + '".');
+          return false;
+        }
+        localStorage.setItem(mainKey, typeof remotePayload.data === 'string' ? remotePayload.data : JSON.stringify(remotePayload.data));
+        cfg.lastSyncAt = remotePayload.updatedAt || new Date().toISOString();
+        saveConfig(cfg);
+        alert('✅ Datos descargados desde la Nube. El sistema se recargará ahora.');
+        window.location.reload();
+        return true;
+      } catch (err) {
+        alert('❌ Error al descargar desde la nube: ' + err.message);
+        return false;
+      }
+    }
+
+    function openModal() {
+      const existing = document.getElementById('kinetix-cloud-sync-modal');
+      if (existing) existing.remove();
+      const cfg = getConfig();
+      const modal = document.createElement('div');
+      modal.id = 'kinetix-cloud-sync-modal';
+      modal.className = 'fixed inset-0 z-[99995] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto';
+      modal.innerHTML = `
+        <div class="max-w-lg w-full rounded-3xl bg-slate-950 border-2 border-indigo-500/50 p-6 text-left shadow-2xl space-y-4 relative my-auto text-xs">
+          <button type="button" onclick="document.getElementById('kinetix-cloud-sync-modal').remove()" class="absolute top-4 right-5 text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-xl">☁️</div>
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-indigo-400 font-bold block">CONECTOR MULTI-SUCURSAL EN TIEMPO REAL</span>
+              <h3 class="text-base sm:text-lg font-black text-white">Sincronización Cloud (Firebase / Supabase)</h3>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Conecta gratuitamente tu proyecto de <strong>Firebase Realtime DB</strong> o <strong>Supabase</strong> para sincronizar ventas, inventario y citas entre varias sucursales o computadoras.
+          </p>
+          <div class="space-y-3 bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-slate-300 font-bold block mb-1">Proveedor Cloud</label>
+                <select id="kcs-provider" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+                  <option value="firebase" ${cfg.provider === 'firebase' ? 'selected' : ''}>🔥 Firebase Realtime DB</option>
+                  <option value="supabase" ${cfg.provider === 'supabase' ? 'selected' : ''}>⚡ Supabase REST</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-slate-300 font-bold block mb-1">ID de Empresa / Sucursal</label>
+                <input id="kcs-sync-id" type="text" value="${cfg.syncId || 'SUCURSAL-01'}" placeholder="MI-EMPRESA-01" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-emerald-400 font-mono font-bold">
+              </div>
+            </div>
+            <div>
+              <label class="text-slate-300 font-bold block mb-1">URL del Proyecto (Endpoint)</label>
+              <input id="kcs-endpoint" type="url" value="${cfg.endpoint || ''}" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
+            </div>
+            <div>
+              <label class="text-slate-300 font-bold block mb-1">Anon Key / Secret Token (Opcional en Firebase)</label>
+              <input id="kcs-apikey" type="password" value="${cfg.apiKey || ''}" placeholder="eyJhbGciOi..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer pt-1">
+              <input id="kcs-autosync" type="checkbox" ${cfg.autoSync ? 'checked' : ''} class="accent-emerald-400 w-4 h-4">
+              <span class="text-slate-200 font-semibold">Auto-sincronizar en segundo plano al guardar cambios</span>
+            </label>
+            ${cfg.lastSyncAt ? `<div class="text-[10px] text-emerald-400 font-mono">Última sincronización: ${cfg.lastSyncAt}</div>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" id="kcs-save-btn" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">💾 Guardar Config</button>
+            <button type="button" id="kcs-push-btn" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer">☁️ Subir a Nube</button>
+            <button type="button" id="kcs-pull-btn" class="py-2.5 px-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black cursor-pointer">⬇️ Bajar de Nube</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      function persistForm() {
+        const next = {
+          provider: document.getElementById('kcs-provider').value,
+          syncId: document.getElementById('kcs-sync-id').value.trim() || 'SUCURSAL-01',
+          endpoint: document.getElementById('kcs-endpoint').value.trim(),
+          apiKey: document.getElementById('kcs-apikey').value.trim(),
+          autoSync: document.getElementById('kcs-autosync').checked,
+          lastSyncAt: getConfig().lastSyncAt || ''
+        };
+        saveConfig(next);
+        return next;
+      }
+
+      document.getElementById('kcs-save-btn').onclick = function () {
+        persistForm();
+        alert('✅ Configuración de Sincronización Cloud guardada.');
+      };
+      document.getElementById('kcs-push-btn').onclick = function () {
+        persistForm();
+        pushNow(false);
+      };
+      document.getElementById('kcs-pull-btn').onclick = function () {
+        persistForm();
+        pullNow();
+      };
+    }
+
+    // Auto-sync debounced cuando el sistema guarda en MAIN_STORAGE_KEYS[appKey]
+    try {
+      const origSetItem = Storage.prototype.setItem;
+      const targetMainKey = MAIN_STORAGE_KEYS[appKey] || 'KINETIX_POS_SUITE_V3';
+      Storage.prototype.setItem = function (k, v) {
+        origSetItem.apply(this, arguments);
+        if (k === targetMainKey) {
+          const cfg = getConfig();
+          if (cfg.autoSync && cfg.endpoint && cfg.syncId) {
+            clearTimeout(syncTimer);
+            syncTimer = setTimeout(function () {
+              pushNow(true);
+            }, 2500);
+          }
+        }
+      };
+    } catch (e) {}
+
+    return {
+      getConfig: getConfig,
+      saveConfig: saveConfig,
+      pushNow: pushNow,
+      pullNow: pullNow,
+      openModal: openModal
+    };
+  })();
 
   const STORAGE_SESSIONS_KEY = 'KINETIX_CLOUD_SESSIONS_' + appKey.toUpperCase();
   const STORAGE_LICENSE_KEY = 'KINETIX_CLOUD_LICENSE_' + appKey.toUpperCase();
@@ -3168,12 +3404,15 @@
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold text-cyan-300">💾 Copia de Seguridad Local & Cloud (.JSON)</span>
           </div>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button type="button" onclick="window.KinetixBackup && window.KinetixBackup.exportJSON()" class="py-2 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold cursor-pointer transition">
               ⬇️ Exportar (.JSON)
             </button>
             <button type="button" onclick="window.KinetixBackup && window.KinetixBackup.triggerImport()" class="py-2 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-[11px] font-extrabold cursor-pointer transition">
               ⬆️ Restaurar (.JSON)
+            </button>
+            <button type="button" onclick="window.KinetixCloudSync && window.KinetixCloudSync.openModal()" class="py-2 px-3 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 text-[11px] font-extrabold cursor-pointer transition">
+              ☁️ Sync Cloud
             </button>
           </div>
         </div>
