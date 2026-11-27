@@ -114,9 +114,31 @@
           <p class="text-[11px] text-slate-400 mt-1.5 text-center">Demo / Inicial: PIN del Director Principal es <strong class="text-indigo-400 mono">1234</strong></p>
         </div>
         <p id="login-error" class="text-xs text-red-400 text-center font-semibold hidden">PIN incorrecto. Verifica tus credenciales.</p>
-        <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 text-slate-950 font-extrabold text-sm hover:opacity-95 transition shadow-lg">
+        <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 text-slate-950 font-extrabold text-sm hover:opacity-95 transition shadow-lg cursor-pointer">
           Entrar al CRM &rarr;
         </button>
+
+        <!-- Acceso Rápido Demo 1-Clic por Rol + Manual Oficial PDF -->
+        <div class="pt-3 border-t border-slate-800/80 space-y-2">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold block text-center">Acceso Rápido Demo (1 Clic por Rol):</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="quickCrmRoleLogin(1, '1234')" class="px-2.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 text-[11px] font-extrabold transition cursor-pointer">
+              ⚡ Director Comercial (1234)
+            </button>
+            <button type="button" onclick="quickCrmRoleLogin(2, '1111')" class="px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold transition cursor-pointer">
+              🎯 Closer B2B (1111)
+            </button>
+            <button type="button" onclick="quickCrmRoleLogin(3, '2222')" class="px-2.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-[11px] font-extrabold transition cursor-pointer">
+              📞 Especialista SDR (2222)
+            </button>
+            <button type="button" onclick="quickCrmRoleLogin(4, '3333')" class="px-2.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-[11px] font-extrabold transition cursor-pointer">
+              📄 Soporte & Cotizaciones (3333)
+            </button>
+          </div>
+          <button type="button" onclick="openCrmManualModal()" class="w-full mt-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 text-[11px] font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+            <span>📘 Descargar Manual Oficial Kinetix CRM ERP (PDF)</span>
+          </button>
+        </div>
       </div>
 
       <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
@@ -192,7 +214,29 @@
     </aside>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 p-4 md:p-6 overflow-y-auto no-print">
+    <main class="flex-1 p-4 md:p-6 pb-24 md:pb-8 overflow-y-auto no-print">
+
+      <!-- BARRA EJECUTIVA DE COMANDO KINETIX.OPS (CAMBIO DE ROL EN VIVO Y MANUAL PDF) -->
+      <div class="glass rounded-2xl p-3 sm:px-4 mb-4 border border-slate-800 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 font-mono font-extrabold text-[11px]">KINETIX CRM & COTIZADOR B2B PRO</span>
+          <span class="text-[11px] text-slate-400 font-mono hidden sm:inline">Pipeline Kanban Drag & Drop · Cotizador Multi-Ítem PDF · Conversión a Finanzas</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1">
+            <span class="text-[11px] text-slate-400 font-bold">Probar Vista Rol:</span>
+            <select id="header-crm-role-switcher" onchange="quickSwitchCrmRole(this.value)" class="bg-transparent text-indigo-400 font-extrabold text-xs focus:outline-none cursor-pointer">
+              <option value="1">U1: Director Comercial (PIN 1234)</option>
+              <option value="2">U2: Ejecutivo Closer #1 (PIN 1111)</option>
+              <option value="3">U3: Especialista SDR (PIN 2222)</option>
+              <option value="4">U4: Soporte & Cotizaciones (PIN 3333)</option>
+            </select>
+          </div>
+          <button type="button" onclick="openCrmManualModal()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-extrabold text-xs transition cursor-pointer flex items-center gap-1">
+            <span>📘 Manual PDF</span>
+          </button>
+        </div>
+      </div>
 
       <!-- TAB 1: PIPELINE KANBAN & CAPTACIÓN DE LEADS + DASHBOARD COMERCIAL Y FINANCIERO -->
       <section id="tab-pipeline" class="space-y-6">
@@ -286,6 +330,21 @@
               <select id="quote-lead-id" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white font-semibold"></select>
             </div>
             <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-slate-300 font-bold block">Constructor Multi-Ítem de Propuesta Comercial</label>
+                <span class="text-[10px] font-mono text-indigo-400">Calcula subtotal y total automáticamente</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-950/90 border border-indigo-500/30 space-y-2 mb-2.5">
+                <div class="grid grid-cols-12 gap-1.5">
+                  <input id="q-item-name" type="text" placeholder="Concepto / Partida (Ej: Licencia ERP Cloud)" class="col-span-6 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white text-xs">
+                  <input id="q-item-qty" type="number" min="1" value="1" placeholder="Cant." class="col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-2 py-1.5 text-white font-mono text-xs text-center">
+                  <input id="q-item-price" type="number" step="0.01" min="0" value="450" placeholder="Precio ($)" class="col-span-4 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-emerald-400 font-mono font-bold text-xs">
+                </div>
+                <button type="button" onclick="addQuoteLineItem()" class="w-full py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 font-extrabold text-[11px] transition cursor-pointer">
+                  + Añadir Partida / Ítem
+                </button>
+                <div id="quote-line-items-box" class="space-y-1 max-h-28 overflow-y-auto"></div>
+              </div>
               <label class="text-slate-300 font-bold block mb-1">Concepto / Servicio / Productos Cotizados</label>
               <textarea id="quote-items-desc" rows="4" placeholder="1. Implementación Sistema Digital Personalizado - $950&#10;2. Capacitación de Equipo y Soporte - $250" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white"></textarea>
             </div>
@@ -820,6 +879,69 @@
     </div>
   </div>
 
+  <!-- MODAL DEL MANUAL OFICIAL INTERACTIVO & IMPRIMIBLE (KINETIX CRM ERP PRO) -->
+  <div id="crm-manual-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="glass max-w-3xl w-full rounded-3xl p-6 sm:p-8 border-2 border-indigo-500/40 bg-slate-900 space-y-5 shadow-2xl my-auto text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="p-3 rounded-2xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 text-2xl">📘</span>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-indigo-400 font-bold block">DOCUMENTACIÓN COMERCIAL B2B · KINETIX.OPS</span>
+            <h3 class="text-lg sm:text-xl font-black text-white">Manual Oficial de Uso — Kinetix CRM, Pipeline Kanban & Cotizador PDF</h3>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs cursor-pointer shadow-lg">
+            🖨️ Imprimir / Guardar PDF
+          </button>
+          <button type="button" onclick="closeCrmManualModal()" class="text-slate-400 hover:text-white text-2xl leading-none px-2 cursor-pointer">&times;</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[65vh] overflow-y-auto pr-1">
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono font-bold text-[10px]">CAPÍTULO 1 · 4 ROLES COMERCIALES & PIPELINE KANBAN</span>
+          <h4 class="font-extrabold text-white text-sm">Embudo Drag & Drop y Control de Ejecutivos</h4>
+          <p class="text-slate-300 leading-relaxed">Opera con 4 perfiles: <strong>Director Comercial (1234)</strong>, <strong>Closer B2B (1111)</strong>, <strong>Especialista SDR (2222)</strong> y <strong>Soporte & Cotizaciones (3333)</strong>. Arrastre tarjetas entre las 5 columnas Kanban o cambie la etapa desde el selector rápido con actualización de KPIs en tiempo real.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-[10px]">CAPÍTULO 2 · COTIZADOR MULTI-ÍTEM PDF & FIRMA</span>
+          <h4 class="font-extrabold text-white text-sm">Constructor Dinámico de Partidas y Envío WhatsApp</h4>
+          <p class="text-slate-300 leading-relaxed">Agregue múltiples partidas (concepto, cantidad y precio unitario) para calcular automáticamente la inversión total. El PDF formal incluye logotipo corporativo, tabla desglosada, condiciones bancarias, código QR de autenticidad y bloque de firma de aceptación.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold text-[10px]">CAPÍTULO 3 · APROBACIÓN 1-CLIC → GANADO + FINANZAS</span>
+          <h4 class="font-extrabold text-white text-sm">Conversión Automática de Cotización a Cierre Financiero</h4>
+          <p class="text-slate-300 leading-relaxed">Al hacer clic en <strong>✅ Aprobar → Ganado + Finanzas</strong> sobre cualquier cotización, el sistema marca la propuesta como Aprobada, mueve el Lead a <strong>Cerrado Ganado</strong> en el Kanban y registra automáticamente el Ingreso Comercial en Finanzas.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-[10px]">CAPÍTULO 4 · AUTOMATIZACIÓN WA, ADS & BACKUP JSON</span>
+          <h4 class="font-extrabold text-white text-sm">Secuencias de Seguimiento, ROI de Pauta y Respaldo</h4>
+          <p class="text-slate-300 leading-relaxed">Dispare mensajes de Bienvenida, Seguimiento y Cierre en 1 clic por WhatsApp. Controle gastos en Meta/Google Ads, comisiones de Closers, CxC/CxP y exporte o restaure toda su base de datos en formato <strong>.JSON</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR TÁCTIL MOBILE-FIRST (< 768px) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 flex items-center justify-around text-[10px] font-bold no-print">
+    <button type="button" onclick="switchTab('pipeline')" class="flex flex-col items-center gap-0.5 text-indigo-400 px-2 py-1 rounded-lg">
+      <span class="text-base">📊</span><span>Pipeline</span>
+    </button>
+    <button type="button" onclick="switchTab('quotes')" class="flex flex-col items-center gap-0.5 text-cyan-400 px-2 py-1 rounded-lg">
+      <span class="text-base">📑</span><span>Cotizar</span>
+    </button>
+    <button type="button" onclick="switchTab('clients')" class="flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1 rounded-lg">
+      <span class="text-base">📇</span><span>Clientes</span>
+    </button>
+    <button type="button" onclick="switchTab('finances')" class="flex flex-col items-center gap-0.5 text-emerald-400 px-2 py-1 rounded-lg">
+      <span class="text-base">💰</span><span>Finanzas</span>
+    </button>
+    <button type="button" onclick="switchTab('settings')" class="flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1 rounded-lg">
+      <span class="text-base">⚙️</span><span>Marca</span>
+    </button>
+  </nav>
+
   <script>
     const STORAGE_KEY = 'KINETIX_CRM_SUITE_V3';
     const STAGES = ['Nuevo Lead', 'Contactado', 'Cotización Enviada', 'En Negociación', 'Cerrado Ganado'];
@@ -1147,15 +1269,18 @@
       STAGES.forEach(stage => {
         const items = filteredLeads.filter(l => l.stage === stage);
         const col = document.createElement('div');
-        col.className = 'glass rounded-3xl p-4 space-y-3 border border-slate-800/90';
+        col.className = 'glass rounded-3xl p-4 space-y-3 border border-slate-800/90 transition';
+        col.ondragover = function (ev) { ev.preventDefault(); col.classList.add('border-indigo-400'); };
+        col.ondragleave = function () { col.classList.remove('border-indigo-400'); };
+        col.ondrop = function (ev) { col.classList.remove('border-indigo-400'); handleKanbanDrop(ev, stage); };
         col.innerHTML = `
           <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
             <span class="text-xs font-extrabold uppercase tracking-wider ${stage === 'Cerrado Ganado' ? 'text-emerald-400' : 'text-white'}">${stage}</span>
             <span class="px-2 py-0.5 rounded-full bg-slate-800 text-xs font-mono font-bold text-indigo-300">${items.length}</span>
           </div>
-          <div class="space-y-2.5">
+          <div class="space-y-2.5 min-h-[120px]">
             ${items.map(l => `
-              <div class="p-3.5 rounded-2xl bg-slate-900/95 border border-slate-800 hover:border-indigo-500/40 transition space-y-2 text-xs">
+              <div draggable="true" ondragstart="handleKanbanDragStart(event, ${l.id})" class="p-3.5 rounded-2xl bg-slate-900/95 border border-slate-800 hover:border-indigo-500/40 transition space-y-2 text-xs cursor-grab active:cursor-grabbing">
                 <div class="flex items-center justify-between">
                   <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 text-[10px] font-bold">${l.source}</span>
                   <strong class="font-mono text-emerald-400">${fmt(l.value)}</strong>
@@ -1218,7 +1343,56 @@
       closeLeadModal();
     }
 
-    // COTIZACIONES
+    // COTIZACIONES (CON CONSTRUCTOR MULTI-ÍTEM Y APROBACIÓN 1-CLIC → GANADO + FINANZAS)
+    let draftQuoteItems = [];
+
+    function addQuoteLineItem() {
+      const nameInp = document.getElementById('q-item-name');
+      const qtyInp = document.getElementById('q-item-qty');
+      const priceInp = document.getElementById('q-item-price');
+      const name = (nameInp ? nameInp.value : '').trim();
+      const qty = Math.max(1, Number(qtyInp ? qtyInp.value : 1) || 1);
+      const price = Math.max(0, Number(priceInp ? priceInp.value : 0) || 0);
+      if (!name) {
+        alert('Ingresa el concepto o partida a añadir a la cotización.');
+        return;
+      }
+      draftQuoteItems.push({ id: Date.now(), name, qty, price });
+      if (nameInp) nameInp.value = '';
+      if (qtyInp) qtyInp.value = '1';
+      syncDraftQuoteBuilder();
+    }
+
+    function removeQuoteLineItem(id) {
+      draftQuoteItems = draftQuoteItems.filter(x => x.id !== id);
+      syncDraftQuoteBuilder();
+    }
+
+    function syncDraftQuoteBuilder() {
+      const box = document.getElementById('quote-line-items-box');
+      const descEl = document.getElementById('quote-items-desc');
+      const amtEl = document.getElementById('quote-amount');
+      if (!box) return;
+      if (draftQuoteItems.length === 0) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = draftQuoteItems.map((it, i) => `
+        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px]">
+          <span class="text-white font-semibold truncate">${i + 1}. ${it.name} <span class="text-slate-400 font-mono">(${it.qty} x ${fmt(it.price)})</span></span>
+          <div class="flex items-center gap-2 shrink-0">
+            <strong class="font-mono text-emerald-400">${fmt(it.qty * it.price)}</strong>
+            <button type="button" onclick="removeQuoteLineItem(${it.id})" class="text-rose-400 hover:text-rose-300 font-bold cursor-pointer">&times;</button>
+          </div>
+        </div>
+      `).join('');
+
+      const lines = draftQuoteItems.map((it, i) => `${i + 1}. ${it.name} (${it.qty} x ${fmt(it.price)}) — ${fmt(it.qty * it.price)}`);
+      const total = draftQuoteItems.reduce((acc, it) => acc + it.qty * it.price, 0);
+      if (descEl) descEl.value = lines.join('\n');
+      if (amtEl) amtEl.value = total.toFixed(2);
+    }
+
     function createQuote() {
       if (window.KinetixDemoGuard && !window.KinetixDemoGuard.canPerformAction('Crear Cotización')) return;
       const lid = Number(document.getElementById('quote-lead-id').value);
@@ -1230,6 +1404,7 @@
         clientName: lead.name,
         phone: lead.phone,
         desc: document.getElementById('quote-items-desc').value.trim() || 'Propuesta Comercial de Servicios',
+        items: draftQuoteItems.length ? JSON.parse(JSON.stringify(draftQuoteItems)) : null,
         amount: Number(document.getElementById('quote-amount').value) || 0,
         validity: document.getElementById('quote-validity').value.trim(),
         terms: document.getElementById('quote-terms').value.trim(),
@@ -1237,6 +1412,8 @@
         date: crmTodayISO()
       };
       state.quotes.unshift(q);
+      draftQuoteItems = [];
+      syncDraftQuoteBuilder();
       if (lead.stage === 'Nuevo Lead' || lead.stage === 'Contactado') lead.stage = 'Cotización Enviada';
       saveState();
       renderPipeline();
@@ -1244,19 +1421,62 @@
       showQuoteModal(q);
     }
 
+    function approveQuoteToFinance(idx) {
+      if (window.KinetixDemoGuard && !window.KinetixDemoGuard.canPerformAction('Aprobar Cotización a Finanzas')) return;
+      const q = state.quotes[idx];
+      if (!q) return;
+      if (q.status === 'Aprobada') {
+        showQuoteModal(q);
+        return;
+      }
+      q.status = 'Aprobada';
+      const lead = state.leads.find(l => l.id === Number(q.leadId)) || state.leads.find(l => l.name === q.clientName);
+      if (lead) {
+        lead.stage = 'Cerrado Ganado';
+        if (Number(q.amount) > 0) lead.value = Number(q.amount);
+      }
+      state.finances = state.finances || [];
+      state.finances.unshift({
+        id: Date.now(),
+        date: crmTodayISO(),
+        type: 'INGRESO',
+        category: 'Cierre de Proyecto / Licencia',
+        concept: `Cierre Cotización Aprobada ${q.code} — ${q.clientName}`,
+        amount: Number(q.amount || 0),
+        balance: 0,
+        method: 'Transferencia',
+        status: 'PAGADO'
+      });
+      saveState();
+      renderPipeline();
+      renderQuotes();
+      renderClients();
+      renderCRMFinances();
+    }
+
     function renderQuotes() {
       const tbody = document.getElementById('quotes-table-body');
-      tbody.innerHTML = state.quotes.map((q, idx) => `
+      tbody.innerHTML = state.quotes.map((q, idx) => {
+        const isApproved = q.status === 'Aprobada';
+        const statusBadge = isApproved
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">✅ Aprobada</span>`
+          : `<span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-bold">${q.status}</span>`;
+        const approveBtn = isApproved
+          ? ''
+          : `<button onclick="approveQuoteToFinance(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/40 font-extrabold text-[11px] transition cursor-pointer">✅ Aprobar → Ganado + Finanzas</button>`;
+        return `
         <tr class="hover:bg-slate-900/50">
           <td class="py-3 px-3 font-mono font-bold text-indigo-400">${q.code}</td>
           <td class="py-3 px-3 font-bold text-white">${q.clientName}<span class="block text-[10px] text-slate-400 font-normal">${q.date}</span></td>
           <td class="py-3 px-3 font-mono font-bold text-emerald-400">${fmt(q.amount)}</td>
-          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-bold">${q.status}</span></td>
-          <td class="py-3 px-3 text-right">
-            <button onclick="viewQuoteByIdx(${idx})" class="px-3 py-1 rounded-lg bg-indigo-500 text-white font-bold text-xs">📄 Ver PDF / WA</button>
+          <td class="py-3 px-3">${statusBadge}</td>
+          <td class="py-3 px-3 text-right space-x-1 whitespace-nowrap">
+            ${approveBtn}
+            <button onclick="viewQuoteByIdx(${idx})" class="px-3 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs cursor-pointer">📄 Ver PDF / WA</button>
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function viewQuoteByIdx(idx) {
@@ -1267,26 +1487,53 @@
       activeQuote = q;
       const s = state.settings;
       const logoImg = s.logo ? `<img src="${s.logo}" class="h-14 object-contain">` : `<div class="w-12 h-12 rounded-xl bg-slate-900 text-white font-black flex items-center justify-center">CRM</div>`;
+      const itemsTableHTML = (q.items && q.items.length)
+        ? `
+          <table class="w-full text-left text-xs border border-slate-300 rounded-xl overflow-hidden">
+            <thead class="bg-slate-200 text-slate-800 uppercase text-[10px] font-bold">
+              <tr>
+                <th class="py-2 px-3">Partida / Descripción</th>
+                <th class="py-2 px-3 text-center">Cant.</th>
+                <th class="py-2 px-3 text-right">Precio Unit.</th>
+                <th class="py-2 px-3 text-right">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              ${q.items.map(it => `
+                <tr>
+                  <td class="py-2 px-3 font-semibold">${it.name}</td>
+                  <td class="py-2 px-3 text-center font-mono">${it.qty}</td>
+                  <td class="py-2 px-3 text-right font-mono">${fmt(it.price)}</td>
+                  <td class="py-2 px-3 text-right font-mono font-bold">${fmt(it.qty * it.price)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `
+        : `<pre class="font-sans text-sm whitespace-pre-wrap leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200">${q.desc}</pre>`;
+
       document.getElementById('print-quote-area').innerHTML = `
         <div class="flex items-center justify-between border-b-2 border-slate-900 pb-4">
           <div class="flex items-center gap-3">
             ${logoImg}
             <div>
               <h2 class="text-lg font-black uppercase">${s.companyName}</h2>
-              <p class="text-xs text-slate-600">Tel: ${s.phone}</p>
+              <p class="text-xs text-slate-600">Tel: ${s.phone} · ${s.city || ''}, ${s.country || ''}</p>
             </div>
           </div>
           <div class="text-right font-mono">
-            <strong class="text-sm">COTIZACIÓN OFICIAL: ${q.code}</strong>
+            <strong class="text-sm block">COTIZACIÓN OFICIAL: ${q.code}</strong>
             <span class="block text-xs">Fecha: ${q.date} · Validez: ${q.validity}</span>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-bold uppercase">ESTADO: ${q.status}</span>
           </div>
         </div>
-        <div class="bg-slate-100 p-3 rounded-xl border border-slate-300">
-          <strong>PREPARADO PARA:</strong> <span class="text-sm font-bold">${q.clientName}</span>
+        <div class="bg-slate-100 p-3 rounded-xl border border-slate-300 flex items-center justify-between">
+          <div><strong>PREPARADO PARA:</strong> <span class="text-sm font-bold">${q.clientName}</span></div>
+          <span class="font-mono text-xs text-slate-600">${q.phone || ''}</span>
         </div>
         <div class="space-y-2 min-h-[140px]">
-          <h4 class="font-black uppercase text-xs border-b border-slate-300 pb-1">Alcance y Desglose de la Propuesta:</h4>
-          <pre class="font-sans text-sm whitespace-pre-wrap leading-relaxed">${q.desc}</pre>
+          <h4 class="font-black uppercase text-xs border-b border-slate-300 pb-1">Alcance y Desglose de la Propuesta Comercial:</h4>
+          ${itemsTableHTML}
         </div>
         <div class="p-4 bg-slate-900 text-white rounded-xl flex items-center justify-between">
           <span class="font-bold uppercase">Inversión Total Propuesta:</span>
@@ -1295,6 +1542,22 @@
         <div class="text-[11px] text-slate-600 space-y-1 pt-2 border-t border-slate-300">
           <p><strong>Condiciones Comerciales:</strong> ${q.terms}</p>
           <p><strong>Información de Pago:</strong> ${s.bankInfo}</p>
+        </div>
+        <div class="pt-6 border-t-2 border-slate-900 flex items-end justify-between text-xs gap-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-12 h-12 border-2 border-slate-900 p-1 flex items-center justify-center font-mono text-[8px] font-black leading-tight text-center">
+              QR B2B<br>${q.code}
+            </div>
+            <div class="text-[10px] text-slate-600">
+              <strong class="block text-slate-900">PROPUESTA VERIFICADA KINETIX CRM</strong>
+              <span>Folio ${q.code} · ${s.companyName}</span>
+            </div>
+          </div>
+          <div class="text-center">
+            <div class="w-48 border-b border-slate-900 mb-1"></div>
+            <strong>Firma de Aceptación Cliente</strong>
+            <span class="block text-[10px] text-slate-500">${q.clientName}</span>
+          </div>
         </div>
       `;
       document.getElementById('quote-pdf-modal').classList.remove('hidden');
@@ -1876,7 +2139,7 @@
       state.settings.bankInfo = document.getElementById('set-crm-bank').value.trim();
       saveState();
       renderPipeline();
-      renderFinances();
+      renderCRMFinances();
       alert('✅ Marca, país y zona horaria guardadas correctamente en el CRM.');
     }
 
@@ -1898,6 +2161,67 @@
 
     function installAppPrompt() {
       alert('📲 MODO APLICACIÓN INSTALABLE:\n\n• En PC (Chrome/Edge): Haz clic en el icono de instalar aplicación en la barra de direcciones.\n• En Android / iPhone / Tablet: Abre el menú del navegador y elige "Agregar a pantalla de inicio".');
+    }
+
+    // =========================================================================
+    // FUNCIONES MODO PRO EJECUTIVO: ACCESO 1-CLIC, DRAG & DROP KANBAN & MANUAL
+    // =========================================================================
+    function quickCrmRoleLogin(uid, pin) {
+      const sel = document.getElementById('login-user-select');
+      const pinInp = document.getElementById('login-pin-input');
+      if (sel) sel.value = String(uid);
+      if (pinInp) pinInp.value = String(pin);
+      handleLogin();
+      const sw = document.getElementById('header-crm-role-switcher');
+      if (sw && currentUser) sw.value = String(currentUser.id);
+    }
+
+    function quickSwitchCrmRole(uidStr) {
+      const uid = Number(uidStr);
+      const user = (state.users || []).find(u => u.id === uid);
+      if (!user) return;
+      user.active = true;
+      currentUser = user;
+      const nameEl = document.getElementById('active-user-name');
+      const roleEl = document.getElementById('active-user-role');
+      if (nameEl) nameEl.textContent = user.name;
+      if (roleEl) roleEl.textContent = user.role;
+      const isAdmin = user.role === 'ADMIN';
+      document.getElementById('nav-users').classList.toggle('hidden', !isAdmin);
+      document.getElementById('nav-settings').classList.toggle('hidden', !isAdmin);
+      if (!isAdmin) switchTab('pipeline');
+    }
+
+    let draggedLeadId = null;
+    function handleKanbanDragStart(ev, leadId) {
+      draggedLeadId = Number(leadId);
+      if (ev.dataTransfer) {
+        ev.dataTransfer.setData('text/plain', String(leadId));
+      }
+    }
+
+    function handleKanbanDrop(ev, targetStage) {
+      ev.preventDefault();
+      const id = draggedLeadId || Number(ev.dataTransfer ? ev.dataTransfer.getData('text/plain') : 0);
+      if (!id) return;
+      moveLeadStage(id, targetStage);
+      draggedLeadId = null;
+    }
+
+    function openCrmManualModal() {
+      const m = document.getElementById('crm-manual-modal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeCrmManualModal() {
+      const m = document.getElementById('crm-manual-modal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
     }
 
     initApp();

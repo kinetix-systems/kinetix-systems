@@ -1983,7 +1983,66 @@
     ['TARJETA', 'CARD', 'CARTÃO', 'CARTE'],
     ['Listado de Clientes, Suscripciones y Seguimiento de Vencimientos (', 'Members, Subscriptions & Expirations Directory (', 'Lista de Alunos, Assinaturas e Vencimentos (', 'Liste des Membres, Abonnements & Échéances ('],
     ['Registro de ingresos y gastos, categorías contables, inventario y arqueos de caja.', 'Record income and expenses, accounting categories, inventory, and cash register counts.', 'Registro de receitas e despesas, categorias contábeis, estoque e fechamento de caixa.', 'Saisie des revenus et dépenses, catégories comptables, inventaire et comptages de caisse.'],
-    ['Ver todos los expedientes', 'View all records', 'Ver todos os prontuários', 'Voir tous les dossiers']
+    ['Ver todos los expedientes', 'View all records', 'Ver todos os prontuários', 'Voir tous les dossiers'],
+    // --- NUEVAS FUNCIONES MODO PRO EJECUTIVO (POS, CLÍNICA, CRM, GYM & BACKUP) ---
+    ['Acceso Rápido Demo (1 Clic por Rol):', 'Quick Demo Access (1-Click by Role):', 'Acesso Rápido Demo (1 Clique por Perfil):', 'Accès Rapide Démo (1 Clic par Rôle) :'],
+    ['⚡ Admin Principal (1234)', '⚡ Main Admin (1234)', '⚡ Admin Principal (1234)', '⚡ Admin Principal (1234)'],
+    ['🛒 Cajero POS (1111)', '🛒 POS Cashier (1111)', '🛒 Caixa PDV (1111)', '🛒 Caissier PDV (1111)'],
+    ['📦 Almacén / Stock (2222)', '📦 Warehouse / Stock (2222)', '📦 Estoque / Almoxarifado (2222)', '📦 Entrepôt / Stock (2222)'],
+    ['🛡️ Supervisor (3333)', '🛡️ Shift Supervisor (3333)', '🛡️ Supervisor (3333)', '🛡️ Superviseur (3333)'],
+    ['⚡ Director Médico (1234)', '⚡ Medical Director (1234)', '⚡ Diretor Médico (1234)', '⚡ Directeur Médical (1234)'],
+    ['🗓️ Recepción / Citas (1111)', '🗓️ Front-Desk / Booking (1111)', '🗓️ Recepção / Agenda (1111)', '🗓️ Réception / RDV (1111)'],
+    ['🩺 Doctor Especialista (2222)', '🩺 Specialist Doctor (2222)', '🩺 Médico Especialista (2222)', '🩺 Médecin Spécialiste (2222)'],
+    ['💉 Enfermería / Triaje (3333)', '💉 Nursing / Triage (3333)', '💉 Enfermagem / Triagem (3333)', '💉 Infirmerie / Triage (3333)'],
+    ['⚡ Director Comercial (1234)', '⚡ Sales Director (1234)', '⚡ Diretor Comercial (1234)', '⚡ Directeur Commercial (1234)'],
+    ['🎯 Closer B2B (1111)', '🎯 B2B Closer (1111)', '🎯 Closer B2B (1111)', '🎯 Closer B2B (1111)'],
+    ['📞 Especialista SDR (2222)', '📞 SDR Specialist (2222)', '📞 Especialista SDR (2222)', '📞 Spécialiste SDR (2222)'],
+    ['📄 Soporte & Cotizaciones (3333)', '📄 Support & Quotes (3333)', '📄 Suporte e Cotações (3333)', '📄 Support & Devis (3333)'],
+    ['📘 Descargar Manual Oficial Kinetix POS ERP (PDF)', '📘 Download Official Kinetix POS ERP Manual (PDF)', '📘 Baixar Manual Oficial Kinetix PDV ERP (PDF)', '📘 Télécharger le Manuel Officiel Kinetix PDV ERP (PDF)'],
+    ['📘 Descargar Manual Oficial Kinetix Clínica ERP (PDF)', '📘 Download Official Kinetix Clinic ERP Manual (PDF)', '📘 Baixar Manual Oficial Kinetix Clínica ERP (PDF)', '📘 Télécharger le Manuel Officiel Kinetix Clinique ERP (PDF)'],
+    ['📘 Descargar Manual Oficial Kinetix CRM ERP (PDF)', '📘 Download Official Kinetix CRM ERP Manual (PDF)', '📘 Baixar Manual Oficial Kinetix CRM ERP (PDF)', '📘 Télécharger le Manuel Officiel Kinetix CRM ERP (PDF)'],
+    ['🔒 Arqueo Ciego / Corte Z', '🔒 Blind Cash Count / Z-Close', '🔒 Conferência Cega / Fechamento Z', '🔒 Comptage Aveugle / Clôture Z'],
+    ['🔒 Arqueo Ciego & Corte Z de Caja', '🔒 Blind Cash Count & Daily Z-Close', '🔒 Conferência Cega e Fechamento Z de Caixa', '🔒 Comptage Aveugle & Clôture Z de Caisse'],
+    ['Efectivo Físico Contado en Gaveta ($)', 'Physical Counted Cash in Drawer ($)', 'Dinheiro Físico Contado na Gaveta ($)', 'Espèces Physiques Comptées en Caisse ($)'],
+    ['Efectivo Esperado por Sistema', 'System Expected Cash', 'Dinheiro Esperado pelo Sistema', 'Espèces Attendues par le Système'],
+    ['Diferencia / Descuadre de Caja', 'Cash Variance / Difference', 'Diferença / Quebra de Caixa', 'Écart de Caisse'],
+    ['Cuadre Exacto (Sin Diferencias)', 'Exact Match (Zero Variance)', 'Fechamento Exato (Sem Diferenças)', 'Compte Exact (Aucun Écart)'],
+    ['Sobrante de Caja (+)', 'Cash Overage (+)', 'Sobra de Caixa (+)', 'Excédent de Caisse (+)'],
+    ['Faltante de Caja (-)', 'Cash Shortage (-)', 'Falta de Caixa (-)', 'Manquant de Caisse (-)'],
+    ['Ejecutar Corte Z e Imprimir Acta', 'Execute Z-Close & Print Report', 'Executar Fechamento Z e Imprimir Ata', 'Exécuter Clôture Z & Imprimer PV'],
+    ['Historial de Cortes Z Ejecutados', 'Executed Z-Close History', 'Histórico de Fechamentos Z Executados', 'Historique des Clôtures Z Exécutées'],
+    ['Mixto (Efectivo + Tarjeta/Transf.)', 'Split Payment (Cash + Card/Transfer)', 'Misto (Dinheiro + Cartão/Transf.)', 'Mixte (Espèces + Carte/Virement)'],
+    ['🔀 Pago Mixto', '🔀 Split Payment', '🔀 Pagamento Misto', '🔀 Paiement Mixte'],
+    ['Pago:', 'Payment:', 'Pagto:', 'Paiement :'],
+    ['Monto en Efectivo ($)', 'Cash Portion ($)', 'Valor em Dinheiro ($)', 'Montant en Espèces ($)'],
+    ['Resto en Tarjeta / Transf.:', 'Remainder via Card / Transfer:', 'Restante no Cartão / Transf.:', 'Reste par Carte / Virement :'],
+    ['Visor de Ticket Térmico POS (58mm / 80mm)', 'POS Thermal Receipt Viewer (58mm / 80mm)', 'Visualizador de Cupom Térmico PDV (58mm / 80mm)', 'Aperçu du Ticket Thermique PDV (58mm / 80mm)'],
+    ['Formato 58mm (Estándar)', '58mm Format (Standard)', 'Formato 58mm (Padrão)', 'Format 58mm (Standard)'],
+    ['Formato 80mm (Ejecutivo)', '80mm Format (Executive)', 'Formato 80mm (Executivo)', 'Format 80mm (Exécutif)'],
+    ['🖨️ Imprimir Ticket Térmico', '🖨️ Print Thermal Receipt', '🖨️ Imprimir Cupom Térmico', '🖨️ Imprimer Ticket Thermique'],
+    ['📲 Enviar Ticket por WhatsApp', '📲 Send Receipt via WhatsApp', '📲 Enviar Cupom por WhatsApp', '📲 Envoyer Ticket par WhatsApp'],
+    ['Atajos Rápidos: [F2] Cobrar · [F4] Buscar SKU · [ESC] Cerrar', 'Shortcuts: [F2] Charge · [F4] Search SKU · [ESC] Close', 'Atalhos: [F2] Cobrar · [F4] Buscar SKU · [ESC] Fechar', 'Raccourcis : [F2] Encaisser · [F4] Chercher SKU · [ESC] Fermer'],
+    ['🌐 Portal Citas 24/7', '🌐 24/7 Booking Portal', '🌐 Portal Consultas 24/7', '🌐 Portail RDV 24/7'],
+    ['🌐 Portal Público de Citas Médicas Online 24/7', '🌐 24/7 Public Online Medical Appointment Portal', '🌐 Portal Público de Agendamento Médico Online 24/7', '🌐 Portail Public de Prise de Rendez-vous Médical 24/7'],
+    ['Reserve su consulta médica o valoración especializada en tiempo real sin crear contraseña.', 'Book your medical consultation or specialist evaluation in real time without creating a password.', 'Agende sua consulta médica ou avaliação especializada em tempo real sem criar senha.', 'Réservez votre consultation médicale ou évaluation spécialisée en temps réel sans mot de passe.'],
+    ['1. Especialidad / Servicio Clínico', '1. Specialty / Clinical Service', '1. Especialidade / Serviço Clínico', '1. Spécialité / Service Clinique'],
+    ['2. Médico Especialista Asignado', '2. Assigned Medical Specialist', '2. Médico Especialista Designado', '2. Médecin Spécialiste Assigné'],
+    ['3. Fecha de Consulta', '3. Consultation Date', '3. Data da Consulta', '3. Date de Consultation'],
+    ['4. Bloque Horario Disponible', '4. Available Time Slot', '4. Horário Disponível', '4. Créneau Horaire Disponible'],
+    ['5. Nombre Completo del Paciente *', '5. Patient Full Name *', '5. Nome Completo do Paciente *', '5. Nom Complet du Patient *'],
+    ['6. WhatsApp / Teléfono de Contacto *', '6. Contact WhatsApp / Phone *', '6. WhatsApp / Telefone de Contato *', '6. WhatsApp / Téléphone de Contact *'],
+    ['Confirmar Cita Médica Online 24/7', 'Confirm 24/7 Online Medical Appointment', 'Confirmar Consulta Médica Online 24/7', 'Confirmer le Rendez-vous Médical 24/7'],
+    ['Constructor Multi-Ítem de Propuesta Comercial', 'Multi-Item Commercial Proposal Builder', 'Construtor Multi-Item de Proposta Comercial', 'Constructeur Multi-Articles de Proposition Commerciale'],
+    ['+ Añadir Partida / Ítem', '+ Add Line Item', '+ Adicionar Item', '+ Ajouter Ligne / Article'],
+    ['✅ Aprobar → Ganado + Finanzas', '✅ Approve → Won + Finance', '✅ Aprovar → Ganho + Finanças', '✅ Approuver → Gagné + Finances'],
+    ['Aprobada', 'Approved', 'Aprovada', 'Approuvé'],
+    ['📱 Portal Atleta QR', '📱 Athlete QR Portal', '📱 Portal Atleta QR', '📱 Portail Athlète QR'],
+    ['📱 Portal Público del Atleta & Carnet Digital QR', '📱 Public Athlete Portal & Digital QR Membership ID', '📱 Portal Público do Aluno e Cartão Digital QR', '📱 Portail Public de l’Athlète & Carte Numérique QR'],
+    ['Consulte su estado de membresía, días restantes, carnet QR de acceso y rutina IA desde su celular.', 'Check your membership status, remaining days, QR access pass, and AI workout routine from your phone.', 'Consulte o status da sua matrícula, dias restantes, cartão QR de acesso e treino IA pelo celular.', 'Consultez votre abonnement, jours restants, carte QR d’accès et routine IA depuis votre mobile.'],
+    ['💾 Copia de Seguridad Local & Cloud (.JSON)', '💾 Local & Cloud Database Backup (.JSON)', '💾 Backup Local e Cloud do Banco de Dados (.JSON)', '💾 Sauvegarde Locale & Cloud (.JSON)'],
+    ['Exporte toda la base de datos operativa a un archivo seguro (.JSON) o restaure un respaldo previo en 1 clic.', 'Export your entire operational database to a secure (.JSON) file or restore a previous backup in 1 click.', 'Exporte todo o banco de dados operacional para um arquivo seguro (.JSON) ou restaure um backup em 1 clique.', 'Exportez toute la base de données opérationnelle vers un fichier (.JSON) ou restaurez une sauvegarde en 1 clic.'],
+    ['⬇️ Exportar Respaldo (.JSON)', '⬇️ Export Backup (.JSON)', '⬇️ Exportar Backup (.JSON)', '⬇️ Exporter Sauvegarde (.JSON)'],
+    ['⬆️ Restaurar Respaldo (.JSON)', '⬆️ Restore Backup (.JSON)', '⬆️ Restaurar Backup (.JSON)', '⬆️ Restaurer Sauvegarde (.JSON)']
   ];
 
   // Ordenar por longitud descendente para que frases largas se reemplacen antes que subfrases
@@ -2369,40 +2428,189 @@
       if (titleEl) titleEl.textContent = t.settingsLangCardTitle;
       if (descEl) descEl.textContent = t.settingsLangCardDesc;
       if (selEl && selEl.value !== currentLang) selEl.value = currentLang;
-      return;
+    } else {
+      const container = settingsTab.querySelector('.glass') || settingsTab;
+      const card = document.createElement('div');
+      card.id = 'kinetix-settings-i18n-card';
+      card.className = 'p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+      card.innerHTML = `
+        <div class="space-y-1">
+          <span data-i18n-card-title class="text-xs sm:text-sm font-extrabold text-emerald-400 block">${t.settingsLangCardTitle}</span>
+          <p data-i18n-card-desc class="text-[11px] text-slate-300">${t.settingsLangCardDesc}</p>
+        </div>
+        <div class="shrink-0">
+          <select data-kinetix-lang-select class="bg-slate-950 border border-emerald-500/50 rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-white cursor-pointer focus:outline-none">
+            <option value="es">🇪🇸 Español (Latinoamérica & España)</option>
+            <option value="en">🇺🇸 English (USA, UK, Canada & Global)</option>
+            <option value="pt">🇧🇷 Português (Brasil & Portugal)</option>
+            <option value="fr">🇫🇷 Français (France, Canada & Europe)</option>
+          </select>
+        </div>
+      `;
+      const sel = card.querySelector('select');
+      sel.value = currentLang;
+      sel.addEventListener('change', function () {
+        setGlobalLanguage(this.value);
+      });
+
+      const headerDiv = container.firstElementChild;
+      if (headerDiv && headerDiv.nextSibling) {
+        container.insertBefore(card, headerDiv.nextSibling);
+      } else {
+        container.appendChild(card);
+      }
+      existingCard = card;
     }
 
-    const container = settingsTab.querySelector('.glass') || settingsTab;
-    const card = document.createElement('div');
-    card.id = 'kinetix-settings-i18n-card';
-    card.className = 'p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
-    card.innerHTML = `
-      <div class="space-y-1">
-        <span data-i18n-card-title class="text-xs sm:text-sm font-extrabold text-emerald-400 block">${t.settingsLangCardTitle}</span>
-        <p data-i18n-card-desc class="text-[11px] text-slate-300">${t.settingsLangCardDesc}</p>
-      </div>
-      <div class="shrink-0">
-        <select data-kinetix-lang-select class="bg-slate-950 border border-emerald-500/50 rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-white cursor-pointer focus:outline-none">
-          <option value="es">🇪🇸 Español (Latinoamérica & España)</option>
-          <option value="en">🇺🇸 English (USA, UK, Canada & Global)</option>
-          <option value="pt">🇧🇷 Português (Brasil & Portugal)</option>
-          <option value="fr">🇫🇷 Français (France, Canada & Europe)</option>
-        </select>
-      </div>
-    `;
-    const sel = card.querySelector('select');
-    sel.value = currentLang;
-    sel.addEventListener('change', function () {
-      setGlobalLanguage(this.value);
-    });
-
-    const headerDiv = container.firstElementChild;
-    if (headerDiv && headerDiv.nextSibling) {
-      container.insertBefore(card, headerDiv.nextSibling);
-    } else {
-      container.appendChild(card);
+    // E4: Inyectar Tarjeta Universal de Copia de Seguridad & Restauración (.JSON) si el módulo aún no la tiene
+    const hasNativeBackup = settingsTab.innerHTML.indexOf('exportBackupJSON') !== -1;
+    if (!hasNativeBackup && !document.getElementById('kinetix-settings-backup-card')) {
+      const container = settingsTab.querySelector('.glass') || settingsTab;
+      const bCard = document.createElement('div');
+      bCard.id = 'kinetix-settings-backup-card';
+      bCard.className = 'p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-3';
+      bCard.innerHTML = `
+        <div class="space-y-1">
+          <span class="text-xs sm:text-sm font-extrabold text-cyan-400 block">💾 Copia de Seguridad Local & Cloud (.JSON)</span>
+          <p class="text-[11px] text-slate-300">Exporte toda la base de datos operativa a un archivo seguro (.JSON) o restaure un respaldo previo en 1 clic.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="window.KinetixBackup && window.KinetixBackup.exportJSON()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold cursor-pointer transition">
+            ⬇️ Exportar Respaldo (.JSON)
+          </button>
+          <button type="button" onclick="window.KinetixBackup && window.KinetixBackup.triggerImport()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold cursor-pointer transition">
+            ⬆️ Restaurar Respaldo (.JSON)
+          </button>
+        </div>
+      `;
+      if (existingCard && existingCard.nextSibling) {
+        container.insertBefore(bCard, existingCard.nextSibling);
+      } else {
+        container.appendChild(bCard);
+      }
+      if (currentLang !== 'es') {
+        translateDOMTree(bCard);
+      }
     }
   }
+
+  // ============================================================================
+  // E1. MOTOR UNIVERSAL DE COMPRESIÓN AUTOMÁTICA DE LOGOS (<canvas> <= 320x320)
+  // Evita QuotaExceededError en localStorage al subir imágenes pesadas (2MB-8MB)
+  // ============================================================================
+  function compressImageDataUrl(dataUrl, maxDim, callback) {
+    try {
+      if (!dataUrl || typeof dataUrl !== 'string' || dataUrl.indexOf('data:image/') !== 0 || dataUrl.indexOf('data:image/svg') === 0) {
+        callback(dataUrl);
+        return;
+      }
+      const img = new Image();
+      img.onload = function () {
+        try {
+          let w = img.naturalWidth || img.width || 320;
+          let h = img.naturalHeight || img.height || 320;
+          const limit = maxDim || 320;
+          if (w > limit || h > limit) {
+            if (w >= h) {
+              h = Math.max(1, Math.round((h * limit) / w));
+              w = limit;
+            } else {
+              w = Math.max(1, Math.round((w * limit) / h));
+              h = limit;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let out = canvas.toDataURL('image/webp', 0.85);
+          if (!out || out.indexOf('data:image/webp') !== 0 || out.length > dataUrl.length) {
+            const pngOut = canvas.toDataURL('image/png');
+            if (pngOut && pngOut.length < dataUrl.length) out = pngOut;
+          }
+          callback(out && out.length < dataUrl.length ? out : dataUrl);
+        } catch (err) {
+          callback(dataUrl);
+        }
+      };
+      img.onerror = function () {
+        callback(dataUrl);
+      };
+      img.src = dataUrl;
+    } catch (e) {
+      callback(dataUrl);
+    }
+  }
+
+  window.KinetixCompressLogo = function (fileOrDataUrl, callback) {
+    if (!fileOrDataUrl) {
+      if (callback) callback('');
+      return;
+    }
+    if (typeof fileOrDataUrl === 'string') {
+      compressImageDataUrl(fileOrDataUrl, 320, callback);
+      return;
+    }
+    try {
+      const reader = new FileReader();
+      reader._kinetixBypass = true;
+      reader.onload = function (ev) {
+        compressImageDataUrl(ev.target.result, 320, callback);
+      };
+      reader.onerror = function () {
+        if (callback) callback('');
+      };
+      reader.readAsDataURL(fileOrDataUrl);
+    } catch (e) {
+      if (callback) callback('');
+    }
+  };
+
+  // Interceptar FileReader.prototype.readAsDataURL para comprimir automáticamente logos en React y HTML
+  try {
+    const origReadAsDataURL = FileReader.prototype.readAsDataURL;
+    FileReader.prototype.readAsDataURL = function (blob) {
+      const self = this;
+      if (
+        !self._kinetixBypass &&
+        blob &&
+        typeof blob.type === 'string' &&
+        blob.type.indexOf('image/') === 0 &&
+        blob.type.indexOf('svg') === -1 &&
+        blob.size > 28000
+      ) {
+        const helper = new FileReader();
+        helper._kinetixBypass = true;
+        helper.onload = function (ev) {
+          compressImageDataUrl(ev.target.result, 320, function (compressedDataUrl) {
+            try {
+              const parts = compressedDataUrl.split(',');
+              const mimeMatch = parts[0].match(/:(.*?);/);
+              const mime = mimeMatch ? mimeMatch[1] : 'image/webp';
+              const bstr = atob(parts[1]);
+              let n = bstr.length;
+              const u8arr = new Uint8Array(n);
+              while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+              }
+              const smallBlob = new Blob([u8arr], { type: mime });
+              origReadAsDataURL.call(self, smallBlob);
+            } catch (err) {
+              origReadAsDataURL.call(self, blob);
+            }
+          });
+        };
+        helper.onerror = function () {
+          origReadAsDataURL.call(self, blob);
+        };
+        origReadAsDataURL.call(helper, blob);
+        return;
+      }
+      return origReadAsDataURL.call(self, blob);
+    };
+  } catch (e) {}
 
   window.KinetixI18n = {
     getLang: function () { return currentLang; },
@@ -2448,11 +2656,12 @@
   };
   const MAX_AUTHORIZED_DEVICES = MAX_DEVICES_BY_APP[appKey] || 4;
 
+  // E2: Todos los enlaces apuntan directamente a su pasarela oficial PayPal NCP
   const OFFICIAL_CHECKOUT_URLS = {
     gastro: 'https://www.paypal.com/ncp/payment/U6STW4GVVER82',
     salon: 'https://www.paypal.com/ncp/payment/5YHHHD49C3Q7L',
     pos: 'https://www.paypal.com/ncp/payment/6N33BA6V5CXM4',
-    logistics: 'https://kinetix-systems.github.io/kinetix-systems/?comprar=logistics',
+    logistics: 'https://www.paypal.com/ncp/payment/GN7TCJN7XJKSC',
     gym: 'https://www.paypal.com/ncp/payment/F9BEG5X5AJWR8',
     med: 'https://www.paypal.com/ncp/payment/D7L3CB8AWY75Y',
     crm: 'https://www.paypal.com/ncp/payment/5LX3ZS2TR4A22'
@@ -2468,9 +2677,111 @@
     crm: 'KINETIX_CRM_SUITE_V3'
   };
 
+  // E4: Motor Universal de Copia de Seguridad & Restauración (.JSON)
+  window.KinetixBackup = {
+    exportJSON: function () {
+      try {
+        const mainKey = MAIN_STORAGE_KEYS[appKey] || 'KINETIX_POS_SUITE_V3';
+        const rawMain = localStorage.getItem(mainKey);
+        let parsedMain = null;
+        try { parsedMain = rawMain ? JSON.parse(rawMain) : null; } catch (e) { parsedMain = rawMain; }
+
+        const snapshot = {
+          __kinetix_backup: true,
+          version: '5.5-PRO',
+          appKey: appKey,
+          appTitle: appTitle,
+          storageKey: mainKey,
+          exportedAt: new Date().toISOString(),
+          data: parsedMain,
+          extraKeys: {}
+        };
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k !== mainKey && (k.toLowerCase().indexOf('kinetix') !== -1 || k.toLowerCase().indexOf(appKey) !== -1)) {
+            snapshot.extraKeys[k] = localStorage.getItem(k);
+          }
+        }
+        const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = 'Kinetix_Backup_' + appKey.toUpperCase() + '_' + dateStr + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        alert('Error al exportar respaldo JSON: ' + err.message);
+      }
+    },
+    importJSON: function (file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || typeof parsed !== 'object') {
+            alert('❌ Archivo JSON inválido.');
+            return;
+          }
+          const mainKey = MAIN_STORAGE_KEYS[appKey] || 'KINETIX_POS_SUITE_V3';
+          if (parsed.__kinetix_backup && typeof parsed.data !== 'undefined') {
+            const targetKey = parsed.storageKey || mainKey;
+            if (parsed.data !== null) {
+              localStorage.setItem(targetKey, typeof parsed.data === 'string' ? parsed.data : JSON.stringify(parsed.data));
+            }
+            if (parsed.extraKeys && typeof parsed.extraKeys === 'object') {
+              Object.keys(parsed.extraKeys).forEach(function (k) {
+                if (typeof parsed.extraKeys[k] === 'string') {
+                  localStorage.setItem(k, parsed.extraKeys[k]);
+                }
+              });
+            }
+          } else {
+            localStorage.setItem(mainKey, JSON.stringify(parsed));
+          }
+          alert('✅ Copia de seguridad restaurada correctamente. El sistema se recargará ahora.');
+          window.location.reload();
+        } catch (err) {
+          alert('❌ No se pudo procesar el archivo JSON de respaldo.');
+        }
+      };
+      reader.readAsText(file);
+    },
+    triggerImport: function () {
+      let inp = document.getElementById('kinetix-universal-backup-input');
+      if (!inp) {
+        inp = document.createElement('input');
+        inp.type = 'file';
+        inp.id = 'kinetix-universal-backup-input';
+        inp.accept = '.json,application/json';
+        inp.style.display = 'none';
+        inp.addEventListener('change', function () {
+          if (this.files && this.files[0]) {
+            window.KinetixBackup.importJSON(this.files[0]);
+            this.value = '';
+          }
+        });
+        document.body.appendChild(inp);
+      }
+      inp.click();
+    }
+  };
+
   const STORAGE_SESSIONS_KEY = 'KINETIX_CLOUD_SESSIONS_' + appKey.toUpperCase();
   const STORAGE_LICENSE_KEY = 'KINETIX_CLOUD_LICENSE_' + appKey.toUpperCase();
   const STORAGE_DEVICE_ID_KEY = 'KINETIX_DEVICE_FINGERPRINT_ID';
+
+  function isValidSignedLicense(code) {
+    if (!code || typeof code !== 'string') return false;
+    const clean = code.trim().toUpperCase();
+    if (clean === 'PAID_ACTIVE' || clean === 'VITALICIA') return true;
+    if (clean.indexOf('KX-PRO-') === 0 && clean.length >= 11) return true;
+    if (/^KNX-CLOUD-\d+U-[A-Z0-9]{4,10}-KTX9$/.test(clean)) return true;
+    return false;
+  }
 
   function detectDeviceInfo() {
     const ua = navigator.userAgent || '';
@@ -2517,13 +2828,14 @@
   function getOrCreateLicense() {
     const params = new URLSearchParams(window.location.search);
     const urlLic = params.get('licencia');
-    if (urlLic) {
-      localStorage.setItem(STORAGE_LICENSE_KEY, urlLic.trim().toUpperCase());
-      return urlLic.trim().toUpperCase();
+    if (urlLic && isValidSignedLicense(urlLic)) {
+      const cleanLic = urlLic.trim().toUpperCase();
+      localStorage.setItem(STORAGE_LICENSE_KEY, cleanLic);
+      return cleanLic;
     }
     let saved = localStorage.getItem(STORAGE_LICENSE_KEY);
     if (!saved) {
-      saved = `KNX-CLOUD-${MAX_AUTHORIZED_DEVICES}U-` + Math.random().toString(36).substring(2, 7).toUpperCase();
+      saved = `KNX-DEMO-${MAX_AUTHORIZED_DEVICES}U-` + Math.random().toString(36).substring(2, 7).toUpperCase();
       localStorage.setItem(STORAGE_LICENSE_KEY, saved);
     }
     return saved;
@@ -2852,6 +3164,20 @@
           </div>
         </div>
 
+        <div class="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-cyan-300">💾 Copia de Seguridad Local & Cloud (.JSON)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="window.KinetixBackup && window.KinetixBackup.exportJSON()" class="py-2 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold cursor-pointer transition">
+              ⬇️ Exportar (.JSON)
+            </button>
+            <button type="button" onclick="window.KinetixBackup && window.KinetixBackup.triggerImport()" class="py-2 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-[11px] font-extrabold cursor-pointer transition">
+              ⬆️ Restaurar (.JSON)
+            </button>
+          </div>
+        </div>
+
         <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed">
           🔒 <strong>${t.antiPiracyTitle}</strong> ${t.antiPiracyDesc(MAX_AUTHORIZED_DEVICES)}<br>
           <em class="text-white font-semibold">"${t.securityAlert}"</em>
@@ -2963,12 +3289,13 @@
   function isPaidLicenseActive() {
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.has('entrega') || params.has('licencia') || params.get('plan') === 'full') {
-        localStorage.setItem(STORAGE_LICENSE_KEY, 'PAID_ACTIVE');
+      const urlLic = params.get('licencia');
+      if (urlLic && isValidSignedLicense(urlLic)) {
+        localStorage.setItem(STORAGE_LICENSE_KEY, urlLic.trim().toUpperCase());
         return true;
       }
       const savedLic = localStorage.getItem(STORAGE_LICENSE_KEY);
-      if (savedLic && (savedLic === 'PAID_ACTIVE' || savedLic.startsWith('KX-') || savedLic === 'VITALICIA')) {
+      if (savedLic && isValidSignedLicense(savedLic)) {
         return true;
       }
     } catch (e) {}

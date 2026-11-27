@@ -1670,12 +1670,12 @@
 
     function openDeliveryVaultModal(highlightKey = null) {
       const box = document.getElementById('vault-products-list');
-      const keys = highlightKey ? [highlightKey] : ['gastro', 'pos', 'logistics', 'gym', 'med', 'crm'];
+      const keys = highlightKey ? [highlightKey] : ['gastro', 'salon', 'pos', 'logistics', 'gym', 'med', 'crm'];
 
       box.innerHTML = keys.map(k => {
         const p = getLocalizedProduct(k);
         const uCount = p.maxUsers || 4;
-        const licenseCode = `KNX-CLOUD-${uCount}U-` + Math.random().toString(36).substring(2, 7).toUpperCase();
+        const licenseCode = `KNX-CLOUD-${uCount}U-` + Math.random().toString(36).substring(2, 7).toUpperCase() + '-KTX9';
         const cloudUrl = p.demoUrl.includes('?')
           ? `${p.demoUrl}&licencia=${licenseCode}&lang=${currentPortalLang}`
           : `${p.demoUrl}?licencia=${licenseCode}&lang=${currentPortalLang}`;
@@ -2327,6 +2327,9 @@
         triggerAutomatedDelivery(entrega);
       } else if (comprar && PRODUCTS[comprar]) {
         openCheckoutModal(comprar);
+      }
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
     });
 

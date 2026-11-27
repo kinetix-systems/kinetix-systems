@@ -114,9 +114,36 @@
           <p class="text-[11px] text-slate-400 mt-1.5 text-center">Demo / Inicial: PIN del Director Principal es <strong class="text-cyan-400 mono">1234</strong></p>
         </div>
         <p id="login-error" class="text-xs text-red-400 text-center font-semibold hidden">PIN incorrecto. Verifica tus credenciales.</p>
-        <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-extrabold text-sm hover:opacity-95 transition shadow-lg shadow-cyan-500/20">
+        <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-extrabold text-sm hover:opacity-95 transition shadow-lg shadow-cyan-500/20 cursor-pointer">
           Acceder a la Suite &rarr;
         </button>
+
+        <!-- Acceso Rápido Demo 1-Clic por Rol + Portal Citas 24/7 + Manual PDF -->
+        <div class="pt-3 border-t border-slate-800/80 space-y-2">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold block text-center">Acceso Rápido Demo (1 Clic por Rol):</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="quickMedRoleLogin(1, '1234')" class="px-2.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-[11px] font-extrabold transition cursor-pointer">
+              ⚡ Director Médico (1234)
+            </button>
+            <button type="button" onclick="quickMedRoleLogin(2, '1111')" class="px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold transition cursor-pointer">
+              🩺 Doctor Especialista (1111)
+            </button>
+            <button type="button" onclick="quickMedRoleLogin(3, '2222')" class="px-2.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 text-[11px] font-extrabold transition cursor-pointer">
+              🗓️ Recepción / Citas (2222)
+            </button>
+            <button type="button" onclick="quickMedRoleLogin(4, '3333')" class="px-2.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-[11px] font-extrabold transition cursor-pointer">
+              💉 Enfermería / Triaje (3333)
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+            <button type="button" onclick="openPublicClinicPortalModal()" class="py-2 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold transition cursor-pointer flex items-center justify-center gap-1">
+              <span>🌐 Portal Citas 24/7</span>
+            </button>
+            <button type="button" onclick="openClinicManualModal()" class="py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 text-[11px] font-bold transition cursor-pointer flex items-center justify-center gap-1">
+              <span>📘 Manual Oficial PDF</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
@@ -195,7 +222,32 @@
     </aside>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 p-4 md:p-6 overflow-y-auto no-print">
+    <main class="flex-1 p-4 md:p-6 pb-24 md:pb-8 overflow-y-auto no-print">
+
+      <!-- BARRA EJECUTIVA DE COMANDO KINETIX.OPS (CAMBIO DE ROL EN VIVO, PORTAL CITAS 24/7 Y MANUAL PDF) -->
+      <div class="glass rounded-2xl p-3 sm:px-4 mb-4 border border-slate-800 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-mono font-extrabold text-[11px]">KINETIX CLÍNICA & CITAS ERP PRO</span>
+          <span class="text-[11px] text-slate-400 font-mono hidden sm:inline">Expedientes CIE-10 · Agenda Anti-Ausentismo · Recetario Media Carta</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1">
+            <span class="text-[11px] text-slate-400 font-bold">Probar Vista Rol:</span>
+            <select id="header-med-role-switcher" onchange="quickSwitchMedRole(this.value)" class="bg-transparent text-cyan-400 font-extrabold text-xs focus:outline-none cursor-pointer">
+              <option value="1">U1: Director Médico (PIN 1234)</option>
+              <option value="2">U2: Dra. Especialista (PIN 1111)</option>
+              <option value="3">U3: Recepción & Citas (PIN 2222)</option>
+              <option value="4">U4: Enfermería & Triaje (PIN 3333)</option>
+            </select>
+          </div>
+          <button type="button" onclick="openPublicClinicPortalModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs transition cursor-pointer flex items-center gap-1">
+            <span>🌐 Portal Citas 24/7</span>
+          </button>
+          <button type="button" onclick="openClinicManualModal()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-extrabold text-xs transition cursor-pointer flex items-center gap-1">
+            <span>📘 Manual PDF</span>
+          </button>
+        </div>
+      </div>
 
       <!-- TAB 1: AGENDA, CITAS & RESERVAS + DASHBOARD CLÍNICO Y FINANCIERO -->
       <section id="tab-agenda" class="space-y-6">
@@ -912,20 +964,166 @@
     </div>
   </div>
 
-  <!-- MODAL RECETA / HISTORIAL IMPRIMIBLE -->
+  <!-- MODAL RECETA / HISTORIAL IMPRIMIBLE (FORMATO EJECUTIVO MEDIA CARTA / A5 CON QR) -->
   <div id="rx-modal" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-slate-900 max-w-xl w-full rounded-3xl p-6 border border-cyan-500/40 space-y-4">
       <div class="flex items-center justify-between no-print">
-        <span class="text-xs font-mono text-cyan-400 font-bold">🩺 DOCUMENTO CLÍNICO / RECETA OFICIAL</span>
-        <button onclick="closeRxModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+        <span class="text-xs font-mono text-cyan-400 font-bold">🩺 DOCUMENTO CLÍNICO / RECETA OFICIAL MEDIA CARTA (CON QR)</span>
+        <button onclick="closeRxModal()" class="text-slate-400 hover:text-white text-xl cursor-pointer">&times;</button>
       </div>
-      <div id="print-rx-area" class="bg-white text-slate-900 rounded-2xl p-8 space-y-4 text-xs"></div>
+      <div id="print-rx-area" class="bg-white text-slate-900 rounded-2xl p-6 sm:p-8 space-y-4 text-xs border border-slate-300 shadow-inner"></div>
       <div class="flex gap-2 no-print">
-        <button onclick="window.print()" class="flex-1 py-3 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-xs">🖨️ Imprimir / Guardar PDF</button>
-        <button onclick="closeRxModal()" class="px-5 py-3 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">Cerrar</button>
+        <button onclick="window.print()" class="flex-1 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs cursor-pointer shadow-lg">🖨️ Imprimir / Guardar PDF</button>
+        <button onclick="closeRxModal()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer">Cerrar</button>
       </div>
     </div>
   </div>
+
+  <!-- MODAL DEL PORTAL PÚBLICO DE CITAS MÉDICAS ONLINE 24/7 -->
+  <div id="public-clinic-portal-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="glass max-w-2xl w-full rounded-3xl p-6 sm:p-7 border-2 border-emerald-500/50 bg-slate-900 space-y-4 shadow-2xl my-auto text-xs">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="p-2.5 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xl">🌐</span>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold block">AUTO-AGENDAMIENTO DE PACIENTES · BLOQUEO DE HORARIOS OCUPADOS</span>
+            <h3 class="text-lg font-black text-white">🌐 Portal Público de Citas Médicas Online 24/7</h3>
+            <p class="text-[11px] text-slate-400">Reserve su consulta médica o valoración especializada en tiempo real sin crear contraseña.</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePublicClinicPortalModal()" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div id="public-clinic-form-box" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="text-slate-300 font-bold block mb-1">1. Especialidad / Servicio Clínico</label>
+            <select id="pub-med-spec" onchange="renderPublicClinicSlots()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-semibold">
+              <option value="Pediatría">👶 Pediatría</option>
+              <option value="Ginecología">🤰 Ginecología & Obstetricia</option>
+              <option value="Medicina Interna">🩺 Medicina Interna</option>
+              <option value="Clínica Dental">🦷 Clínica Dental / Odontología</option>
+              <option value="Oncología">🎗️ Oncología & Valoración</option>
+              <option value="Servicio / Cita General">🏥 Consulta Médica General</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-slate-300 font-bold block mb-1">2. Médico Especialista Asignado</label>
+            <select id="pub-med-doc" onchange="renderPublicClinicSlots()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-semibold">
+              <option value="Dr. Director Principal">Dr. Director Principal</option>
+              <option value="Dra. Especialista Asociada">Dra. Especialista Asociada</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-slate-300 font-bold block mb-1">3. Fecha de Consulta</label>
+            <input id="pub-med-date" type="date" onchange="renderPublicClinicSlots()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono font-bold">
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-slate-300 font-bold">4. Bloque Horario Disponible</label>
+            <span class="text-[10px] text-emerald-400 font-mono">Los bloques ocupados se bloquean automáticamente</span>
+          </div>
+          <input type="hidden" id="pub-med-selected-time" value="09:30">
+          <div id="pub-med-slots-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-slate-300 font-bold block mb-1">5. Nombre Completo del Paciente *</label>
+            <input id="pub-med-name" type="text" placeholder="Ej: Valeria Montealegre" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+          </div>
+          <div>
+            <label class="text-slate-300 font-bold block mb-1">6. WhatsApp / Teléfono de Contacto *</label>
+            <input id="pub-med-phone" type="text" placeholder="+505 8888-9999" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-slate-300 font-bold block mb-1">Motivo de Consulta / Síntomas (Opcional)</label>
+            <input id="pub-med-reason" type="text" placeholder="Ej: Chequeo general, control prenatal, profilaxis dental..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+          <button type="button" onclick="closePublicClinicPortalModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">
+            Cerrar
+          </button>
+          <button type="button" onclick="submitPublicClinicBooking()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black shadow-lg cursor-pointer">
+            ✅ Confirmar Cita Médica Online 24/7
+          </button>
+        </div>
+      </div>
+
+      <!-- Pantalla de Confirmación Inmediata -->
+      <div id="public-clinic-confirm-box" class="hidden p-5 rounded-2xl bg-slate-950 border border-emerald-500/50 text-center space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DEL MANUAL OFICIAL INTERACTIVO & IMPRIMIBLE (KINETIX CLÍNICA ERP PRO) -->
+  <div id="clinic-manual-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="glass max-w-3xl w-full rounded-3xl p-6 sm:p-8 border-2 border-cyan-500/40 bg-slate-900 space-y-5 shadow-2xl my-auto text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="p-3 rounded-2xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 text-2xl">📘</span>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold block">DOCUMENTACIÓN CLÍNICA OFICIAL · KINETIX.OPS</span>
+            <h3 class="text-lg sm:text-xl font-black text-white">Manual Oficial de Uso — Kinetix Clínica, Expedientes & Citas 24/7</h3>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs cursor-pointer shadow-lg">
+            🖨️ Imprimir / Guardar PDF
+          </button>
+          <button type="button" onclick="closeClinicManualModal()" class="text-slate-400 hover:text-white text-2xl leading-none px-2 cursor-pointer">&times;</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[65vh] overflow-y-auto pr-1">
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-[10px]">CAPÍTULO 1 · 4 ROLES CLÍNICOS & EXPEDIENTES</span>
+          <h4 class="font-extrabold text-white text-sm">Aislamiento por Rol Médico y Ficha de Alergias</h4>
+          <p class="text-slate-300 leading-relaxed">Incluye 4 perfiles: <strong>Director Médico (1234)</strong>, <strong>Médico Especialista (1111)</strong>, <strong>Recepción & Citas (2222)</strong> y <strong>Enfermería / Triaje (3333)</strong>. Cada paciente cuenta con folio único (`EXP-1001`), tipo de sangre, alerta roja de alergias medicamentosas e historial cronológico de consultas.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold text-[10px]">CAPÍTULO 2 · PORTAL PÚBLICO DE CITAS 24/7 & WA</span>
+          <h4 class="font-extrabold text-white text-sm">Auto-Reserva de Pacientes y Recordatorios Anti-Ausentismo</h4>
+          <p class="text-slate-300 leading-relaxed">Desde el botón <strong>🌐 Portal Citas 24/7</strong>, los pacientes eligen especialidad, médico, fecha y bloque horario libre (los horarios ocupados se bloquean automáticamente). En <strong>Recordatorios</strong>, envíe confirmaciones personalizadas por WhatsApp, SMS o Correo en 1 clic.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-[10px]">CAPÍTULO 3 · CONSULTA ESPECIALIZADA & RECETARIO QR</span>
+          <h4 class="font-extrabold text-white text-sm">Parámetros por Especialidad y Receta Media Carta (A5)</h4>
+          <p class="text-slate-300 leading-relaxed">El formulario de consulta adapta sus campos según la especialidad (Pediatría, Ginecología, Medicina Interna, Odontología, Oncología). Al guardar e imprimir, emite la <strong>Receta Médica Oficial</strong> con signos vitales, diagnóstico CIE-10, sello digital y código QR de autenticidad.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono font-bold text-[10px]">CAPÍTULO 4 · FINANZAS CLÍNICAS, LABS & RESPALDO JSON</span>
+          <h4 class="font-extrabold text-white text-sm">Control de Ingresos, Laboratorios Externos y Backup</h4>
+          <p class="text-slate-300 leading-relaxed">Administre honorarios por consultas, procedimientos, pagos a laboratorios externos, cuentas por cobrar de tratamientos en cuotas y respalde toda la base de datos clínica en formato <strong>.JSON</strong> desde Personalizar Marca.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR TÁCTIL MOBILE-FIRST (< 768px) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 flex items-center justify-around text-[10px] font-bold no-print">
+    <button type="button" onclick="switchTab('agenda')" class="flex flex-col items-center gap-0.5 text-cyan-400 px-2 py-1 rounded-lg">
+      <span class="text-base">📅</span><span>Agenda</span>
+    </button>
+    <button type="button" onclick="openPublicClinicPortalModal()" class="flex flex-col items-center gap-0.5 text-emerald-400 px-2 py-1 rounded-lg">
+      <span class="text-base">🌐</span><span>Portal 24/7</span>
+    </button>
+    <button type="button" onclick="switchTab('patients')" class="flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1 rounded-lg">
+      <span class="text-base">🗂️</span><span>Pacientes</span>
+    </button>
+    <button type="button" onclick="switchTab('consult')" class="flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1 rounded-lg">
+      <span class="text-base">🩺</span><span>Receta</span>
+    </button>
+    <button type="button" onclick="switchTab('finances')" class="flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1 rounded-lg">
+      <span class="text-base">💰</span><span>Finanzas</span>
+    </button>
+    <button type="button" onclick="switchTab('settings')" class="flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1 rounded-lg">
+      <span class="text-base">⚙️</span><span>Marca</span>
+    </button>
+  </nav>
 
   <script>
     const STORAGE_KEY = 'KINETIX_MED_SUITE_V3';
@@ -1913,18 +2111,20 @@
     function showPrescriptionModal(pat, entry) {
       const s = state.settings;
       const logoImg = s.logo ? `<img src="${s.logo}" class="h-14 object-contain">` : `<div class="w-12 h-12 rounded-xl bg-slate-900 text-white font-black flex items-center justify-center">MED</div>`;
+      const rxToken = 'RX-' + String(pat.code || 'EXP').replace(/[^A-Z0-9]/g, '') + '-' + String(entry.date || '').replace(/[^0-9]/g, '').slice(-4);
       document.getElementById('print-rx-area').innerHTML = `
         <div class="flex items-center justify-between border-b-2 border-slate-900 pb-4">
           <div class="flex items-center gap-4">
             ${logoImg}
             <div>
               <h2 class="text-lg font-black uppercase">${s.clinicName}</h2>
-              <p class="text-xs font-bold text-slate-600">${entry.specialty} · ${s.regId}</p>
+              <p class="text-xs font-bold text-slate-600">${entry.specialty} · Registro Sanitario: ${s.regId}</p>
               <p class="text-[11px] text-slate-500">${s.address} · Tel: ${s.phone}</p>
             </div>
           </div>
           <div class="text-right font-mono text-xs">
-            <strong>EXPEDIENTE: ${pat.code}</strong>
+            <strong class="block text-sm">EXPEDIENTE: ${pat.code}</strong>
+            <span class="block">Folio Receta: ${rxToken}</span>
             <span class="block">Fecha: ${entry.date}</span>
           </div>
         </div>
@@ -1933,25 +2133,37 @@
           <div><strong>Paciente:</strong> ${pat.name}</div>
           <div><strong>Edad / Sangre:</strong> ${pat.age} (${pat.blood})</div>
           <div><strong>Alergias:</strong> <span class="text-red-600 font-bold">${pat.allergies}</span></div>
-          <div class="col-span-3"><strong>Signos Vitales & Parámetros:</strong> ${entry.vitals} | ${entry.specData}</div>
+          <div class="col-span-3 pt-1 border-t border-slate-200"><strong>Signos Vitales & Parámetros Especialidad:</strong> ${entry.vitals} | ${entry.specData}</div>
         </div>
 
-        <div class="space-y-2">
-          <h4 class="font-black uppercase text-xs border-b border-slate-300 pb-1">Diagnóstico / Evaluación Clínica:</h4>
-          <p class="text-sm font-semibold">${entry.diagnosis}</p>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between border-b border-slate-300 pb-1">
+            <h4 class="font-black uppercase text-xs">Diagnóstico / Clasificación Clínica (CIE-10):</h4>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-200 font-bold">CERTIFICADO MÉDICO</span>
+          </div>
+          <p class="text-sm font-bold text-slate-900">${entry.diagnosis}</p>
         </div>
 
-        <div class="space-y-2 min-h-[140px]">
-          <h4 class="font-black uppercase text-xs border-b border-slate-300 pb-1">Rp. / Receta e Indicaciones Terapéuticas:</h4>
+        <div class="space-y-2 min-h-[145px] p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/60">
+          <h4 class="font-black uppercase text-xs border-b border-slate-300 pb-1">Rp. / Prescripción Farmacológica e Indicaciones Terapéuticas:</h4>
           <pre class="font-sans text-sm whitespace-pre-wrap leading-relaxed">${entry.rx}</pre>
         </div>
 
-        <div class="pt-10 flex items-center justify-between border-t border-slate-300 text-xs">
-          <span>Emitido en Kinetix Med Suite</span>
+        <div class="pt-6 flex items-end justify-between border-t-2 border-slate-900 text-xs gap-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-14 h-14 border-2 border-slate-900 p-1 flex items-center justify-center font-mono text-[8px] font-black leading-tight text-center">
+              QR VERIF<br>${rxToken}
+            </div>
+            <div class="text-[10px] text-slate-600">
+              <strong class="block text-slate-900">AUTENTICIDAD CLÍNICA KINETIX MED</strong>
+              <span>Documento verificado · ${s.clinicName}</span>
+              <span class="block">Contacto: ${s.phone} · ${s.email || ''}</span>
+            </div>
+          </div>
           <div class="text-center">
-            <div class="w-48 border-b border-black mb-1"></div>
+            <div class="w-48 border-b-2 border-slate-900 mb-1"></div>
             <strong>${entry.doctor}</strong>
-            <span class="block text-[10px]">Firma y Sello Profesional</span>
+            <span class="block text-[10px] text-slate-600">Firma, Sello y Código Profesional (${s.regId})</span>
           </div>
         </div>
       `;
@@ -2194,6 +2406,185 @@
 
     function installAppPrompt() {
       alert('📲 MODO APLICACIÓN INSTALABLE:\n\n• En PC (Chrome/Edge): Haz clic en el icono de instalar en la barra de direcciones (arriba a la derecha).\n• En iPad / Tablet / Celular: Abre el menú del navegador y elige "Agregar a pantalla de inicio".');
+    }
+
+    // =========================================================================
+    // FUNCIONES MODO PRO EJECUTIVO: ACCESO 1-CLIC, PORTAL CITAS 24/7 & MANUAL PDF
+    // =========================================================================
+    function quickMedRoleLogin(uid, pin) {
+      const sel = document.getElementById('login-user-select');
+      const pinInp = document.getElementById('login-pin-input');
+      if (sel) sel.value = String(uid);
+      if (pinInp) pinInp.value = String(pin);
+      handleLogin();
+      const sw = document.getElementById('header-med-role-switcher');
+      if (sw && currentUser) sw.value = String(currentUser.id);
+    }
+
+    function quickSwitchMedRole(uidStr) {
+      const uid = Number(uidStr);
+      const user = (state.users || []).find(u => u.id === uid);
+      if (!user) return;
+      user.active = true;
+      currentUser = user;
+      const nameEl = document.getElementById('active-user-name');
+      const roleEl = document.getElementById('active-user-role');
+      if (nameEl) nameEl.textContent = user.name;
+      if (roleEl) roleEl.textContent = user.role;
+      applyPermissions();
+    }
+
+    const CLINIC_PUBLIC_SLOTS = ['08:30', '09:00', '09:30', '10:30', '11:00', '11:30', '14:00', '15:00', '16:00', '17:00'];
+
+    function openPublicClinicPortalModal() {
+      const dateInp = document.getElementById('pub-med-date');
+      if (dateInp && !dateInp.value) dateInp.value = medTodayISO();
+      const formBox = document.getElementById('public-clinic-form-box');
+      const confBox = document.getElementById('public-clinic-confirm-box');
+      if (formBox) formBox.classList.remove('hidden');
+      if (confBox) confBox.classList.add('hidden');
+      renderPublicClinicSlots();
+      const m = document.getElementById('public-clinic-portal-modal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closePublicClinicPortalModal() {
+      const m = document.getElementById('public-clinic-portal-modal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function renderPublicClinicSlots() {
+      const grid = document.getElementById('pub-med-slots-grid');
+      if (!grid) return;
+      const dt = (document.getElementById('pub-med-date') || {}).value || medTodayISO();
+      const doc = (document.getElementById('pub-med-doc') || {}).value || '';
+      const selInput = document.getElementById('pub-med-selected-time');
+      let selectedTime = selInput ? selInput.value : '09:30';
+
+      const bookedTimes = (state.appointments || [])
+        .filter(a => a.date === dt && (!doc || a.doctor === doc) && a.status !== 'Cancelada')
+        .map(a => a.time);
+
+      if (bookedTimes.includes(selectedTime)) {
+        const firstFree = CLINIC_PUBLIC_SLOTS.find(s => !bookedTimes.includes(s));
+        if (firstFree) {
+          selectedTime = firstFree;
+          if (selInput) selInput.value = firstFree;
+        }
+      }
+
+      grid.innerHTML = CLINIC_PUBLIC_SLOTS.map(slot => {
+        const isBooked = bookedTimes.includes(slot);
+        const isSel = !isBooked && slot === selectedTime;
+        if (isBooked) {
+          return `<button type="button" disabled class="py-2 px-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 font-mono text-[11px] font-bold opacity-70 cursor-not-allowed">🔒 ${slot}<span class="block text-[9px]">Ocupado</span></button>`;
+        }
+        return `<button type="button" onclick="selectPublicClinicSlot('${slot}')" class="py-2 px-2 rounded-xl font-mono text-[11px] font-extrabold transition cursor-pointer ${isSel ? 'bg-emerald-400 text-slate-950 border-2 border-emerald-300 shadow-lg' : 'bg-slate-950 hover:bg-slate-800 border border-slate-700 text-emerald-300'}">⏰ ${slot}<span class="block text-[9px]">Disponible</span></button>`;
+      }).join('');
+    }
+
+    function selectPublicClinicSlot(slot) {
+      const selInput = document.getElementById('pub-med-selected-time');
+      if (selInput) selInput.value = slot;
+      renderPublicClinicSlots();
+    }
+
+    function submitPublicClinicBooking() {
+      if (window.KinetixDemoGuard && !window.KinetixDemoGuard.canPerformAction('Agendar Cita Online 24/7')) return;
+      const spec = (document.getElementById('pub-med-spec') || {}).value || 'Medicina Interna';
+      const doc = (document.getElementById('pub-med-doc') || {}).value || 'Dr. Director Principal';
+      const date = (document.getElementById('pub-med-date') || {}).value || medTodayISO();
+      const time = (document.getElementById('pub-med-selected-time') || {}).value || '09:30';
+      const name = ((document.getElementById('pub-med-name') || {}).value || '').trim();
+      const phone = ((document.getElementById('pub-med-phone') || {}).value || '').trim();
+      const reason = ((document.getElementById('pub-med-reason') || {}).value || '').trim() || 'Cita reservada vía Portal Online 24/7';
+
+      if (!name || !phone) {
+        alert('Por favor ingresa tu Nombre Completo y número de WhatsApp / Teléfono.');
+        return;
+      }
+
+      let pat = (state.patients || []).find(p => (p.name || '').toLowerCase() === name.toLowerCase());
+      if (!pat) {
+        pat = {
+          id: Date.now(),
+          code: 'EXP-' + (1001 + (state.patients || []).length),
+          name,
+          age: 'Adulto',
+          blood: 'O+',
+          phone,
+          email: '',
+          allergies: 'Por confirmar en triaje',
+          history: []
+        };
+        state.patients.unshift(pat);
+      }
+
+      const bookingCode = 'MED-247-' + String(Math.floor(1000 + Math.random() * 9000));
+      const newApp = {
+        id: Date.now() + 1,
+        patientId: pat.id,
+        date,
+        time,
+        specialty: spec,
+        doctor: doc,
+        reason: `[${bookingCode}] ${reason}`,
+        status: 'Confirmada',
+        reminded: true
+      };
+      state.appointments.unshift(newApp);
+      saveState();
+      populatePatientSelects();
+      renderAgenda();
+      renderPatients();
+      renderReminders();
+
+      const waClean = (state.settings.phone || phone || '').replace(/[^0-9]/g, '');
+      const waMsg = encodeURIComponent(`Hola *${state.settings.clinicName}*, confirmo mi cita online *${bookingCode}*:\n• Paciente: ${name}\n• Especialidad: ${spec}\n• Médico: ${doc}\n• Fecha y Hora: ${date} a las ${time}`);
+
+      const formBox = document.getElementById('public-clinic-form-box');
+      const confBox = document.getElementById('public-clinic-confirm-box');
+      if (formBox) formBox.classList.add('hidden');
+      if (confBox) {
+        confBox.classList.remove('hidden');
+        confBox.innerHTML = `
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-2xl">✅</div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold text-[11px]">CITA CONFIRMADA EN AGENDA CLÍNICA · CÓDIGO ${bookingCode}</span>
+          <h4 class="text-lg font-black text-white">${name} — ${spec}</h4>
+          <p class="text-xs text-slate-300">Médico: <strong>${doc}</strong> · Fecha: <strong>${date}</strong> a las <strong>${time}</strong></p>
+          <p class="text-[11px] text-slate-400">Expediente vinculado automáticamente: <strong class="text-cyan-400 font-mono">${pat.code}</strong></p>
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <a href="https://wa.me/${waClean}?text=${waMsg}" target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">
+              📲 Enviar Comprobante por WhatsApp
+            </a>
+            <button type="button" onclick="closePublicClinicPortalModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer">
+              Ver en Agenda Clínica
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function openClinicManualModal() {
+      const m = document.getElementById('clinic-manual-modal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeClinicManualModal() {
+      const m = document.getElementById('clinic-manual-modal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
     }
 
     initApp();

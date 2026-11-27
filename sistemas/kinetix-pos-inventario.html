@@ -181,9 +181,31 @@
           <p class="text-[11px] text-slate-400 mt-1.5 text-center">Demo / Inicial: PIN del Admin Principal es <strong class="text-emerald-400 mono">1234</strong></p>
         </div>
         <p id="login-error" class="text-xs text-red-400 text-center font-semibold hidden">PIN incorrecto. Verifica tus credenciales.</p>
-        <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-extrabold text-sm hover:opacity-95 transition shadow-lg shadow-emerald-500/20">
+        <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-extrabold text-sm hover:opacity-95 transition shadow-lg shadow-emerald-500/20 cursor-pointer">
           Entrar al Sistema &rarr;
         </button>
+
+        <!-- Botones de Acceso Rápido Demo 1-Clic por Rol (Estándar Kinetix.ops) -->
+        <div class="pt-3 border-t border-slate-800/80 space-y-2">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold block text-center">Acceso Rápido Demo (1 Clic por Rol):</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="quickPosRoleLogin(1, '1234')" class="px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold transition cursor-pointer">
+              ⚡ Admin Principal (1234)
+            </button>
+            <button type="button" onclick="quickPosRoleLogin(2, '1111')" class="px-2.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-[11px] font-extrabold transition cursor-pointer">
+              🛒 Cajero POS (1111)
+            </button>
+            <button type="button" onclick="quickPosRoleLogin(3, '2222')" class="px-2.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 text-[11px] font-extrabold transition cursor-pointer">
+              📦 Almacén / Stock (2222)
+            </button>
+            <button type="button" onclick="quickPosRoleLogin(4, '3333')" class="px-2.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-[11px] font-extrabold transition cursor-pointer">
+              🛡️ Supervisor (3333)
+            </button>
+          </div>
+          <button type="button" onclick="openPosManualModal()" class="w-full mt-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 text-[11px] font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+            <span>📘 Descargar Manual Oficial Kinetix POS ERP (PDF)</span>
+          </button>
+        </div>
       </div>
 
       <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
@@ -271,7 +293,32 @@
     </aside>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <main class="flex-1 p-4 md:p-6 overflow-y-auto no-print">
+    <main class="flex-1 p-4 md:p-6 pb-24 md:pb-8 overflow-y-auto no-print">
+
+      <!-- BARRA EJECUTIVA DE COMANDO KINETIX.OPS (CAMBIO DE ROL EN VIVO, CORTE Z Y MANUAL PDF) -->
+      <div class="glass rounded-2xl p-3 sm:px-4 mb-4 border border-slate-800 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono font-extrabold text-[11px]">KINETIX POS ERP PRO</span>
+          <span class="text-[11px] text-slate-400 font-mono hidden sm:inline">Atajos Rápidos: [F2] Cobrar · [F4] Buscar SKU · [ESC] Cerrar</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1">
+            <span class="text-[11px] text-slate-400 font-bold">Probar Vista Rol:</span>
+            <select id="header-role-switcher" onchange="quickSwitchActiveRole(this.value)" class="bg-transparent text-emerald-400 font-extrabold text-xs focus:outline-none cursor-pointer">
+              <option value="1">U1: Admin Principal (PIN 1234)</option>
+              <option value="2">U2: Cajero Turno 1 (PIN 1111)</option>
+              <option value="3">U3: Encargado Almacén (PIN 2222)</option>
+              <option value="4">U4: Supervisor General (PIN 3333)</option>
+            </select>
+          </div>
+          <button type="button" onclick="openBlindZCloseModal()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-extrabold text-xs transition cursor-pointer flex items-center gap-1">
+            <span>🔒 Arqueo Ciego / Corte Z</span>
+          </button>
+          <button type="button" onclick="openPosManualModal()" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 font-extrabold text-xs transition cursor-pointer flex items-center gap-1">
+            <span>📘 Manual PDF</span>
+          </button>
+        </div>
+      </div>
 
       <!-- TAB 0: DIARIO DE MOVIMIENTOS & BALANCE DEL DÍA -->
       <section id="tab-daily" class="space-y-6 hidden">
@@ -613,7 +660,7 @@
           <div class="xl:col-span-7 space-y-4">
             <div class="glass rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-center justify-between">
               <div class="relative w-full sm:flex-1">
-                <input id="pos-search" type="text" oninput="renderPOSProducts()" placeholder="🔍 Buscar por nombre, código o escanear código de barras..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-4 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                <input id="pos-search" type="text" oninput="renderPOSProducts()" onkeydown="handlePosSearchKeydown(event)" placeholder="🔍 Buscar por nombre, código o escanear código de barras..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-4 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
               </div>
               <select id="pos-category-filter" onchange="renderPOSProducts()" class="w-full sm:w-48 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
                 <option value="ALL">Todas las Categorías</option>
@@ -652,12 +699,13 @@
                   <span class="text-slate-400">Descuento (%):</span>
                   <input id="pos-discount" type="number" min="0" max="100" value="0" oninput="renderCart()" class="w-14 bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-right text-white font-mono">
                 </div>
-                <div class="flex items-center justify-between bg-slate-900 px-3 py-2 rounded-xl">
-                  <span class="text-slate-400">Método Pago:</span>
-                  <select id="pos-payment-method" onchange="toggleCashCalc()" class="bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-white font-semibold">
+                <div class="flex items-center justify-between bg-slate-900 px-3 py-2 rounded-xl gap-1 min-w-0">
+                  <span class="text-slate-400 shrink-0">Pago:</span>
+                  <select id="pos-payment-method" onchange="toggleCashCalc()" class="bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-white font-semibold max-w-[135px] truncate">
                     <option value="Efectivo">💵 Efectivo</option>
                     <option value="Tarjeta">💳 Tarjeta</option>
                     <option value="Transferencia">🏦 Transferencia</option>
+                    <option value="Mixto">🔀 Pago Mixto</option>
                     <option value="Crédito (CxC)">📝 Crédito (CxC)</option>
                   </select>
                 </div>
@@ -672,6 +720,18 @@
                 <div class="text-right">
                   <span class="text-slate-400 block text-[10px]">Cambio / Vuelto al Cliente:</span>
                   <strong id="pos-change-due" class="text-lg font-black text-emerald-400 mono">$0.00</strong>
+                </div>
+              </div>
+
+              <!-- Desglose de Pago Mixto (Efectivo + Tarjeta/Transferencia) -->
+              <div id="mixed-calc-row" class="hidden grid-cols-2 gap-2 text-xs bg-slate-900/80 p-2.5 rounded-xl border border-cyan-500/40">
+                <div>
+                  <span class="text-cyan-300 font-bold block text-[10px]">Monto en Efectivo ($):</span>
+                  <input id="pos-mixed-cash" type="number" step="0.01" min="0" placeholder="0.00" oninput="updateMixedSplit()" class="w-full bg-slate-950 border border-cyan-500/50 rounded px-2 py-1 text-white font-mono mt-0.5">
+                </div>
+                <div class="text-right">
+                  <span class="text-slate-400 block text-[10px]">Resto en Tarjeta / Transf.:</span>
+                  <strong id="pos-mixed-card" class="text-lg font-black text-cyan-400 mono">$0.00</strong>
                 </div>
               </div>
 
@@ -1837,30 +1897,186 @@
     </div>
   </div>
 
-  <!-- MODAL FACTURA / TICKET IMPRIMIBLE -->
+  <!-- MODAL FACTURA / TICKET TÉRMICO IMPRIMIBLE (58MM / 80MM CONMUTABLE) -->
   <div id="invoice-modal" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-slate-900 max-w-md w-full rounded-3xl p-6 border border-emerald-500/40 space-y-4">
+    <div class="bg-slate-900 max-w-lg w-full rounded-3xl p-5 sm:p-6 border border-emerald-500/40 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between no-print">
-        <span class="text-xs font-mono text-emerald-400 font-bold">✅ VENTA REGISTRADA CON ÉXITO</span>
-        <button onclick="closeInvoiceModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+        <div>
+          <span class="text-[10px] font-mono text-emerald-400 font-bold block">✅ VENTA REGISTRADA CON ÉXITO</span>
+          <h4 class="text-sm font-black text-white">Visor de Ticket Térmico POS (58mm / 80mm)</h4>
+        </div>
+        <button onclick="closeInvoiceModal()" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
       </div>
 
-      <!-- ÁREA IMPRIMIBLE (TICKET 80MM / FACTURA) -->
-      <div id="print-area" class="bg-white text-slate-900 rounded-2xl p-6 font-mono text-xs space-y-3 shadow-inner"></div>
-
-      <div class="grid grid-cols-2 gap-2 no-print">
-        <button onclick="window.print()" class="py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2">
-          🖨️ Imprimir / PDF
+      <!-- Selector Conmutable de Ancho Térmico 58mm / 80mm -->
+      <div class="grid grid-cols-2 gap-2 no-print bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
+        <button type="button" id="btn-receipt-58mm" onclick="setThermalReceiptWidth('58mm')" class="py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs transition cursor-pointer">
+          Formato 58mm (Estándar)
         </button>
-        <button onclick="sendInvoiceWhatsApp()" class="py-3 rounded-xl bg-green-500 hover:bg-green-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2">
-          📲 Enviar por WhatsApp
+        <button type="button" id="btn-receipt-80mm" onclick="setThermalReceiptWidth('80mm')" class="py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+          Formato 80mm (Ejecutivo)
         </button>
       </div>
-      <button onclick="closeInvoiceModal()" class="w-full py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold no-print">
+
+      <!-- ÁREA IMPRIMIBLE (TICKET 58MM / 80MM CON QR DE VERIFICACIÓN) -->
+      <div id="print-area" class="mx-auto max-w-[380px] transition-all bg-white text-slate-900 rounded-2xl p-5 font-mono text-xs space-y-3 shadow-inner border border-slate-300"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 no-print">
+        <button onclick="window.print()" class="py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg">
+          🖨️ Imprimir Ticket Térmico
+        </button>
+        <button onclick="sendInvoiceWhatsApp()" class="py-3 rounded-xl bg-green-500 hover:bg-green-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg">
+          📲 Enviar Ticket por WhatsApp
+        </button>
+      </div>
+      <button onclick="closeInvoiceModal()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold no-print cursor-pointer">
         Cerrar y Nueva Venta
       </button>
     </div>
   </div>
+
+  <!-- MODAL DE ARQUEO CIEGO & CORTE Z DE CAJA -->
+  <div id="blind-z-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="glass max-w-2xl w-full rounded-3xl p-6 border-2 border-amber-500/40 bg-slate-900 space-y-5 shadow-2xl my-auto text-xs">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-3">
+          <span class="p-2.5 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xl">🔒</span>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold block">CONTROL DE GAVETA & AUDITORÍA ANTI-FUGA</span>
+            <h3 class="text-lg font-black text-white">🔒 Arqueo Ciego & Corte Z de Caja</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeBlindZCloseModal()" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-amber-500/50 space-y-1">
+          <label class="text-[11px] font-bold text-amber-300 block">Efectivo Físico Contado en Gaveta ($)</label>
+          <input id="z-counted-cash" type="number" step="0.01" min="0" placeholder="0.00" oninput="calcBlindZVariance()" class="w-full bg-slate-900 border border-amber-500/50 rounded-xl px-3 py-2 text-lg font-black font-mono text-white focus:outline-none">
+          <span class="text-[10px] text-slate-400 block">Digite billetes + monedas físicas</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1 flex flex-col justify-center">
+          <span class="text-[11px] font-bold text-slate-400 block">Efectivo Esperado por Sistema</span>
+          <strong id="z-expected-cash" class="text-xl font-black font-mono text-cyan-400">$0.00</strong>
+          <span id="z-expected-breakdown" class="text-[10px] text-slate-400 font-mono">Apertura + Efectivo - Salidas</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1 flex flex-col justify-center">
+          <span class="text-[11px] font-bold text-slate-400 block">Diferencia / Descuadre de Caja</span>
+          <strong id="z-variance-val" class="text-xl font-black font-mono text-emerald-400">$0.00</strong>
+          <span id="z-variance-badge" class="inline-block px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[10px] w-fit">Cuadre Exacto (Sin Diferencias)</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="text-slate-300 font-bold block mb-1">Turno / Jornada de Cierre:</label>
+          <select id="z-shift-name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-semibold">
+            <option value="Jornada Completa">Jornada Completa (Cierre Z General)</option>
+            <option value="Turno Matutino">Turno Matutino (Corte Parcial / Z1)</option>
+            <option value="Turno Vespertino">Turno Vespertino (Cierre Z2)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-slate-300 font-bold block mb-1">Observaciones de Auditoría:</label>
+          <input id="z-notes" type="text" placeholder="Ej: Arqueo conforme, retiro a bóveda..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-800">
+        <button type="button" onclick="closeBlindZCloseModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">
+          Cancelar
+        </button>
+        <button type="button" onclick="executeBlindZClose()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 font-black shadow-lg cursor-pointer">
+          🔒 Ejecutar Corte Z e Imprimir Acta
+        </button>
+      </div>
+
+      <!-- Historial de Cortes Z -->
+      <div class="pt-3 border-t border-slate-800 space-y-2">
+        <h4 class="font-extrabold text-white text-xs">📑 Historial de Cortes Z Ejecutados</h4>
+        <div class="max-h-44 overflow-y-auto rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-[11px]">
+            <thead class="bg-slate-950 text-slate-400 font-mono uppercase border-b border-slate-800">
+              <tr>
+                <th class="py-2 px-3">Folio / Fecha</th>
+                <th class="py-2 px-3">Cajero / Turno</th>
+                <th class="py-2 px-3 text-right">Esperado</th>
+                <th class="py-2 px-3 text-right">Contado</th>
+                <th class="py-2 px-3 text-right">Diferencia</th>
+              </tr>
+            </thead>
+            <tbody id="z-history-tbody" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DEL MANUAL OFICIAL INTERACTIVO & IMPRIMIBLE (KINETIX POS ERP PRO) -->
+  <div id="pos-manual-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="glass max-w-3xl w-full rounded-3xl p-6 sm:p-8 border-2 border-emerald-500/40 bg-slate-900 space-y-5 shadow-2xl my-auto text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="p-3 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-2xl">📘</span>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold block">DOCUMENTACIÓN CORPORATIVA OFICIAL · KINETIX.OPS</span>
+            <h3 class="text-lg sm:text-xl font-black text-white">Manual Oficial de Operación — Kinetix POS & Inventario ERP Pro</h3>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="printPosManualPDF()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs cursor-pointer shadow-lg">
+            🖨️ Imprimir / Guardar PDF
+          </button>
+          <button type="button" onclick="closePosManualModal()" class="text-slate-400 hover:text-white text-2xl leading-none px-2 cursor-pointer">&times;</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[65vh] overflow-y-auto pr-1">
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold text-[10px]">CAPÍTULO 1 · ARQUITECTURA & 4 ROLES RBAC</span>
+          <h4 class="font-extrabold text-white text-sm">Control de Accesos para 4 Usuarios Autorizados</h4>
+          <p class="text-slate-300 leading-relaxed">El sistema permite hasta 4 usuarios simultáneos con aislamiento de permisos: <strong>Admin Principal (PIN 1234)</strong> con control total, <strong>Cajero POS (PIN 1111)</strong> para facturación rápida, <strong>Encargado de Almacén (PIN 2222)</strong> para Kardex y stock, y <strong>Supervisor (PIN 3333)</strong> para arqueos y cortes Z.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-[10px]">CAPÍTULO 2 · TERMINAL POS, LECTOR & PAGOS MIXTOS</span>
+          <h4 class="font-extrabold text-white text-sm">Facturación Rápida, Lector de Código y Tickets 58mm/80mm</h4>
+          <p class="text-slate-300 leading-relaxed">Utilice <strong>[F4]</strong> para enfocar el buscador o escanear código de barras (presione <strong>Enter</strong> para agregar automáticamente al carrito). Soporta Efectivo, Tarjeta, Transferencia, <strong>Pago Mixto (Efectivo + Tarjeta)</strong> y Crédito (genera CxC automático). Presione <strong>[F2]</strong> para facturar e imprimir en 58mm u 80mm o enviar por WhatsApp.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-bold text-[10px]">CAPÍTULO 3 · DIARIO DIGITAL & ARQUEO CIEGO (CORTE Z)</span>
+          <h4 class="font-extrabold text-white text-sm">Apertura de Caja, Cuadre Diario y Acta de Corte Z</h4>
+          <p class="text-slate-300 leading-relaxed">Al iniciar el turno, registre el Fondo de Apertura. Todas las ventas en efectivo, gastos operativos y compras al contado actualizan la gaveta en tiempo real. Al cerrar turno, abra <strong>🔒 Arqueo Ciego / Corte Z</strong>, digite el efectivo físico contado y emita el Acta de Corte con cálculo automático de diferencias.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono font-bold text-[10px]">CAPÍTULO 4 · KARDEX, VENCIMIENTOS, CXC/CXP & BACKUP</span>
+          <h4 class="font-extrabold text-white text-sm">Alertas de Stock Mínimo, Proveedores y Respaldo .JSON</h4>
+          <p class="text-slate-300 leading-relaxed">Cada producto calcula su margen sugerido sobre costo, alerta por stock mínimo y semáforo de fecha de vencimiento (o NA). En <strong>Personalizar Marca</strong> puede subir su logotipo, elegir moneda/zona horaria mundial y exportar o restaurar su base de datos completa en formato <strong>.JSON</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR TÁCTIL MOBILE-FIRST (< 768px) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 flex items-center justify-around text-[10px] font-bold no-print">
+    <button type="button" onclick="switchTab('pos')" class="flex flex-col items-center gap-0.5 text-emerald-400 px-2 py-1 rounded-lg">
+      <span class="text-base">🛒</span><span>POS</span>
+    </button>
+    <button type="button" onclick="switchTab('daily')" class="flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1 rounded-lg">
+      <span class="text-base">📅</span><span>Diario</span>
+    </button>
+    <button type="button" onclick="switchTab('inventory')" class="flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1 rounded-lg">
+      <span class="text-base">📦</span><span>Stock</span>
+    </button>
+    <button type="button" onclick="openBlindZCloseModal()" class="flex flex-col items-center gap-0.5 text-amber-300 px-2 py-1 rounded-lg">
+      <span class="text-base">🔒</span><span>Corte Z</span>
+    </button>
+    <button type="button" onclick="switchTab('expenses')" class="flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1 rounded-lg">
+      <span class="text-base">💸</span><span>Finanzas</span>
+    </button>
+    <button type="button" onclick="switchTab('settings')" class="flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1 rounded-lg">
+      <span class="text-base">⚙️</span><span>Marca</span>
+    </button>
+  </nav>
 
   <script>
     const STORAGE_KEY = 'KINETIX_POS_SUITE_V3';
@@ -3313,11 +3529,34 @@
       document.getElementById('cart-tax').textContent = fmt(t.tax);
       document.getElementById('cart-total').textContent = fmt(t.total);
       updateChangeDue();
+      updateMixedSplit();
     }
 
     function toggleCashCalc() {
       const m = document.getElementById('pos-payment-method').value;
       document.getElementById('cash-calc-row').classList.toggle('hidden', m !== 'Efectivo');
+      const mixedRow = document.getElementById('mixed-calc-row');
+      if (mixedRow) {
+        mixedRow.classList.toggle('hidden', m !== 'Mixto');
+        if (m === 'Mixto') {
+          const total = getCartTotals().total;
+          const cashInp = document.getElementById('pos-mixed-cash');
+          if (cashInp && (!cashInp.value || Number(cashInp.value) <= 0)) {
+            cashInp.value = (total / 2).toFixed(2);
+          }
+          updateMixedSplit();
+        }
+      }
+    }
+
+    function updateMixedSplit() {
+      const total = getCartTotals().total;
+      const cashInp = document.getElementById('pos-mixed-cash');
+      const cardEl = document.getElementById('pos-mixed-card');
+      if (!cashInp || !cardEl) return;
+      const cashPortion = Math.min(total, Math.max(0, Number(cashInp.value) || 0));
+      const cardPortion = Math.max(0, total - cashPortion);
+      cardEl.textContent = fmt(cardPortion);
     }
 
     function updateChangeDue() {
@@ -3325,6 +3564,27 @@
       const rec = Number(document.getElementById('pos-cash-received').value) || 0;
       const diff = Math.max(0, rec - t);
       document.getElementById('pos-change-due').textContent = fmt(diff);
+    }
+
+    function handlePosSearchKeydown(e) {
+      if (e.key !== 'Enter') return;
+      const q = (e.target.value || '').trim().toLowerCase();
+      if (!q) return;
+      const exactSku = state.products.find(p => p.sku.toLowerCase() === q && p.stock > 0);
+      if (exactSku) {
+        e.preventDefault();
+        addToCart(exactSku.id);
+        e.target.value = '';
+        renderPOSProducts();
+        return;
+      }
+      const matches = state.products.filter(p => (p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q)) && p.stock > 0);
+      if (matches.length === 1) {
+        e.preventDefault();
+        addToCart(matches[0].id);
+        e.target.value = '';
+        renderPOSProducts();
+      }
     }
 
     function processSale() {
@@ -3341,6 +3601,14 @@
       const tISO = todayISO();
       const dateStr = `${tISO} ${getNowTimeStr()}`;
 
+      let cashAmount = method === 'Efectivo' ? totals.total : 0;
+      let cardAmount = (method === 'Tarjeta' || method === 'Transferencia') ? totals.total : 0;
+      if (method === 'Mixto') {
+        const cashInp = document.getElementById('pos-mixed-cash');
+        cashAmount = Math.min(totals.total, Math.max(0, Number(cashInp ? cashInp.value : 0) || 0));
+        cardAmount = Math.max(0, totals.total - cashAmount);
+      }
+
       // Descontar Stock en Tiempo Real
       cart.forEach(item => {
         const prod = state.products.find(p => p.id === item.id);
@@ -3356,6 +3624,8 @@
         phone,
         cashier: currentUser ? currentUser.name : 'Admin Principal',
         method,
+        cashAmount,
+        cardAmount,
         items: JSON.parse(JSON.stringify(cart)),
         ...totals,
         profit: totals.total - totals.tax - costTotal
@@ -3387,12 +3657,36 @@
       document.getElementById('pos-client-name').value = '';
       document.getElementById('pos-client-phone').value = '';
       document.getElementById('pos-cash-received').value = '';
+      const mixedCashInp = document.getElementById('pos-mixed-cash');
+      if (mixedCashInp) mixedCashInp.value = '';
       renderPOSProducts();
       renderCart();
       renderInventory();
       renderSales();
       renderExpenses();
+      renderDailySheet();
       showInvoiceModal(saleRecord);
+    }
+
+    let currentThermalFormat = '80mm';
+    function setThermalReceiptWidth(format) {
+      currentThermalFormat = format === '58mm' ? '58mm' : '80mm';
+      const area = document.getElementById('print-area');
+      const btn58 = document.getElementById('btn-receipt-58mm');
+      const btn80 = document.getElementById('btn-receipt-80mm');
+      if (area) {
+        area.className = currentThermalFormat === '58mm'
+          ? 'mx-auto max-w-[265px] transition-all bg-white text-slate-900 rounded-2xl p-3.5 font-mono text-[11px] space-y-2.5 shadow-inner border border-slate-300'
+          : 'mx-auto max-w-[385px] transition-all bg-white text-slate-900 rounded-2xl p-5 font-mono text-xs space-y-3 shadow-inner border border-slate-300';
+      }
+      if (btn58 && btn80) {
+        btn58.className = currentThermalFormat === '58mm'
+          ? 'py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs transition cursor-pointer'
+          : 'py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs transition cursor-pointer';
+        btn80.className = currentThermalFormat === '80mm'
+          ? 'py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs transition cursor-pointer'
+          : 'py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs transition cursor-pointer';
+      }
     }
 
     function showInvoiceModal(sale) {
@@ -3405,6 +3699,10 @@
           <strong>${fmt(i.price * i.qty)}</strong>
         </div>
       `).join('');
+
+      const paymentDetailHTML = sale.method === 'Mixto'
+        ? `<div class="flex justify-between"><span>PAGO MIXTO:</span><strong>Ef: ${fmt(sale.cashAmount || 0)} + Tarj: ${fmt(sale.cardAmount || 0)}</strong></div>`
+        : `<div class="flex justify-between"><span>PAGO:</span><span>${sale.method}</span></div>`;
 
       document.getElementById('print-area').innerHTML = `
         <div class="text-center border-b-2 border-black pb-3">
@@ -3419,7 +3717,7 @@
           <div class="flex justify-between"><span>FECHA:</span><span>${sale.date}</span></div>
           <div class="flex justify-between"><span>CLIENTE:</span><span>${sale.client}</span></div>
           <div class="flex justify-between"><span>CAJERO:</span><span>${sale.cashier}</span></div>
-          <div class="flex justify-between"><span>PAGO:</span><span>${sale.method}</span></div>
+          ${paymentDetailHTML}
         </div>
         <div class="py-2 space-y-1 text-[11px]">
           ${itemsHTML}
@@ -3432,8 +3730,18 @@
             <span>TOTAL:</span><span>${fmt(sale.total)}</span>
           </div>
         </div>
-        <p class="text-center text-[10px] pt-3">${s.footer}</p>
+        <div class="pt-2 border-t border-dashed border-slate-400 flex items-center justify-between gap-2 text-[10px]">
+          <div>
+            <strong class="block">VERIFICACIÓN KINETIX POS</strong>
+            <span>Folio: ${sale.folio} · Formato ${currentThermalFormat}</span>
+          </div>
+          <div class="w-11 h-11 border border-black p-0.5 flex items-center justify-center font-mono text-[8px] font-black leading-none text-center">
+            QR<br>${sale.folio}
+          </div>
+        </div>
+        <p class="text-center text-[10px] pt-2">${s.footer}</p>
       `;
+      setThermalReceiptWidth(currentThermalFormat);
       document.getElementById('invoice-modal').classList.remove('hidden');
       document.getElementById('invoice-modal').classList.add('flex');
     }
@@ -4418,8 +4726,16 @@
 
       const daySales = (state.sales || []).filter(s => (s.dateISO || extractISODate(s.date)) === targetDate);
       const totalSales = daySales.reduce((a, s) => a + Number(s.total || 0), 0);
-      const cashSales = daySales.filter(s => s.method === 'Efectivo').reduce((a, s) => a + Number(s.total || 0), 0);
-      const cardSales = daySales.filter(s => s.method !== 'Efectivo').reduce((a, s) => a + Number(s.total || 0), 0);
+      const cashSales = daySales.reduce((a, s) => {
+        if (s.method === 'Efectivo') return a + Number(s.total || 0);
+        if (s.method === 'Mixto') return a + Number(s.cashAmount || 0);
+        return a;
+      }, 0);
+      const cardSales = daySales.reduce((a, s) => {
+        if (s.method === 'Efectivo') return a;
+        if (s.method === 'Mixto') return a + Number(s.cardAmount || 0);
+        return a + Number(s.total || 0);
+      }, 0);
       const grossProfit = daySales.reduce((a, s) => a + Number(s.profit || 0), 0);
 
       const dayExpenses = (state.expenses || []).filter(e => (e.dateISO || extractISODate(e.date)) === targetDate);
@@ -4824,6 +5140,222 @@
 
       downloadBlob(csv, `Diario_Balance_${currentDailyDate}.csv`, 'text/csv;charset=utf-8;');
     }
+
+    // =========================================================================
+    // FUNCIONES MODO PRO EJECUTIVO: ACCESO 1-CLIC, ARQUEO CIEGO Z, ATAJOS & MANUAL
+    // =========================================================================
+    function quickPosRoleLogin(uid, pin) {
+      const sel = document.getElementById('login-user-select');
+      const pinInp = document.getElementById('login-pin-input');
+      if (sel) sel.value = String(uid);
+      if (pinInp) pinInp.value = String(pin);
+      handleLogin();
+      const sw = document.getElementById('header-role-switcher');
+      if (sw && currentUser) sw.value = String(currentUser.id);
+    }
+
+    function quickSwitchActiveRole(uidStr) {
+      const uid = Number(uidStr);
+      const user = (state.users || []).find(u => u.id === uid);
+      if (!user) return;
+      user.active = true;
+      currentUser = user;
+      const nameEl = document.getElementById('active-user-name');
+      const roleEl = document.getElementById('active-user-role');
+      if (nameEl) nameEl.textContent = user.name;
+      if (roleEl) roleEl.textContent = user.role;
+      applyRolePermissions();
+    }
+
+    function openBlindZCloseModal() {
+      const data = getDailyAggregates(currentDailyDate);
+      const expEl = document.getElementById('z-expected-cash');
+      const brkEl = document.getElementById('z-expected-breakdown');
+      const cntEl = document.getElementById('z-counted-cash');
+      if (expEl) expEl.textContent = fmt(data.cashInDrawer);
+      if (brkEl) brkEl.textContent = `Ini: ${fmt(data.initialCash)} + Ef: ${fmt(data.cashSales)} - Sal: ${fmt(data.cashOutflows)}`;
+      if (cntEl) cntEl.value = Math.max(0, data.cashInDrawer).toFixed(2);
+      calcBlindZVariance();
+      renderZClosuresHistory();
+      const modal = document.getElementById('blind-z-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeBlindZCloseModal() {
+      const modal = document.getElementById('blind-z-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function calcBlindZVariance() {
+      const data = getDailyAggregates(currentDailyDate);
+      const counted = Number((document.getElementById('z-counted-cash') || {}).value) || 0;
+      const diff = counted - data.cashInDrawer;
+      const valEl = document.getElementById('z-variance-val');
+      const badgeEl = document.getElementById('z-variance-badge');
+      if (!valEl || !badgeEl) return;
+
+      if (Math.abs(diff) < 0.005) {
+        valEl.textContent = fmt(0);
+        valEl.className = 'text-xl font-black font-mono text-emerald-400';
+        badgeEl.textContent = 'Cuadre Exacto (Sin Diferencias)';
+        badgeEl.className = 'inline-block px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[10px] w-fit';
+      } else if (diff > 0) {
+        valEl.textContent = '+' + fmt(diff);
+        valEl.className = 'text-xl font-black font-mono text-cyan-400';
+        badgeEl.textContent = 'Sobrante de Caja (+)';
+        badgeEl.className = 'inline-block px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-[10px] w-fit';
+      } else {
+        valEl.textContent = '-' + fmt(Math.abs(diff));
+        valEl.className = 'text-xl font-black font-mono text-rose-400';
+        badgeEl.textContent = 'Faltante de Caja (-)';
+        badgeEl.className = 'inline-block px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold text-[10px] w-fit';
+      }
+    }
+
+    function executeBlindZClose() {
+      if (window.KinetixDemoGuard && !window.KinetixDemoGuard.canPerformAction('Ejecutar Corte Z')) return;
+      const data = getDailyAggregates(currentDailyDate);
+      const counted = Number((document.getElementById('z-counted-cash') || {}).value) || 0;
+      const shift = (document.getElementById('z-shift-name') || {}).value || 'Jornada Completa';
+      const notes = ((document.getElementById('z-notes') || {}).value || '').trim() || 'Arqueo de caja conforme';
+      const diff = counted - data.cashInDrawer;
+
+      state.zClosures = state.zClosures || [];
+      const zFolio = 'CORTE-Z-' + String(state.zClosures.length + 101);
+      const record = {
+        folio: zFolio,
+        date: `${currentDailyDate} ${getNowTimeStr()}`,
+        dateISO: currentDailyDate,
+        cashier: currentUser ? currentUser.name : 'Admin Principal',
+        shift,
+        expected: data.cashInDrawer,
+        counted,
+        diff,
+        totalSales: data.totalSales,
+        cashSales: data.cashSales,
+        cardSales: data.cardSales,
+        outflows: data.cashOutflows,
+        notes
+      };
+      state.zClosures.unshift(record);
+      saveState();
+      renderZClosuresHistory();
+      closeBlindZCloseModal();
+
+      // Mostrar el Acta de Corte Z lista para imprimir en el visor térmico
+      const s = state.settings;
+      const diffLabel = Math.abs(diff) < 0.005 ? 'CUADRE EXACTO ($0.00)' : (diff > 0 ? 'SOBRANTE +' + fmt(diff) : 'FALTANTE -' + fmt(Math.abs(diff)));
+      document.getElementById('print-area').innerHTML = `
+        <div class="text-center border-b-2 border-black pb-3">
+          <h3 class="text-base font-black uppercase">${s.companyName}</h3>
+          <p class="text-[11px] font-bold">ACTA OFICIAL DE ARQUEO CIEGO & CORTE Z</p>
+          <p class="text-[11px]">${s.taxId} · ${record.folio}</p>
+        </div>
+        <div class="py-2 border-b border-black text-[11px] space-y-0.5">
+          <div class="flex justify-between"><span>FECHA / HORA:</span><strong>${record.date}</strong></div>
+          <div class="flex justify-between"><span>TURNO:</span><span>${record.shift}</span></div>
+          <div class="flex justify-between"><span>RESPONSABLE:</span><span>${record.cashier}</span></div>
+        </div>
+        <div class="py-2 border-b border-black text-[11px] space-y-1">
+          <div class="flex justify-between"><span>(+) Fondo Apertura:</span><span>${fmt(data.initialCash)}</span></div>
+          <div class="flex justify-between"><span>(+) Ventas en Efectivo:</span><span>${fmt(data.cashSales)}</span></div>
+          <div class="flex justify-between"><span>(-) Egresos & Compras Ef.:</span><span>-${fmt(data.cashOutflows)}</span></div>
+          <div class="flex justify-between font-bold border-t border-dashed border-slate-400 pt-1"><span>(=) Efectivo Esperado:</span><span>${fmt(record.expected)}</span></div>
+          <div class="flex justify-between font-bold"><span>(✓) Efectivo Físico Contado:</span><span>${fmt(record.counted)}</span></div>
+          <div class="flex justify-between font-black pt-1 border-t border-black"><span>DIFERENCIA ARQUEO:</span><span>${diffLabel}</span></div>
+        </div>
+        <div class="py-2 text-[11px] space-y-0.5">
+          <div class="flex justify-between"><span>Ventas Tarjeta / Transf.:</span><span>${fmt(data.cardSales)}</span></div>
+          <div class="flex justify-between font-bold"><span>Facturación Total Día:</span><span>${fmt(data.totalSales)}</span></div>
+          <p class="text-[10px] pt-1">Obs: ${record.notes}</p>
+        </div>
+        <div class="pt-6 text-center text-[10px]">
+          <div class="border-t border-black w-44 mx-auto pt-1">Firma Cajero / Supervisor</div>
+        </div>
+      `;
+      document.getElementById('invoice-modal').classList.remove('hidden');
+      document.getElementById('invoice-modal').classList.add('flex');
+    }
+
+    function renderZClosuresHistory() {
+      const tbody = document.getElementById('z-history-tbody');
+      if (!tbody) return;
+      const list = state.zClosures || [];
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-500">Aún no se han ejecutado cortes Z en este turno.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(z => {
+        const diffColor = Math.abs(z.diff) < 0.005 ? 'text-emerald-400' : (z.diff > 0 ? 'text-cyan-400' : 'text-rose-400');
+        const diffSign = z.diff > 0 ? '+' : '';
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-2 px-3 font-mono font-bold text-white">${z.folio}<span class="block text-[10px] text-slate-400">${z.date}</span></td>
+            <td class="py-2 px-3 text-slate-300">${z.cashier}<span class="block text-[10px] text-slate-400">${z.shift}</span></td>
+            <td class="py-2 px-3 text-right font-mono text-slate-300">${fmt(z.expected)}</td>
+            <td class="py-2 px-3 text-right font-mono font-bold text-white">${fmt(z.counted)}</td>
+            <td class="py-2 px-3 text-right font-mono font-bold ${diffColor}">${diffSign}${fmt(z.diff)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openPosManualModal() {
+      const m = document.getElementById('pos-manual-modal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closePosManualModal() {
+      const m = document.getElementById('pos-manual-modal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function printPosManualPDF() {
+      window.print();
+    }
+
+    // Atajos de Teclado de Caja Rápida ([F2] Cobrar, [F4] Buscar SKU, [ESC] Cerrar modales)
+    window.addEventListener('keydown', function (ev) {
+      if (ev.key === 'F2') {
+        const appContainer = document.getElementById('app-container');
+        if (appContainer && !appContainer.classList.contains('hidden')) {
+          ev.preventDefault();
+          processSale();
+        }
+      } else if (ev.key === 'F4') {
+        const appContainer = document.getElementById('app-container');
+        if (appContainer && !appContainer.classList.contains('hidden')) {
+          ev.preventDefault();
+          switchTab('pos');
+          const searchInp = document.getElementById('pos-search');
+          if (searchInp) {
+            searchInp.focus();
+            searchInp.select();
+          }
+        }
+      } else if (ev.key === 'Escape') {
+        closeInvoiceModal();
+        closeBlindZCloseModal();
+        closePosManualModal();
+        closeProductModal();
+        closeExpenseModal();
+        closePurchaseModal();
+        closeSupplierModal();
+        closeAccountModal();
+      }
+    });
 
     initApp();
   </script>
