@@ -3863,7 +3863,56 @@
     });
   }
 
+  function injectUniversalAutoFit() {
+    let vp = document.querySelector('meta[name="viewport"]');
+    if (!vp) {
+      vp = document.createElement('meta');
+      vp.name = 'viewport';
+      document.head.appendChild(vp);
+    }
+    vp.content = 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+
+    if (!document.getElementById('kinetix-universal-autofit-style')) {
+      const st = document.createElement('style');
+      st.id = 'kinetix-universal-autofit-style';
+      st.textContent = `
+        html {
+          font-size: clamp(13.5px, 0.35vw + 12.2px, 16px);
+          max-width: 100vw;
+          overflow-x: hidden;
+        }
+        body {
+          max-width: 100vw;
+          min-height: 100dvh;
+          overflow-x: hidden;
+          padding-top: env(safe-area-inset-top, 0px);
+          padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        img, svg, video, canvas, iframe {
+          max-width: 100%;
+        }
+        @media (max-width: 1024px) {
+          .glass, .glass-card, [id$="-modal"] > div {
+            max-width: calc(100vw - 1.25rem) !important;
+          }
+          [id$="-modal"] > div {
+            max-height: 92dvh;
+            overflow-y: auto;
+          }
+          table {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+          }
+        }
+      `;
+      document.head.appendChild(st);
+    }
+  }
+
   function initGuard() {
+    injectUniversalAutoFit();
     hookAuthFunctions();
     injectCloudSecurityBadge();
     injectSettingsLanguageSelector();
