@@ -1463,16 +1463,18 @@
           : `<span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-bold">${q.status}</span>`;
         const approveBtn = isApproved
           ? ''
-          : `<button onclick="approveQuoteToFinance(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/40 font-extrabold text-[11px] transition cursor-pointer">✅ Aprobar → Ganado + Finanzas</button>`;
+          : `<button onclick="approveQuoteToFinance(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/40 font-extrabold text-[11px] leading-tight transition cursor-pointer">✅ Aprobar → Finanzas</button>`;
         return `
         <tr class="hover:bg-slate-900/50">
           <td class="py-3 px-3 font-mono font-bold text-indigo-400">${q.code}</td>
           <td class="py-3 px-3 font-bold text-white">${q.clientName}<span class="block text-[10px] text-slate-400 font-normal">${q.date}</span></td>
           <td class="py-3 px-3 font-mono font-bold text-emerald-400">${fmt(q.amount)}</td>
           <td class="py-3 px-3">${statusBadge}</td>
-          <td class="py-3 px-3 text-right space-x-1 whitespace-nowrap">
-            ${approveBtn}
-            <button onclick="viewQuoteByIdx(${idx})" class="px-3 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs cursor-pointer">📄 Ver PDF / WA</button>
+          <td class="py-3 px-3 text-right">
+            <div class="flex flex-wrap items-center justify-end gap-1.5">
+              ${approveBtn}
+              <button onclick="viewQuoteByIdx(${idx})" class="px-2.5 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-[11px] leading-tight cursor-pointer">📄 Ver PDF / WA</button>
+            </div>
           </td>
         </tr>
       `;

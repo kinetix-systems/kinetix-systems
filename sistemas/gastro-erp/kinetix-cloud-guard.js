@@ -3478,6 +3478,30 @@
         html.light #kinetix-cloud-guard-pill, body.light-theme #kinetix-cloud-guard-pill { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
         html.light #kinetix-cloud-guard-lang-pill, body.light-theme #kinetix-cloud-guard-lang-pill { background-color: #ffffff !important; color: #047857 !important; border-color: #cbd5e1 !important; }
         html.light #kinetix-cloud-guard-lang-pill option, body.light-theme #kinetix-cloud-guard-lang-pill option { background-color: #ffffff; color: #0f172a; }
+        @media (max-width: 767px) {
+          #kinetix-cloud-guard-bar {
+            bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+            left: 8px !important;
+            z-index: 99985 !important;
+          }
+          #kinetix-cloud-guard-pill {
+            display: none !important;
+          }
+          #kinetix-cloud-guard-lang-pill {
+            padding: 4px 8px !important;
+            font-size: 10.5px !important;
+          }
+          #kinetix-demo-floating-badge,
+          #kinetix-gym-demo-badge {
+            bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+            right: 8px !important;
+            padding: 5px 10px !important;
+            gap: 6px !important;
+            font-size: 11px !important;
+            max-width: calc(100vw - 92px) !important;
+            white-space: nowrap !important;
+          }
+        }
       `;
       document.head.appendChild(st);
     }
