@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <title>Kinetix Med & Booking Suite | Expedientes, Consultas, Citas y Recordatorios</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./kinetix-report-engine.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #070b13; color: #f1f5f9; }
@@ -470,20 +471,23 @@
               📤 + Cuenta por Pagar
             </button>
             <div class="flex flex-wrap gap-1.5 border-l border-slate-700 pl-2">
-              <button onclick="exportMedFinanceTypeCSV('INGRESO')" title="Descargar solo Ingresos y Consultas" class="px-2.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
+              <button onclick="openClinicExecutiveReport()" title="Vista previa Estado de Resultados y descarga .xlsx" class="px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-xs transition flex items-center gap-1 cursor-pointer">
+                📊 Estado Resultados
+              </button>
+              <button onclick="exportMedFinanceTypeCSV('INGRESO')" title="Descargar Ingresos y Consultas (.xlsx)" class="px-2.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
                 📥 Excel Ingresos
               </button>
-              <button onclick="exportMedFinanceTypeCSV('GASTO')" title="Descargar solo Gastos Médicos e Insumos" class="px-2.5 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
+              <button onclick="exportMedFinanceTypeCSV('GASTO')" title="Descargar Gastos Médicos e Insumos (.xlsx)" class="px-2.5 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
                 📥 Excel Gastos
               </button>
-              <button onclick="exportMedFinanceTypeCSV('CXC')" title="Descargar solo Cuentas por Cobrar" class="px-2.5 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
+              <button onclick="exportMedFinanceTypeCSV('CXC')" title="Descargar Cuentas por Cobrar (.xlsx)" class="px-2.5 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
                 📥 Excel CxC
               </button>
-              <button onclick="exportMedFinanceTypeCSV('CXP')" title="Descargar solo Cuentas por Pagar" class="px-2.5 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-white font-bold text-xs transition flex items-center gap-1 cursor-pointer">
+              <button onclick="exportMedFinanceTypeCSV('CXP')" title="Descargar Cuentas por Pagar (.xlsx)" class="px-2.5 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-white font-bold text-xs transition flex items-center gap-1 cursor-pointer">
                 📥 Excel CxP
               </button>
-              <button onclick="exportClinicFinanceCSV()" title="Descargar Reporte Financiero Completo" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
-                📊 Todo
+              <button onclick="exportClinicFinanceCSV()" title="Descargar Reporte Financiero Completo (.xlsx)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
+                📊 Todo (.xlsx)
               </button>
             </div>
           </div>
@@ -894,6 +898,13 @@
         <div>
           <label class="text-slate-300 font-bold block mb-1">Concepto (Consulta, Procedimiento o Compra de Insumos)</label>
           <input id="med-fin-concept" type="text" placeholder="Ej: Consulta Especialidad + Ultrasonido / Compra Reactivos" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-emerald-400">🧾 Detalle de Servicios / Insumos Facturados</span>
+            <button type="button" onclick="addMedFinLineItem()" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 cursor-pointer">+ Línea</button>
+          </div>
+          <div id="med-fin-items-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -1662,7 +1673,70 @@
       document.getElementById('med-finance-modal').classList.add('flex');
     }
 
+    let editingMedFinItems = [];
+
+    function isMedAdmin() {
+      return !!(currentUser && currentUser.role === 'ADMIN');
+    }
+
+    function renderMedFinItemsEditor() {
+      const box = document.getElementById('med-fin-items-list');
+      if (!box) return;
+      if (!editingMedFinItems.length) {
+        box.innerHTML = '<div class="text-[11px] text-slate-400">Opcional: agrega servicios o insumos individuales para desglosar y recalcular el total.</div>';
+        return;
+      }
+      box.innerHTML = editingMedFinItems.map((it, idx) => `
+        <div class="grid grid-cols-12 gap-1.5 items-center">
+          <input type="text" value="${(it.name || '').replace(/"/g, '&quot;')}" oninput="updateMedFinLineItem(${idx}, 'name', this.value)" placeholder="Servicio / Insumo" class="col-span-6 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white text-[11px]">
+          <input type="number" min="1" value="${Number(it.qty || 1)}" oninput="updateMedFinLineItem(${idx}, 'qty', this.value)" class="col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1 text-center text-white font-mono text-[11px]">
+          <input type="number" min="0" step="0.01" value="${Number(it.price || 0)}" oninput="updateMedFinLineItem(${idx}, 'price', this.value)" class="col-span-3 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1 text-right text-emerald-300 font-mono text-[11px]">
+          <button type="button" onclick="removeMedFinLineItem(${idx})" class="col-span-1 text-rose-400 hover:text-rose-300 font-bold text-center cursor-pointer">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addMedFinLineItem() {
+      if (!editingMedFinItems.length) {
+        const curConcept = (document.getElementById('med-fin-concept') || {}).value || 'Consulta / Servicio Médico';
+        const curAmt = Number((document.getElementById('med-fin-amount') || {}).value || 0);
+        editingMedFinItems.push({ name: curConcept, qty: 1, price: curAmt });
+      } else {
+        editingMedFinItems.push({ name: 'Servicio adicional', qty: 1, price: 25 });
+      }
+      renderMedFinItemsEditor();
+      recalcMedFinItemsTotal();
+    }
+
+    function updateMedFinLineItem(idx, field, val) {
+      if (!editingMedFinItems[idx]) return;
+      if (field === 'name') editingMedFinItems[idx].name = val;
+      if (field === 'qty') editingMedFinItems[idx].qty = Math.max(1, parseInt(val, 10) || 1);
+      if (field === 'price') editingMedFinItems[idx].price = Math.max(0, parseFloat(val) || 0);
+      recalcMedFinItemsTotal();
+    }
+
+    function removeMedFinLineItem(idx) {
+      editingMedFinItems.splice(idx, 1);
+      renderMedFinItemsEditor();
+      recalcMedFinItemsTotal();
+    }
+
+    function recalcMedFinItemsTotal() {
+      if (!editingMedFinItems.length) return;
+      const tot = editingMedFinItems.reduce((a, it) => a + Number(it.qty || 1) * Number(it.price || 0), 0);
+      const amtEl = document.getElementById('med-fin-amount');
+      if (amtEl) amtEl.value = tot.toFixed(2);
+      const summary = editingMedFinItems.map(it => `${it.qty}x ${it.name}`).join(' + ');
+      const conEl = document.getElementById('med-fin-concept');
+      if (conEl && summary) conEl.value = summary;
+    }
+
     function editMedFinance(id) {
+      if (!isMedAdmin()) {
+        alert('🔒 Acceso restringido: solo el Administrador puede editar movimientos contables.');
+        return;
+      }
       const f = (state.finances || []).find(x => x.id === id);
       if (!f) return;
       document.getElementById('med-fin-edit-id').value = id;
@@ -1674,6 +1748,10 @@
       document.getElementById('med-fin-concept').value = f.concept || '';
       document.getElementById('med-fin-amount').value = Number(f.amount || 0).toFixed(2);
       document.getElementById('med-fin-paid').value = Number(f.paid || 0).toFixed(2);
+      editingMedFinItems = (f.items && f.items.length)
+        ? f.items.map(it => ({ name: it.name, qty: Number(it.qty || 1), price: Number(it.price || 0) }))
+        : [{ name: f.concept || 'Servicio médico', qty: 1, price: Number(f.amount || 0) }];
+      renderMedFinItemsEditor();
 
       const paidRow = document.getElementById('med-fin-paid-row');
       paidRow.classList.toggle('hidden', f.type !== 'CXC' && f.type !== 'CXP');
@@ -1697,6 +1775,7 @@
     }
 
     function closeMedFinanceModal() {
+      editingMedFinItems = [];
       document.getElementById('med-finance-modal').classList.add('hidden');
       document.getElementById('med-finance-modal').classList.remove('flex');
     }
@@ -1704,6 +1783,10 @@
     function saveMedFinanceRecord() {
       if (window.KinetixDemoGuard && !window.KinetixDemoGuard.canPerformAction('Registrar Movimiento')) return;
       const editId = (document.getElementById('med-fin-edit-id') || {}).value;
+      if (editId && !isMedAdmin()) {
+        alert('🔒 Solo el Administrador puede modificar movimientos existentes.');
+        return;
+      }
       const type = document.getElementById('med-fin-type').value;
       const entity = document.getElementById('med-fin-entity').value.trim() || (type === 'INGRESO' || type === 'CXC' ? 'Paciente General' : 'Proveedor Clínico');
       const concept = document.getElementById('med-fin-concept').value.trim() || 'Movimiento clínico';
@@ -1729,6 +1812,7 @@
           existing.date = date;
           existing.amount = amount;
           existing.paid = paid;
+          existing.items = editingMedFinItems.length ? editingMedFinItems.map(it => ({ ...it })) : undefined;
         }
       } else {
         state.finances.unshift({
@@ -1740,9 +1824,11 @@
           category,
           method,
           amount,
-          paid
+          paid,
+          items: editingMedFinItems.length ? editingMedFinItems.map(it => ({ ...it })) : undefined
         });
       }
+      editingMedFinItems = [];
       saveState();
       renderClinicFinances();
       renderAgenda();
@@ -1765,6 +1851,10 @@
     }
 
     function deleteMedFinance(id) {
+      if (!isMedAdmin()) {
+        alert('🔒 Acceso restringido: solo el Administrador puede eliminar movimientos contables.');
+        return;
+      }
       if (!confirm('¿Eliminar este registro financiero?')) return;
       state.finances = (state.finances || []).filter(f => f.id !== id);
       saveState();
@@ -1826,8 +1916,8 @@
           <td class="py-3 px-4 text-right font-mono font-black ${amtColor}">${isAcc ? `${medFmt(bal)} / ${medFmt(f.amount)}` : medFmt(f.amount)}</td>
           <td class="py-3 px-4 text-right space-x-1 whitespace-nowrap">
             ${isAcc && bal > 0 ? `<button onclick="settleMedAccount(${f.id})" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-[11px] hover:bg-emerald-400">💵 Abonar</button>` : ''}
-            <button onclick="editMedFinance(${f.id})" class="px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500 hover:text-white text-xs font-bold transition">✏️ Editar</button>
-            <button onclick="deleteMedFinance(${f.id})" class="px-2 py-1 rounded bg-red-500/15 text-red-300 hover:bg-red-500 hover:text-white text-xs font-bold transition">🗑️</button>
+            ${isMedAdmin() ? `<button onclick="editMedFinance(${f.id})" class="px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500 hover:text-white text-xs font-bold transition">✏️ Editar</button>
+            <button onclick="deleteMedFinance(${f.id})" class="px-2 py-1 rounded bg-red-500/15 text-red-300 hover:bg-red-500 hover:text-white text-xs font-bold transition">🗑️</button>` : `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">Solo Admin</span>`}
           </td>
         `;
         tbody.appendChild(tr);
@@ -1862,60 +1952,87 @@
       document.getElementById('med-fin-range-badge').textContent = (fromISO || toISO) ? `Rango: ${fromISO || 'Inicio'} → ${toISO || 'Hoy'}` : 'Mostrando todas las fechas';
     }
 
+    function openClinicExecutiveReport() {
+      const fromEl = document.getElementById('med-fin-from');
+      const toEl = document.getElementById('med-fin-to');
+      window.KinetixReportEngine.openExecutiveReportModal({
+        title: 'Estado de Resultados — Clínica & Expedientes CIE-10',
+        businessName: (state.settings && state.settings.clinicName) || 'Kinetix Clínica Pro',
+        currencySymbol: '$',
+        filePrefix: 'Estado_Resultados_Clinica',
+        initialFrom: fromEl ? fromEl.value : undefined,
+        initialTo: toEl ? toEl.value : undefined,
+        getData: function (fromISO, toISO) {
+          const rows = (state.finances || []).filter(f => medInDateRange(f.date, fromISO, toISO));
+          const incomes = rows.filter(f => f.type === 'INGRESO').map(f => ({
+            date: f.date,
+            ref: 'MED-' + f.id,
+            client: f.entity || 'Paciente',
+            concept: f.concept || 'Consulta',
+            itemsText: (f.items && f.items.length) ? f.items.map(it => `${it.qty}x ${it.name}`).join(', ') : (f.concept || ''),
+            method: f.method || 'Efectivo',
+            cost: 0,
+            total: Number(f.amount || 0)
+          }));
+          const expenses = rows.filter(f => f.type === 'GASTO').map(f => ({
+            date: f.date,
+            ref: 'MED-' + f.id,
+            category: f.category || 'Gasto Clínico',
+            concept: `${f.entity || ''} · ${f.concept || ''}`,
+            method: f.method || 'Efectivo',
+            total: Number(f.amount || 0)
+          }));
+          const cxc = (state.finances || []).filter(f => f.type === 'CXC').reduce((a, f) => a + Math.max(0, Number(f.amount) - Number(f.paid || 0)), 0);
+          const cxp = (state.finances || []).filter(f => f.type === 'CXP').reduce((a, f) => a + Math.max(0, Number(f.amount) - Number(f.paid || 0)), 0);
+          return {
+            incomes,
+            expenses,
+            extraRows: [
+              { label: 'Cuentas por Cobrar Pacientes (CxC)', value: cxc, note: 'Saldo pendiente' },
+              { label: 'Cuentas por Pagar Proveedores (CxP)', value: cxp, note: 'Saldo por pagar' }
+            ]
+          };
+        }
+      });
+    }
+
     function exportClinicAgendaCSV() {
       const fromISO = document.getElementById('agenda-date-from') ? document.getElementById('agenda-date-from').value : '';
       const toISO = document.getElementById('agenda-date-to') ? document.getElementById('agenda-date-to').value : '';
       const apps = (state.appointments || []).filter(a => medInDateRange(a.date, fromISO, toISO));
-      let csv = '\uFEFFFecha,Hora,Paciente,Especialidad,Profesional,Motivo,Estado,Recordatorio Enviado\n';
-      apps.forEach(a => {
+      const rows = apps.map(a => {
         const pat = state.patients.find(p => p.id === Number(a.patientId)) || { name: 'Paciente' };
-        csv += `"${a.date}","${a.time}","${pat.name}","${a.specialty}","${a.doctor}","${a.reason}","${a.status}","${a.reminded ? 'Si' : 'No'}"\n`;
+        return [a.date || '', a.time || '', pat.name || '', a.specialty || '', a.doctor || '', a.reason || '', a.status || '', a.reminded ? 'Sí' : 'No'];
       });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `Agenda_Clinica_Kinetix_${medTodayISO()}.csv`;
-      link.click();
+      const sheet = window.KinetixReportEngine.rowsToSheet('Agenda Médica', ['Fecha', 'Hora', 'Paciente', 'Especialidad', 'Profesional', 'Motivo', 'Estado', 'Recordatorio'], rows, [], 'Agenda Médica — Kinetix Clínica Pro');
+      window.KinetixReportEngine.downloadXlsx(`Agenda_Clinica_Kinetix_${medTodayISO()}.xlsx`, [sheet]);
     }
 
     function exportMedFinanceTypeCSV(type) {
       const fromISO = (document.getElementById('med-fin-from') && document.getElementById('med-fin-from').value) || (document.getElementById('agenda-date-from') && document.getElementById('agenda-date-from').value) || '';
       const toISO = (document.getElementById('med-fin-to') && document.getElementById('med-fin-to').value) || (document.getElementById('agenda-date-to') && document.getElementById('agenda-date-to').value) || '';
       const rows = (state.finances || []).filter(f => f.type === type && medInDateRange(f.date, fromISO, toISO));
-
       const typeLabels = {
         'INGRESO': 'Ingresos_Consultas_Clinica',
         'GASTO': 'Gastos_Insumos_Medicos',
         'CXC': 'Cuentas_por_Cobrar_Pacientes_CxC',
         'CXP': 'Cuentas_por_Pagar_Proveedores_CxP'
       };
-
-      let csv = '\uFEFFID_Registro,Fecha,Tipo_Movimiento,Paciente_o_Proveedor,Concepto_Clinico,Categoria_Giro,Metodo_Pago,Monto_Total,Monto_Abonado_Pagado,Saldo_Pendiente\n';
-      rows.forEach(f => {
-        const bal = (f.type === 'CXC' || f.type === 'CXP') ? Math.max(0, Number(f.amount) - Number(f.paid || 0)) : 0;
-        csv += `"MED-${f.id}","${f.date}","${f.type}","${(f.entity||'').replace(/"/g, '""')}","${(f.concept||'').replace(/"/g, '""')}","${f.category}","${f.method}",${Number(f.amount).toFixed(2)},${Number(f.paid || f.amount).toFixed(2)},${bal.toFixed(2)}\n`;
-      });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `Reporte_${typeLabels[type] || type}_${medTodayISO()}.csv`;
-      link.click();
+      const sheet = window.KinetixReportEngine.rowsToSheet(
+        type,
+        ['ID', 'Fecha', 'Tipo', 'Paciente / Proveedor', 'Concepto Clínico', 'Categoría', 'Método Pago', 'Monto Total', 'Pagado / Abonado', 'Saldo Pendiente'],
+        rows.map(f => {
+          const bal = (f.type === 'CXC' || f.type === 'CXP') ? Math.max(0, Number(f.amount) - Number(f.paid || 0)) : 0;
+          return [`MED-${f.id}`, f.date || '', f.type, f.entity || '', f.concept || '', f.category || '', f.method || '', Number(f.amount || 0), Number(f.paid || f.amount || 0), bal];
+        }),
+        [7, 8, 9],
+        `Reporte ${typeLabels[type] || type}`
+      );
+      window.KinetixReportEngine.downloadXlsx(`Reporte_${typeLabels[type] || type}_${medTodayISO()}.xlsx`, [sheet]);
     }
 
     function exportClinicFinanceCSV() {
-      const fromISO = (document.getElementById('med-fin-from') && document.getElementById('med-fin-from').value) || (document.getElementById('agenda-date-from') && document.getElementById('agenda-date-from').value) || '';
-      const toISO = (document.getElementById('med-fin-to') && document.getElementById('med-fin-to').value) || (document.getElementById('agenda-date-to') && document.getElementById('agenda-date-to').value) || '';
-      const rows = (state.finances || []).filter(f => medInDateRange(f.date, fromISO, toISO));
-      let csv = '\uFEFFFecha,Tipo Movimiento,Paciente o Proveedor,Concepto Clinico,Categoria,Metodo Pago,Monto Total,Monto Pagado,Saldo Pendiente\n';
-      rows.forEach(f => {
-        const bal = (f.type === 'CXC' || f.type === 'CXP') ? Math.max(0, Number(f.amount) - Number(f.paid || 0)) : 0;
-        csv += `"${f.date}","${f.type}","${f.entity}","${f.concept}","${f.category}","${f.method}",${Number(f.amount).toFixed(2)},${Number(f.paid || f.amount).toFixed(2)},${bal.toFixed(2)}\n`;
-      });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `Reporte_Finanzas_Clinica_${medTodayISO()}.csv`;
-      link.click();
+      openClinicExecutiveReport();
     }
 
     function changeAppStatus(aid, newStatus) {

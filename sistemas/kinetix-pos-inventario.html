@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <title>Kinetix POS & Inventario Pro | Sistema de Facturación Comercial</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./kinetix-report-engine.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #070b13; color: #f1f5f9; }
@@ -762,6 +763,20 @@
           </div>
 
         </div>
+
+        <!-- Últimas ventas del turno en modo solo lectura (Reimpresión rápida para cajeros) -->
+        <div class="glass rounded-2xl p-4 border border-slate-800 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-extrabold text-white uppercase tracking-wider">🧾 Últimas Ventas del Turno (Solo Lectura · Reimpresión)</h3>
+              <p class="text-[11px] text-slate-400">Para agilizar caja, aquí solo se reimprimen tickets. Ediciones y anulaciones se gestionan únicamente en Contabilidad/Reportes por el Administrador.</p>
+            </div>
+            <button onclick="switchTab('sales')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold self-start sm:self-auto">
+              Ir a Reportes y Contabilidad →
+            </button>
+          </div>
+          <div id="pos-recent-receipts-list" class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs"></div>
+        </div>
       </section>
 
       <!-- TAB 2: CONTROL DE INVENTARIOS Y STOCK EN TIEMPO REAL -->
@@ -835,14 +850,17 @@
             <h2 class="text-2xl font-extrabold text-white">Facturas, Corte de Caja y Reportes por Fechas</h2>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="exportSalesCSV()" class="px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 shadow-lg">
-              📥 Ventas en Excel (CSV)
+            <button onclick="openPosExecutiveReport()" class="px-3.5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-lg cursor-pointer">
+              📊 Vista Previa Estado de Resultados
             </button>
-            <button onclick="exportExpensesCSV()" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 shadow-lg">
-              📥 Gastos y Compras Excel
+            <button onclick="exportSalesCSV()" class="px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 shadow-lg cursor-pointer">
+              📥 Ventas Excel (.xlsx)
             </button>
-            <button onclick="exportCashCloseCSV()" class="px-3.5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-400 hover:text-slate-950 text-cyan-300 border border-cyan-500/40 font-bold text-xs transition flex items-center gap-1.5">
-              📊 Corte de Caja Completo (Excel)
+            <button onclick="exportExpensesCSV()" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 shadow-lg cursor-pointer">
+              📥 Gastos y Compras (.xlsx)
+            </button>
+            <button onclick="exportCashCloseCSV()" class="px-3.5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-400 hover:text-slate-950 text-cyan-300 border border-cyan-500/40 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer">
+              📊 Corte Completo (.xlsx)
             </button>
           </div>
         </div>
@@ -977,20 +995,23 @@
               📤 + Cuenta por Pagar
             </button>
             <div class="flex flex-wrap gap-1.5 border-l border-slate-700 pl-2">
-              <button onclick="exportOnlyExpensesCSV()" title="Descargar solo Gastos Operativos" class="px-2.5 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
+              <button onclick="openPosExecutiveReport()" title="Vista previa completa Estado de Resultados y descarga .xlsx" class="px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-xs transition flex items-center gap-1 cursor-pointer">
+                📊 Estado Resultados
+              </button>
+              <button onclick="exportOnlyExpensesCSV()" title="Descargar Gastos Operativos (.xlsx)" class="px-2.5 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
                 📥 Excel Gastos
               </button>
-              <button onclick="exportOnlyPurchasesCSV()" title="Descargar solo Compras a Proveedores" class="px-2.5 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
+              <button onclick="exportOnlyPurchasesCSV()" title="Descargar Compras (.xlsx)" class="px-2.5 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
                 📥 Excel Compras
               </button>
-              <button onclick="exportOnlyCxCCSV()" title="Descargar solo Cuentas por Cobrar" class="px-2.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
+              <button onclick="exportOnlyCxCCSV()" title="Descargar Cuentas por Cobrar (.xlsx)" class="px-2.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
                 📥 Excel CxC
               </button>
-              <button onclick="exportOnlyCxPCSV()" title="Descargar solo Cuentas por Pagar" class="px-2.5 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-white font-bold text-xs transition flex items-center gap-1 cursor-pointer">
+              <button onclick="exportOnlyCxPCSV()" title="Descargar Cuentas por Pagar (.xlsx)" class="px-2.5 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-white font-bold text-xs transition flex items-center gap-1 cursor-pointer">
                 📥 Excel CxP
               </button>
-              <button onclick="exportFullFinanceCSV()" title="Descargar Reporte Financiero Completo" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
-                📊 Todo
+              <button onclick="exportFullFinanceCSV()" title="Descargar Reporte Financiero Completo (.xlsx)" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs transition flex items-center gap-1 cursor-pointer">
+                📊 Todo (.xlsx)
               </button>
             </div>
           </div>
@@ -1837,21 +1858,21 @@
     </div>
   </div>
 
-  <!-- MODAL EDITAR FACTURA DE VENTA / CORTE CAJA -->
+  <!-- MODAL EDITAR FACTURA DE VENTA / CORTE CAJA (SOLO ADMIN) -->
   <div id="sale-edit-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden no-print">
-    <div class="glass w-full max-w-lg rounded-3xl border border-emerald-500/40 p-6 space-y-4 shadow-2xl bg-slate-900 text-xs">
+    <div class="glass w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl border border-emerald-500/40 p-6 space-y-4 shadow-2xl bg-slate-900 text-xs">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div class="flex items-center gap-2">
           <span class="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 text-lg">✏️</span>
           <div>
-            <h3 class="font-extrabold text-white text-base">Editar Factura de Venta</h3>
-            <span class="text-[11px] text-slate-400">Modifica cliente, fecha, método de pago o montos facturados</span>
+            <h3 class="font-extrabold text-white text-base">Editar Factura de Venta (Admin)</h3>
+            <span class="text-[11px] text-slate-400">Edita cliente, método, productos, cantidades o precios con ajuste automático de stock</span>
           </div>
         </div>
         <button onclick="closeEditSaleModal()" class="text-slate-400 hover:text-white text-xl cursor-pointer">&times;</button>
       </div>
       <input type="hidden" id="sale-edit-idx" value="">
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label class="block font-semibold text-slate-300 mb-1">Folio Factura:</label>
           <input type="text" id="sale-edit-folio" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-emerald-400 font-mono font-bold">
@@ -1878,8 +1899,41 @@
             <option value="Efectivo">💵 Efectivo</option>
             <option value="Tarjeta">💳 Tarjeta POS</option>
             <option value="Transferencia">🏦 Transferencia Bancaria</option>
+            <option value="Mixto">🔀 Pago Mixto</option>
             <option value="Crédito (CxC)">📝 Crédito (CxC)</option>
           </select>
+        </div>
+      </div>
+
+      <!-- Productos / Líneas de la Factura -->
+      <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="font-extrabold text-emerald-400 uppercase tracking-wider">📦 Productos en esta Factura</span>
+          <div class="flex items-center gap-1.5">
+            <select id="sale-edit-add-prod" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white max-w-[200px]"></select>
+            <button type="button" onclick="addEditSaleItem()" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 font-bold cursor-pointer">+ Agregar</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-1.5 px-2">Producto</th>
+                <th class="py-1.5 px-2 w-20 text-center">Cant.</th>
+                <th class="py-1.5 px-2 w-24 text-right">Precio ($)</th>
+                <th class="py-1.5 px-2 w-24 text-right">Subtotal</th>
+                <th class="py-1.5 px-1 w-8"></th>
+              </tr>
+            </thead>
+            <tbody id="sale-edit-items-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Descuento (%):</label>
+          <input type="number" id="sale-edit-discount" min="0" max="100" step="0.1" value="0" oninput="recalcEditSaleTotals()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-amber-300 font-mono font-bold">
         </div>
         <div>
           <label class="block font-semibold text-slate-300 mb-1">Total Facturado ($):</label>
@@ -4103,7 +4157,97 @@
       return { fromISO, toISO, filteredSales, filteredExpenses, filteredPurchases };
     }
 
+    let editingSaleItems = [];
+
+    function isPosAdmin() {
+      return !!(currentUser && currentUser.role === 'ADMIN');
+    }
+
+    function renderEditSaleItemsTable() {
+      const tbody = document.getElementById('sale-edit-items-tbody');
+      if (!tbody) return;
+      if (!editingSaleItems.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-3 text-center text-slate-400">Sin productos detallados en esta factura. Usa "+ Agregar" para añadir líneas.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = editingSaleItems.map((it, idx) => `
+        <tr>
+          <td class="py-1.5 px-2">
+            <div class="font-bold text-white">${it.name || 'Producto'}</div>
+            <div class="text-[10px] text-slate-400 font-mono">${it.sku || ''}</div>
+          </td>
+          <td class="py-1.5 px-2 text-center">
+            <input type="number" min="1" step="1" value="${Number(it.qty || 1)}" onchange="updateEditSaleItem(${idx}, 'qty', this.value)" class="w-16 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-white font-mono">
+          </td>
+          <td class="py-1.5 px-2 text-right">
+            <input type="number" min="0" step="0.01" value="${Number(it.price || 0).toFixed(2)}" onchange="updateEditSaleItem(${idx}, 'price', this.value)" class="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-right text-emerald-300 font-mono">
+          </td>
+          <td class="py-1.5 px-2 text-right font-mono font-bold text-white">${fmt((Number(it.qty || 0) * Number(it.price || 0)))}</td>
+          <td class="py-1.5 px-1 text-right">
+            <button type="button" onclick="removeEditSaleItem(${idx})" class="text-rose-400 hover:text-rose-300 font-bold px-1.5 cursor-pointer" title="Quitar producto">✕</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateEditSaleItem(idx, field, val) {
+      if (!editingSaleItems[idx]) return;
+      if (field === 'qty') editingSaleItems[idx].qty = Math.max(1, parseInt(val, 10) || 1);
+      if (field === 'price') editingSaleItems[idx].price = Math.max(0, parseFloat(val) || 0);
+      renderEditSaleItemsTable();
+      recalcEditSaleTotals();
+    }
+
+    function removeEditSaleItem(idx) {
+      editingSaleItems.splice(idx, 1);
+      renderEditSaleItemsTable();
+      recalcEditSaleTotals();
+    }
+
+    function addEditSaleItem() {
+      const sel = document.getElementById('sale-edit-add-prod');
+      if (!sel || !sel.value) return;
+      const prod = (state.products || []).find(p => String(p.id) === String(sel.value));
+      if (!prod) return;
+      const existing = editingSaleItems.find(it => String(it.id) === String(prod.id));
+      if (existing) {
+        existing.qty = Number(existing.qty || 1) + 1;
+      } else {
+        editingSaleItems.push({
+          id: prod.id,
+          sku: prod.sku || '',
+          name: prod.name,
+          price: Number(prod.price || 0),
+          cost: Number(prod.cost || 0),
+          qty: 1
+        });
+      }
+      renderEditSaleItemsTable();
+      recalcEditSaleTotals();
+    }
+
+    function recalcEditSaleTotals() {
+      if (!editingSaleItems.length) return;
+      const subtotal = editingSaleItems.reduce((a, it) => a + (Number(it.price || 0) * Number(it.qty || 0)), 0);
+      const costTotal = editingSaleItems.reduce((a, it) => a + (Number(it.cost || 0) * Number(it.qty || 0)), 0);
+      const discPct = Math.max(0, Math.min(100, parseFloat((document.getElementById('sale-edit-discount') || {}).value) || 0));
+      const discVal = subtotal * (discPct / 100);
+      const netSub = Math.max(0, subtotal - discVal);
+      const taxRate = Number((state.settings && state.settings.taxRate) || 0);
+      const tax = netSub * (taxRate / 100);
+      const total = netSub + tax;
+      const profit = netSub - costTotal;
+      const totEl = document.getElementById('sale-edit-total');
+      const profEl = document.getElementById('sale-edit-profit');
+      if (totEl) totEl.value = total.toFixed(2);
+      if (profEl) profEl.value = profit.toFixed(2);
+    }
+
     function openEditSaleModal(originalIdx) {
+      if (!isPosAdmin()) {
+        alert('🔒 Acceso restringido: solo el Administrador puede editar facturas.');
+        return;
+      }
       const s = state.sales[originalIdx];
       if (!s) return;
       document.getElementById('sale-edit-idx').value = originalIdx;
@@ -4113,8 +4257,24 @@
       document.getElementById('sale-edit-phone').value = s.phone || '';
       document.getElementById('sale-edit-cashier').value = s.cashier || (currentUser ? currentUser.name : 'Admin');
       document.getElementById('sale-edit-method').value = s.method || 'Efectivo';
+      const discEl = document.getElementById('sale-edit-discount');
+      if (discEl) discEl.value = Number(s.discPct || 0);
       document.getElementById('sale-edit-total').value = Number(s.total || 0).toFixed(2);
       document.getElementById('sale-edit-profit').value = Number(s.profit || 0).toFixed(2);
+
+      const sel = document.getElementById('sale-edit-add-prod');
+      if (sel) {
+        sel.innerHTML = (state.products || []).map(p => `<option value="${p.id}">${p.name} (${fmt(p.price)} · Stock: ${p.stock})</option>`).join('');
+      }
+      editingSaleItems = (s.items || []).map(it => ({
+        id: it.id,
+        sku: it.sku || '',
+        name: it.name,
+        price: Number(it.price || 0),
+        cost: Number(it.cost || 0),
+        qty: Number(it.qty || 1)
+      }));
+      renderEditSaleItemsTable();
       document.getElementById('sale-edit-modal').classList.remove('hidden');
     }
 
@@ -4123,38 +4283,127 @@
     }
 
     function saveEditedSale() {
+      if (!isPosAdmin()) {
+        alert('🔒 Solo el Administrador puede guardar cambios en facturas.');
+        return;
+      }
       const idx = Number(document.getElementById('sale-edit-idx').value);
       const s = state.sales[idx];
       if (!s) return;
+
+      // Reconciliar inventario entre líneas originales y nuevas líneas editadas
+      const oldQtyById = {};
+      (s.items || []).forEach(it => {
+        if (it.id != null) oldQtyById[String(it.id)] = (oldQtyById[String(it.id)] || 0) + Number(it.qty || 0);
+      });
+      const newQtyById = {};
+      editingSaleItems.forEach(it => {
+        if (it.id != null) newQtyById[String(it.id)] = (newQtyById[String(it.id)] || 0) + Number(it.qty || 0);
+      });
+      const allProdIds = new Set([...Object.keys(oldQtyById), ...Object.keys(newQtyById)]);
+      allProdIds.forEach(pid => {
+        const prod = (state.products || []).find(p => String(p.id) === pid);
+        if (prod) {
+          const delta = (oldQtyById[pid] || 0) - (newQtyById[pid] || 0);
+          prod.stock = Math.max(0, Number(prod.stock || 0) + delta);
+        }
+      });
+
       s.folio = document.getElementById('sale-edit-folio').value.trim() || s.folio;
       s.date = document.getElementById('sale-edit-date').value.trim() || s.date;
+      const isoMatch = extractISODate(s.date);
+      if (isoMatch) s.dateISO = isoMatch;
       s.client = document.getElementById('sale-edit-client').value.trim() || 'Consumidor Final';
       s.phone = document.getElementById('sale-edit-phone').value.trim();
       s.cashier = document.getElementById('sale-edit-cashier').value.trim() || s.cashier;
       s.method = document.getElementById('sale-edit-method').value;
-      s.total = Number(document.getElementById('sale-edit-total').value) || s.total;
-      s.profit = Number(document.getElementById('sale-edit-profit').value) || s.profit;
+
+      if (editingSaleItems.length) {
+        s.items = editingSaleItems.map(it => ({ ...it }));
+        const sub = editingSaleItems.reduce((a, it) => a + Number(it.price || 0) * Number(it.qty || 0), 0);
+        const discPct = Math.max(0, Math.min(100, parseFloat((document.getElementById('sale-edit-discount') || {}).value) || 0));
+        const discVal = sub * (discPct / 100);
+        const taxRate = Number((state.settings && state.settings.taxRate) || 0);
+        s.subtotal = sub;
+        s.discPct = discPct;
+        s.discVal = discVal;
+        s.tax = Math.max(0, sub - discVal) * (taxRate / 100);
+      }
+
+      const editedTot = parseFloat(document.getElementById('sale-edit-total').value);
+      const editedProf = parseFloat(document.getElementById('sale-edit-profit').value);
+      if (!isNaN(editedTot)) s.total = editedTot;
+      if (!isNaN(editedProf)) s.profit = editedProf;
+
+      const cxc = (state.receivables || []).find(r => r.ref === s.folio);
+      if (cxc) {
+        cxc.client = s.client;
+        cxc.phone = s.phone;
+        cxc.total = s.total;
+      }
+
       saveState();
       closeEditSaleModal();
+      if (typeof renderCatalog === 'function') renderCatalog();
+      if (typeof renderInventory === 'function') renderInventory();
       renderSales();
       renderExpenses();
+      if (typeof updateDailyMetrics === 'function') updateDailyMetrics();
+      if (typeof renderDailyMovementsTable === 'function') renderDailyMovementsTable();
     }
 
     function deleteSale(originalIdx) {
+      if (!isPosAdmin()) {
+        alert('🔒 Acceso restringido: solo el Administrador puede eliminar facturas.');
+        return;
+      }
       const s = state.sales[originalIdx];
       if (!s) return;
-      if (!confirm(`¿Eliminar la factura ${s.folio} de ${s.client} por ${fmt(s.total)}?\nEsta acción no se puede deshacer.`)) return;
+      if (!confirm(`¿Eliminar la factura ${s.folio} de ${s.client} por ${fmt(s.total)}?\nSe restaurará el stock de los productos vendidos.`)) return;
+      (s.items || []).forEach(it => {
+        const prod = (state.products || []).find(p => String(p.id) === String(it.id));
+        if (prod) prod.stock = Number(prod.stock || 0) + Number(it.qty || 0);
+      });
       state.sales.splice(originalIdx, 1);
       saveState();
+      if (typeof renderCatalog === 'function') renderCatalog();
+      if (typeof renderInventory === 'function') renderInventory();
       renderSales();
       renderExpenses();
+      if (typeof updateDailyMetrics === 'function') updateDailyMetrics();
+      if (typeof renderDailyMovementsTable === 'function') renderDailyMovementsTable();
+    }
+
+    function renderPosRecentReceipts() {
+      const box = document.getElementById('pos-recent-receipts-list');
+      if (!box) return;
+      const recent = (state.sales || []).slice(0, 6);
+      if (!recent.length) {
+        box.innerHTML = '<div class="text-slate-400 col-span-full py-2">Sin ventas registradas en este turno.</div>';
+        return;
+      }
+      box.innerHTML = recent.map((s, idx) => {
+        const itemsPreview = (s.items || []).map(it => `${it.qty}x ${it.name}`).join(', ') || 'Venta general';
+        return `
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-mono font-bold text-emerald-400 truncate">${s.folio} · ${fmt(s.total)}</div>
+              <div class="text-[11px] text-white font-semibold truncate">${s.client || 'Consumidor Final'}</div>
+              <div class="text-[10px] text-slate-400 truncate">${itemsPreview}</div>
+            </div>
+            <button onclick="reprintSale(${idx})" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 font-bold text-[11px] shrink-0 cursor-pointer">🧾 Ticket</button>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderSales() {
+      renderPosRecentReceipts();
       const tbody = document.getElementById('sales-table-body');
       if (!tbody) return;
       tbody.innerHTML = '';
 
+      const canEdit = isPosAdmin();
       const { fromISO, toISO, filteredSales, filteredExpenses, filteredPurchases } = getFilteredSalesAndOutflows();
       const tISO = todayISO();
 
@@ -4183,25 +4432,29 @@
         const mKey = (s.method || '').includes('Crédito') ? 'Crédito (CxC)' : (s.method || 'Efectivo');
         byMethod[mKey] = (byMethod[mKey] || 0) + Number(s.total || 0);
 
+        const itemsSummary = (s.items || []).map(it => `${it.qty}x ${it.name}`).join(', ');
+        const adminBtns = canEdit
+          ? `<button onclick="openEditSaleModal(${s.originalIdx})" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500 hover:text-white text-xs font-bold transition cursor-pointer">✏️ Editar</button>
+             <button onclick="deleteSale(${s.originalIdx})" class="px-2 py-1 rounded bg-red-500/15 text-red-300 hover:bg-red-500 hover:text-white text-xs font-bold transition cursor-pointer" title="Eliminar (Admin)">🗑️</button>`
+          : `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">Solo Admin</span>`;
+
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-900/50';
         tr.innerHTML = `
           <td class="py-3 px-4 font-mono font-bold text-emerald-400">${s.folio}</td>
           <td class="py-3 px-4 text-xs text-slate-400 font-mono">${s.date}</td>
-          <td class="py-3 px-4 font-semibold text-white">${s.client}</td>
+          <td class="py-3 px-4">
+            <div class="font-semibold text-white">${s.client}</div>
+            ${itemsSummary ? `<div class="text-[11px] text-slate-400 truncate max-w-[260px]" title="${itemsSummary}">${itemsSummary}</div>` : ''}
+          </td>
           <td class="py-3 px-4 text-slate-300">${s.cashier}</td>
           <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-slate-800 text-xs font-semibold">${s.method}</span></td>
           <td class="py-3 px-4 font-mono font-bold text-white">${fmt(s.total)}</td>
           <td class="py-3 px-4 text-right space-x-1 whitespace-nowrap">
-            <button onclick="reprintSale(${s.originalIdx})" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 text-xs font-bold transition">
+            <button onclick="reprintSale(${s.originalIdx})" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 text-xs font-bold transition cursor-pointer">
               🧾 Ver
             </button>
-            <button onclick="openEditSaleModal(${s.originalIdx})" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500 hover:text-white text-xs font-bold transition">
-              ✏️ Editar
-            </button>
-            <button onclick="deleteSale(${s.originalIdx})" class="px-2 py-1 rounded bg-red-500/15 text-red-300 hover:bg-red-500 hover:text-white text-xs font-bold transition">
-              🗑️
-            </button>
+            ${adminBtns}
           </td>
         `;
         tbody.appendChild(tr);
@@ -4465,67 +4718,161 @@
       saveState();
     }
 
-    // EXPORTAR EXCEL (CSV CON UTF-8 BOM PARA EXCEL) Y RESPALDOS
-    function exportInventoryCSV() {
-      let csv = '\uFEFFSKU,Producto,Categoria,Proveedor_Relacionado,Fecha_Vencimiento,Costo_Unitario,Precio_Venta,Stock_Actual,Valor_Costo_Total,Valor_Venta_Total\n';
-      state.products.forEach(p => {
-        csv += `"${p.sku}","${(p.name || '').replace(/"/g, '""')}","${p.category}","${(p.supplier || 'N/A').replace(/"/g, '""')}","${p.expiry || 'NA'}",${p.cost},${p.price},${p.stock},${(p.cost*p.stock).toFixed(2)},${(p.price*p.stock).toFixed(2)}\n`;
+    // EXPORTAR EXCEL REAL (.XLSX MULTI-HOJA) Y VISTA PREVIA ESTADO DE RESULTADOS
+    function openPosExecutiveReport() {
+      const fromEl = document.getElementById('sales-date-from') || document.getElementById('fin-date-from');
+      const toEl = document.getElementById('sales-date-to') || document.getElementById('fin-date-to');
+      window.KinetixReportEngine.openExecutiveReportModal({
+        title: 'Estado de Resultados — POS & Control de Inventarios',
+        businessName: (state.settings && state.settings.companyName) || 'Kinetix POS Pro',
+        currencySymbol: (state.settings && state.settings.currencySymbol) || '$',
+        filePrefix: 'Estado_Resultados_POS',
+        initialFrom: fromEl ? fromEl.value : undefined,
+        initialTo: toEl ? toEl.value : undefined,
+        getData: function (fromISO, toISO) {
+          const sales = (state.sales || []).filter(s => inDateRange(s.dateISO || extractISODate(s.date), fromISO, toISO));
+          const expenses = (state.expenses || []).filter(e => inDateRange(e.dateISO || extractISODate(e.date), fromISO, toISO));
+          const purchases = (state.purchases || []).filter(p => inDateRange(p.dateISO || extractISODate(p.date), fromISO, toISO));
+          const invVal = (state.products || []).reduce((a, p) => a + Number(p.stock || 0) * Number(p.price || 0), 0);
+          const cxc = (state.receivables || []).reduce((a, r) => a + Math.max(0, Number(r.total) - Number(r.paid || 0)), 0);
+          const cxp = (state.payables || []).reduce((a, p) => a + Math.max(0, Number(p.total) - Number(p.paid || 0)), 0);
+
+          const incomes = sales.map(s => {
+            const total = Number(s.total || 0);
+            const profit = Number(s.profit || 0);
+            const cost = Math.max(0, Number(s.subtotal || total) - profit);
+            return {
+              date: s.dateISO || extractISODate(s.date) || s.date,
+              ref: s.folio,
+              client: s.client || 'Consumidor Final',
+              concept: 'Venta POS',
+              itemsText: (s.items || []).map(it => `${it.qty}x ${it.name}`).join(', ') || 'Venta general',
+              method: s.method || 'Efectivo',
+              cost: cost,
+              total: total
+            };
+          });
+
+          const expRows = [
+            ...expenses.map(e => ({
+              date: e.dateISO || extractISODate(e.date) || e.date,
+              ref: 'EXP-' + e.id,
+              category: e.category || 'Gasto Operativo',
+              concept: e.concept || '',
+              method: 'Efectivo',
+              total: Number(e.amount || 0)
+            })),
+            ...purchases.map(p => ({
+              date: p.dateISO || extractISODate(p.date) || p.date,
+              ref: p.ref || 'COMP',
+              category: 'Compras Proveedores',
+              concept: `${p.supplier || ''} · ${p.desc || ''}`,
+              method: p.condition || 'Contado',
+              total: Number(p.amount || 0)
+            }))
+          ];
+
+          return {
+            incomes,
+            expenses: expRows,
+            extraRows: [
+              { label: 'Valor Inventario Actual (Precio Venta)', value: invVal, note: `${(state.products || []).length} productos` },
+              { label: 'Cuentas por Cobrar Pendientes (CxC)', value: cxc, note: 'Saldo por cobrar' },
+              { label: 'Cuentas por Pagar Pendientes (CxP)', value: cxp, note: 'Saldo por pagar' }
+            ]
+          };
+        }
       });
-      downloadBlob(csv, `Inventario_Kinetix_${todayISO()}.csv`, 'text/csv;charset=utf-8;');
+    }
+
+    function exportInventoryCSV() {
+      const sheet = window.KinetixReportEngine.rowsToSheet(
+        'Inventario',
+        ['SKU', 'Producto', 'Categoría', 'Proveedor', 'Vencimiento', 'Costo Unit.', 'Precio Venta', 'Stock', 'Valor Costo', 'Valor Venta'],
+        (state.products || []).map(p => [
+          p.sku || '',
+          p.name || '',
+          p.category || '',
+          p.supplier || 'N/A',
+          p.expiry || 'N/A',
+          Number(p.cost || 0),
+          Number(p.price || 0),
+          Number(p.stock || 0),
+          Number(p.cost || 0) * Number(p.stock || 0),
+          Number(p.price || 0) * Number(p.stock || 0)
+        ]),
+        [5, 6, 8, 9],
+        `Inventario Actual — ${state.settings.companyName}`
+      );
+      window.KinetixReportEngine.downloadXlsx(`Inventario_Kinetix_${todayISO()}.xlsx`, [sheet]);
     }
 
     function exportSalesCSV() {
       const { filteredSales } = getFilteredSalesAndOutflows();
-      let csv = '\uFEFFFolio,Fecha,Cliente,Telefono,Cajero,Metodo Pago,Subtotal,Impuesto,Total Facturado,Ganancia Estimada\n';
-      filteredSales.forEach(s => {
-        csv += `"${s.folio}","${s.date}","${(s.client||'').replace(/"/g, '""')}","${s.phone || ''}","${s.cashier}","${s.method}",${Number(s.subtotal||0).toFixed(2)},${Number(s.tax||0).toFixed(2)},${Number(s.total||0).toFixed(2)},${Number(s.profit||0).toFixed(2)}\n`;
-      });
-      downloadBlob(csv, `Reporte_Ventas_Kinetix_${todayISO()}.csv`, 'text/csv;charset=utf-8;');
+      const sheet = window.KinetixReportEngine.rowsToSheet(
+        'Ventas',
+        ['Folio', 'Fecha', 'Cliente', 'Teléfono', 'Cajero', 'Método Pago', 'Productos', 'Subtotal', 'Impuesto', 'Total Facturado', 'Ganancia Estimada'],
+        filteredSales.map(s => [
+          s.folio || '',
+          s.date || '',
+          s.client || 'Consumidor Final',
+          s.phone || '',
+          s.cashier || '',
+          s.method || '',
+          (s.items || []).map(it => `${it.qty}x ${it.name}`).join(', ') || 'Venta general',
+          Number(s.subtotal || 0),
+          Number(s.tax || 0),
+          Number(s.total || 0),
+          Number(s.profit || 0)
+        ]),
+        [7, 8, 9, 10],
+        `Reporte de Ventas — ${state.settings.companyName}`
+      );
+      window.KinetixReportEngine.downloadXlsx(`Reporte_Ventas_Kinetix_${todayISO()}.xlsx`, [sheet]);
     }
 
-    // EXPORTACIÓN INDEPENDIENTE DE GASTOS, COMPRAS, CXC Y CXP
     function exportOnlyExpensesCSV() {
       const fromISO = (document.getElementById('fin-date-from') && document.getElementById('fin-date-from').value) || (document.getElementById('sales-date-from') && document.getElementById('sales-date-from').value) || '';
       const toISO = (document.getElementById('fin-date-to') && document.getElementById('fin-date-to').value) || (document.getElementById('sales-date-to') && document.getElementById('sales-date-to').value) || '';
-      let csv = '\uFEFFID_Gasto,Fecha_Hora,Concepto_Gasto,Categoria,Proveedor_Vinculado,Autorizado_Por,Monto_Gasto\n';
-      (state.expenses || []).filter(e => inDateRange(e.dateISO || extractISODate(e.date), fromISO, toISO)).forEach(e => {
-        csv += `"EXP-${e.id}","${e.date}","${(e.concept||'').replace(/"/g, '""')}","${e.category}","${(e.supplier||'').replace(/"/g, '""')}","${e.by}",${Number(e.amount||0).toFixed(2)}\n`;
-      });
-      downloadBlob(csv, `Reporte_Gastos_Operativos_${todayISO()}.csv`, 'text/csv;charset=utf-8;');
+      const rows = (state.expenses || []).filter(e => inDateRange(e.dateISO || extractISODate(e.date), fromISO, toISO)).map(e => [
+        `EXP-${e.id}`, e.date || '', e.concept || '', e.category || '', e.supplier || '', e.by || '', Number(e.amount || 0)
+      ]);
+      const sheet = window.KinetixReportEngine.rowsToSheet('Gastos Operativos', ['ID', 'Fecha y Hora', 'Concepto', 'Categoría', 'Proveedor', 'Autorizado Por', 'Monto'], rows, [6], `Gastos Operativos — ${state.settings.companyName}`);
+      window.KinetixReportEngine.downloadXlsx(`Reporte_Gastos_Operativos_${todayISO()}.xlsx`, [sheet]);
     }
 
     function exportOnlyPurchasesCSV() {
       const fromISO = (document.getElementById('fin-date-from') && document.getElementById('fin-date-from').value) || (document.getElementById('sales-date-from') && document.getElementById('sales-date-from').value) || '';
       const toISO = (document.getElementById('fin-date-to') && document.getElementById('fin-date-to').value) || (document.getElementById('sales-date-to') && document.getElementById('sales-date-to').value) || '';
-      let csv = '\uFEFFN_Factura_Ref,Fecha_Compra,Proveedor,Categoria_Rubro,Detalle_Mercancia,Condicion_Pago,Total_Compra,Registrado_Por\n';
-      (state.purchases || []).filter(p => inDateRange(p.dateISO || extractISODate(p.date), fromISO, toISO)).forEach(p => {
-        csv += `"${p.ref}","${p.date}","${(p.supplier||'').replace(/"/g, '""')}","${p.category || 'Mercancía'}","${(p.desc||'').replace(/"/g, '""')}","${p.condition}",${Number(p.amount||0).toFixed(2)},"${p.by || 'Admin'}"\n`;
-      });
-      downloadBlob(csv, `Reporte_Compras_Proveedores_${todayISO()}.csv`, 'text/csv;charset=utf-8;');
+      const rows = (state.purchases || []).filter(p => inDateRange(p.dateISO || extractISODate(p.date), fromISO, toISO)).map(p => [
+        p.ref || '', p.date || '', p.supplier || '', p.category || 'Mercancía', p.desc || '', p.condition || '', Number(p.amount || 0), p.by || 'Admin'
+      ]);
+      const sheet = window.KinetixReportEngine.rowsToSheet('Compras Proveedores', ['Ref Factura', 'Fecha', 'Proveedor', 'Categoría', 'Detalle', 'Condición', 'Total', 'Registrado Por'], rows, [6], `Compras a Proveedores — ${state.settings.companyName}`);
+      window.KinetixReportEngine.downloadXlsx(`Reporte_Compras_Proveedores_${todayISO()}.xlsx`, [sheet]);
     }
 
     function exportOnlyCxCCSV() {
       const fromISO = (document.getElementById('fin-date-from') && document.getElementById('fin-date-from').value) || (document.getElementById('sales-date-from') && document.getElementById('sales-date-from').value) || '';
       const toISO = (document.getElementById('fin-date-to') && document.getElementById('fin-date-to').value) || (document.getElementById('sales-date-to') && document.getElementById('sales-date-to').value) || '';
-      let csv = '\uFEFFFolio_CxC,Fecha_Emision,Fecha_Vencimiento,Cliente_Deudor,Telefono_WhatsApp,Concepto_Credito,Monto_Total,Monto_Abonado,Saldo_Pendiente,Estado\n';
-      (state.receivables || []).filter(r => inDateRange(r.dateISO || extractISODate(r.date), fromISO, toISO)).forEach(r => {
+      const rows = (state.receivables || []).filter(r => inDateRange(r.dateISO || extractISODate(r.date), fromISO, toISO)).map(r => {
         const bal = Math.max(0, Number(r.total) - Number(r.paid || 0));
         const st = bal <= 0 ? 'PAGADO' : (Number(r.paid) > 0 ? 'ABONO_PARCIAL' : 'PENDIENTE');
-        csv += `"${r.ref}","${r.date}","${r.due}","${(r.client||'').replace(/"/g, '""')}","${r.phone || ''}","${(r.concept||'').replace(/"/g, '""')}",${Number(r.total||0).toFixed(2)},${Number(r.paid||0).toFixed(2)},${bal.toFixed(2)},"${st}"\n`;
+        return [r.ref || '', r.date || '', r.due || '', r.client || '', r.phone || '', r.concept || '', Number(r.total || 0), Number(r.paid || 0), bal, st];
       });
-      downloadBlob(csv, `Reporte_Cuentas_por_Cobrar_CxC_${todayISO()}.csv`, 'text/csv;charset=utf-8;');
+      const sheet = window.KinetixReportEngine.rowsToSheet('Cuentas por Cobrar', ['Folio CxC', 'Emisión', 'Vencimiento', 'Cliente', 'Teléfono', 'Concepto', 'Total', 'Abonado', 'Saldo Pendiente', 'Estado'], rows, [6, 7, 8], `Cuentas por Cobrar — ${state.settings.companyName}`);
+      window.KinetixReportEngine.downloadXlsx(`Reporte_CxC_${todayISO()}.xlsx`, [sheet]);
     }
 
     function exportOnlyCxPCSV() {
       const fromISO = (document.getElementById('fin-date-from') && document.getElementById('fin-date-from').value) || (document.getElementById('sales-date-from') && document.getElementById('sales-date-from').value) || '';
       const toISO = (document.getElementById('fin-date-to') && document.getElementById('fin-date-to').value) || (document.getElementById('sales-date-to') && document.getElementById('sales-date-to').value) || '';
-      let csv = '\uFEFFRef_Factura_CxP,Fecha_Emision,Fecha_Vencimiento,Proveedor_Acreedor,Telefono,Concepto_Obligacion,Monto_Total,Monto_Pagado,Saldo_Por_Pagar,Estado\n';
-      (state.payables || []).filter(p => inDateRange(p.dateISO || extractISODate(p.date), fromISO, toISO)).forEach(p => {
+      const rows = (state.payables || []).filter(p => inDateRange(p.dateISO || extractISODate(p.date), fromISO, toISO)).map(p => {
         const bal = Math.max(0, Number(p.total) - Number(p.paid || 0));
         const st = bal <= 0 ? 'LIQUIDADO' : (Number(p.paid) > 0 ? 'ABONADO' : 'POR_PAGAR');
-        csv += `"${p.ref}","${p.date}","${p.due}","${(p.supplier||'').replace(/"/g, '""')}","${p.phone || ''}","${(p.concept||'').replace(/"/g, '""')}",${Number(p.total||0).toFixed(2)},${Number(p.paid||0).toFixed(2)},${bal.toFixed(2)},"${st}"\n`;
+        return [p.ref || '', p.date || '', p.due || '', p.supplier || '', p.phone || '', p.concept || '', Number(p.total || 0), Number(p.paid || 0), bal, st];
       });
-      downloadBlob(csv, `Reporte_Cuentas_por_Pagar_CxP_${todayISO()}.csv`, 'text/csv;charset=utf-8;');
+      const sheet = window.KinetixReportEngine.rowsToSheet('Cuentas por Pagar', ['Ref CxP', 'Emisión', 'Vencimiento', 'Proveedor', 'Teléfono', 'Concepto', 'Total', 'Pagado', 'Saldo Por Pagar', 'Estado'], rows, [6, 7, 8], `Cuentas por Pagar — ${state.settings.companyName}`);
+      window.KinetixReportEngine.downloadXlsx(`Reporte_CxP_${todayISO()}.xlsx`, [sheet]);
     }
 
     function exportExpensesCSV() {
@@ -4533,59 +4880,24 @@
     }
 
     function exportCashCloseCSV() {
-      const { fromISO, toISO, filteredSales, filteredExpenses, filteredPurchases } = getFilteredSalesAndOutflows();
-      const rev = filteredSales.reduce((a, s) => a + Number(s.total || 0), 0);
-      const exp = filteredExpenses.reduce((a, e) => a + Number(e.amount || 0), 0);
-      const pur = filteredPurchases.reduce((a, p) => a + Number(p.amount || 0), 0);
-      const invVal = (state.products || []).reduce((a, p) => a + Number(p.stock || 0) * Number(p.price || 0), 0);
-      const cxc = (state.receivables || []).reduce((a, r) => a + Math.max(0, Number(r.total) - Number(r.paid || 0)), 0);
-      const cxp = (state.payables || []).reduce((a, p) => a + Math.max(0, Number(p.total) - Number(p.paid || 0)), 0);
-
-      let csv = `\uFEFFREPORTE EJECUTIVO DE CORTE DE CAJA - ${state.settings.companyName}\n`;
-      csv += `Periodo Consultado,${fromISO || 'Inicio'} al ${toISO || todayISO()}\n\n`;
-      csv += `INDICADOR,MONTO\n`;
-      csv += `"Ventas Totales Facturadas",${rev.toFixed(2)}\n`;
-      csv += `"Gastos Operativos",${exp.toFixed(2)}\n`;
-      csv += `"Compras a Proveedores",${pur.toFixed(2)}\n`;
-      csv += `"Flujo Neto de Caja",${(rev - exp - pur).toFixed(2)}\n`;
-      csv += `"Valor Venta del Inventario Actual",${invVal.toFixed(2)}\n`;
-      csv += `"Cuentas por Cobrar Pendientes (CxC)",${cxc.toFixed(2)}\n`;
-      csv += `"Cuentas por Pagar Pendientes (CxP)",${cxp.toFixed(2)}\n\n`;
-      csv += `DETALLE DE FACTURAS EMITIDAS\nFolio,Fecha,Cliente,Metodo,Total\n`;
-      filteredSales.forEach(s => {
-        csv += `"${s.folio}","${s.date}","${s.client}","${s.method}",${Number(s.total).toFixed(2)}\n`;
-      });
-      csv += `\nDETALLE DE GASTOS Y COMPRAS\nFecha,Tipo,Concepto,Categoria,Monto\n`;
-      filteredExpenses.forEach(e => {
-        csv += `"${e.date}","Gasto","${e.concept}","${e.category}",${Number(e.amount).toFixed(2)}\n`;
-      });
-      filteredPurchases.forEach(p => {
-        csv += `"${p.date}","Compra","${p.supplier} - ${p.desc}","${p.condition}",${Number(p.amount).toFixed(2)}\n`;
-      });
-      downloadBlob(csv, `Corte_de_Caja_Ejecutivo_${todayISO()}.csv`, 'text/csv;charset=utf-8;');
+      openPosExecutiveReport();
     }
 
     function exportFullFinanceCSV() {
       const fromISO = document.getElementById('fin-date-from') ? document.getElementById('fin-date-from').value : '';
       const toISO = document.getElementById('fin-date-to') ? document.getElementById('fin-date-to').value : '';
-      let csv = `\uFEFFREPORTE FINANCIERO INTEGRAL (GASTOS, COMPRAS, CXC Y CXP) - ${state.settings.companyName}\n`;
-      csv += `Fecha,Modulo,Referencia,Cliente / Proveedor / Concepto,Detalle / Categoria,Monto Total,Pagado / Abonado,Saldo Pendiente\n`;
-
-      (state.expenses || []).filter(e => inDateRange(e.dateISO || extractISODate(e.date), fromISO, toISO)).forEach(e => {
-        csv += `"${e.date}","Gasto Operativo","EXP-${e.id}","${e.concept}","${e.category}",${Number(e.amount).toFixed(2)},${Number(e.amount).toFixed(2)},0.00\n`;
-      });
-      (state.purchases || []).filter(p => inDateRange(p.dateISO || extractISODate(p.date), fromISO, toISO)).forEach(p => {
-        csv += `"${p.date}","Compra Proveedor","${p.ref}","${p.supplier}","${p.desc} (${p.condition})",${Number(p.amount).toFixed(2)},${Number(p.amount).toFixed(2)},0.00\n`;
-      });
-      (state.receivables || []).filter(r => inDateRange(r.dateISO || extractISODate(r.date), fromISO, toISO)).forEach(r => {
-        const bal = Math.max(0, Number(r.total) - Number(r.paid || 0));
-        csv += `"${r.date}","Cuenta por Cobrar (CxC)","${r.ref}","${r.client}","${r.concept} (Vence: ${r.due})",${Number(r.total).toFixed(2)},${Number(r.paid||0).toFixed(2)},${bal.toFixed(2)}\n`;
-      });
-      (state.payables || []).filter(p => inDateRange(p.dateISO || extractISODate(p.date), fromISO, toISO)).forEach(p => {
-        const bal = Math.max(0, Number(p.total) - Number(p.paid || 0));
-        csv += `"${p.date}","Cuenta por Pagar (CxP)","${p.ref}","${p.supplier}","${p.concept} (Vence: ${p.due})",${Number(p.total).toFixed(2)},${Number(p.paid||0).toFixed(2)},${bal.toFixed(2)}\n`;
-      });
-      downloadBlob(csv, `Finanzas_Gastos_Compras_CxC_CxP_${todayISO()}.csv`, 'text/csv;charset=utf-8;');
+      const expRows = (state.expenses || []).filter(e => inDateRange(e.dateISO || extractISODate(e.date), fromISO, toISO)).map(e => [e.date, 'Gasto Operativo', `EXP-${e.id}`, e.concept, e.category, Number(e.amount), Number(e.amount), 0]);
+      const purRows = (state.purchases || []).filter(p => inDateRange(p.dateISO || extractISODate(p.date), fromISO, toISO)).map(p => [p.date, 'Compra Proveedor', p.ref, p.supplier, `${p.desc} (${p.condition})`, Number(p.amount), Number(p.amount), 0]);
+      const cxcRows = (state.receivables || []).filter(r => inDateRange(r.dateISO || extractISODate(r.date), fromISO, toISO)).map(r => [r.date, 'Cuenta por Cobrar', r.ref, r.client, `${r.concept} (Vence: ${r.due})`, Number(r.total), Number(r.paid || 0), Math.max(0, Number(r.total) - Number(r.paid || 0))]);
+      const cxpRows = (state.payables || []).filter(p => inDateRange(p.dateISO || extractISODate(p.date), fromISO, toISO)).map(p => [p.date, 'Cuenta por Pagar', p.ref, p.supplier, `${p.concept} (Vence: ${p.due})`, Number(p.total), Number(p.paid || 0), Math.max(0, Number(p.total) - Number(p.paid || 0))]);
+      const sheet = window.KinetixReportEngine.rowsToSheet(
+        'Finanzas Integral',
+        ['Fecha', 'Módulo', 'Referencia', 'Cliente / Proveedor / Concepto', 'Detalle / Categoría', 'Monto Total', 'Pagado / Abonado', 'Saldo Pendiente'],
+        [...expRows, ...purRows, ...cxcRows, ...cxpRows],
+        [5, 6, 7],
+        `Reporte Financiero Integral — ${state.settings.companyName}`
+      );
+      window.KinetixReportEngine.downloadXlsx(`Finanzas_Gastos_Compras_CxC_CxP_${todayISO()}.xlsx`, [sheet]);
     }
 
     function exportBackupJSON() {
@@ -5100,45 +5412,47 @@
 
     function exportDailySheetCSV() {
       const data = getDailyAggregates(currentDailyDate);
-      let csv = `\uFEFFLIBRO DIARIO DE MOVIMIENTOS & ARQUEO DE CAJA - ${state.settings.companyName}\n`;
-      csv += `Fecha Consultado,${currentDailyDate}\n`;
-      csv += `Fondo Inicial de Caja (Apertura),${data.initialCash.toFixed(2)}\n`;
-      csv += `Ventas Totales del Día,${data.totalSales.toFixed(2)}\n`;
-      csv += `Ventas en Efectivo,${data.cashSales.toFixed(2)}\n`;
-      csv += `Ventas con Tarjeta / Digital,${data.cardSales.toFixed(2)}\n`;
-      csv += `Gastos Operativos del Día,${data.totalExpenses.toFixed(2)}\n`;
-      csv += `Compras a Proveedores del Día,${data.totalPurchases.toFixed(2)}\n`;
-      csv += `Total Egresos del Día,${data.totalOutflows.toFixed(2)}\n`;
-      csv += `Total Efectivo en Caja (Arqueo Físico),${data.cashInDrawer.toFixed(2)}\n`;
-      csv += `Total Tarjeta / Bancos,${data.cardTotal.toFixed(2)}\n`;
-      csv += `Resultado Global de Caja,${data.totalDayCashRegister.toFixed(2)}\n`;
-      csv += `Ganancia Bruta de Ventas,${data.grossProfit.toFixed(2)}\n`;
-      csv += `Utilidad Diaria Neta,${data.dailyNetProfit.toFixed(2)}\n`;
-      csv += `Margen Neto Real,${data.netMarginPct}%\n\n`;
-
-      csv += `DETALLE CRONOLÓGICO DE MOVIMIENTOS DEL DÍA\n`;
-      csv += `Hora,Tipo Movimiento,Referencia,Cliente/Proveedor/Responsable,Metodo,Entrada (+),Salida (-),Utilidad ($)\n`;
-
-      if (data.initialCash > 0) {
-        csv += `"Apertura","Fondo Apertura","APERTURA-CAJA","Caja Principal","Efectivo",${data.initialCash.toFixed(2)},0.00,0.00\n`;
-      }
-
+      const summarySheet = window.KinetixReportEngine.rowsToSheet(
+        'Resumen Diario',
+        ['Indicador', 'Monto'],
+        [
+          ['Fecha Consultada', currentDailyDate],
+          ['Fondo Inicial de Caja', Number(data.initialCash || 0)],
+          ['Ventas Totales del Día', Number(data.totalSales || 0)],
+          ['Ventas en Efectivo', Number(data.cashSales || 0)],
+          ['Ventas Tarjeta / Digital', Number(data.cardSales || 0)],
+          ['Gastos Operativos', Number(data.totalExpenses || 0)],
+          ['Compras a Proveedores', Number(data.totalPurchases || 0)],
+          ['Efectivo Esperado en Caja', Number(data.cashInDrawer || 0)],
+          ['Resultado Global de Caja', Number(data.totalDayCashRegister || 0)],
+          ['Ganancia Bruta', Number(data.grossProfit || 0)],
+          ['Utilidad Diaria Neta', Number(data.dailyNetProfit || 0)]
+        ],
+        [1],
+        `Libro Diario y Arqueo — ${state.settings.companyName}`
+      );
+      const movRows = [];
+      if (data.initialCash > 0) movRows.push(['Apertura', 'Fondo Apertura', 'APERTURA-CAJA', 'Caja Principal', 'Efectivo', Number(data.initialCash), 0, 0]);
       data.daySales.forEach(s => {
         const timePart = s.date.includes(' ') ? s.date.split(' ').slice(1).join(' ') : '12:00 PM';
-        csv += `"${timePart}","Venta POS","${s.folio}","${(s.client||'').replace(/"/g, '""')}","${s.method}",${Number(s.total||0).toFixed(2)},0.00,${Number(s.profit||0).toFixed(2)}\n`;
+        movRows.push([timePart, 'Venta POS', s.folio, s.client || 'Consumidor Final', s.method, Number(s.total || 0), 0, Number(s.profit || 0)]);
       });
-
       data.dayExpenses.forEach(e => {
         const timePart = e.date.includes(' ') ? e.date.split(' ').slice(1).join(' ') : '12:00 PM';
-        csv += `"${timePart}","Gasto Operativo","${(e.category||'').replace(/"/g, '""')}","${(e.supplier||e.by||'').replace(/"/g, '""')}","Efectivo",0.00,${Number(e.amount||0).toFixed(2)},-${Number(e.amount||0).toFixed(2)}\n`;
+        movRows.push([timePart, 'Gasto Operativo', e.category || 'Gasto', e.supplier || e.by || '', 'Efectivo', 0, Number(e.amount || 0), -Number(e.amount || 0)]);
       });
-
       data.dayPurchases.forEach(p => {
         const timePart = p.date.includes(' ') ? p.date.split(' ').slice(1).join(' ') : '12:00 PM';
-        csv += `"${timePart}","Compra Mercancia","${(p.ref||'').replace(/"/g, '""')}","${(p.supplier||'').replace(/"/g, '""')}","${p.condition||'Contado'}",0.00,${Number(p.amount||0).toFixed(2)},0.00\n`;
+        movRows.push([timePart, 'Compra Mercancía', p.ref || '', p.supplier || '', p.condition || 'Contado', 0, Number(p.amount || 0), 0]);
       });
-
-      downloadBlob(csv, `Diario_Balance_${currentDailyDate}.csv`, 'text/csv;charset=utf-8;');
+      const detailSheet = window.KinetixReportEngine.rowsToSheet(
+        'Movimientos del Día',
+        ['Hora', 'Tipo Movimiento', 'Referencia', 'Cliente / Proveedor', 'Método', 'Entrada (+)', 'Salida (-)', 'Utilidad'],
+        movRows,
+        [5, 6, 7],
+        `Detalle de Movimientos — ${currentDailyDate}`
+      );
+      window.KinetixReportEngine.downloadXlsx(`Diario_Balance_${currentDailyDate}.xlsx`, [summarySheet, detailSheet]);
     }
 
     // =========================================================================
