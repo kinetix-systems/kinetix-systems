@@ -510,7 +510,7 @@
       var methodEntries = Object.keys(pnl.byMethod);
       var catEntries = Object.keys(pnl.byCategory);
 
-      var salesHtml = pnl.incomes.slice(0, 80).map(function (inc) {
+      var salesHtml = pnl.incomes.slice(0, 500).map(function (inc) {
         return '<tr style="border-bottom:1px solid #e2e8f0;">' +
           '<td style="padding:7px 8px;white-space:nowrap;font-size:12px;color:#475569;">' + escHtml(inc.date || '') + '</td>' +
           '<td style="padding:7px 8px;font-family:monospace;font-size:12px;font-weight:700;">' + escHtml(inc.ref || '-') + '</td>' +
@@ -521,7 +521,7 @@
           '</tr>';
       }).join('');
 
-      var expHtml = pnl.expenses.slice(0, 60).map(function (exp) {
+      var expHtml = pnl.expenses.slice(0, 500).map(function (exp) {
         return '<tr style="border-bottom:1px solid #e2e8f0;">' +
           '<td style="padding:7px 8px;white-space:nowrap;font-size:12px;color:#475569;">' + escHtml(exp.date || '') + '</td>' +
           '<td style="padding:7px 8px;font-size:12px;font-weight:600;">' + escHtml(exp.category || 'Operativo') + '</td>' +
@@ -532,14 +532,14 @@
       }).join('');
 
       card.innerHTML =
-        '<div style="padding:16px 20px;background:#064e3b;color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
+        '<div style="flex-shrink:0;padding:16px 20px;background:#064e3b;color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
           '<div>' +
             '<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#a7f3d0;font-weight:700;">Vista Previa Ejecutiva · ' + escHtml(config.businessName || 'Kinetix.ops') + '</div>' +
-            '<h3 style="margin:2px 0 0;font-size:18px;font-weight:800;">' + escHtml(config.title || 'Estado de Resultados Completo') + '</h3>' +
+            '<h3 style="margin:2px 0 0;font-size:18px;font-weight:800;color:#ffffff;">' + escHtml(config.title || 'Estado de Resultados Completo') + '</h3>' +
           '</div>' +
-          '<button id="ktx-rep-close" style="background:rgba(255,255,255,0.16);border:none;color:#fff;width:34px;height:34px;border-radius:10px;font-size:20px;cursor:pointer;font-weight:700;">×</button>' +
+          '<button id="ktx-rep-close" style="background:rgba(255,255,255,0.16);border:none;color:#ffffff;width:34px;height:34px;border-radius:10px;font-size:20px;cursor:pointer;font-weight:700;">×</button>' +
         '</div>' +
-        '<div style="padding:12px 20px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;">' +
+        '<div style="flex-shrink:0;padding:12px 20px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;">' +
           '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
             '<button data-preset="today" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:12px;font-weight:700;cursor:pointer;color:#0f172a;">Hoy</button>' +
             '<button data-preset="yesterday" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:12px;font-weight:700;cursor:pointer;color:#0f172a;">Ayer</button>' +
@@ -552,8 +552,8 @@
             '<label style="font-size:12px;font-weight:700;color:#475569;">Hasta <input id="ktx-rep-to" type="date" value="' + escHtml(state.to) + '" style="margin-left:4px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;color:#0f172a;background:#fff;"></label>' +
           '</div>' +
         '</div>' +
-        '<div id="ktx-rep-scroll" style="padding:18px 20px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:16px;">' +
-          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;">' +
+        '<div id="ktx-rep-scroll" style="padding:18px 20px;overflow-y:scroll;flex:1 1 auto;min-height:0;display:block;scrollbar-width:auto;">' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:16px;">' +
             '<div style="padding:12px 14px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;">' +
               '<div style="font-size:11px;font-weight:700;color:#065f46;text-transform:uppercase;">Ingresos Totales</div>' +
               '<div style="font-size:20px;font-weight:900;color:#064e3b;margin-top:2px;">' + escHtml(fmtMoney(pnl.totalIncome, sym)) + '</div>' +
@@ -571,13 +571,13 @@
             '</div>' +
             '<div style="padding:12px 14px;border-radius:12px;background:' + (pnl.netProfit >= 0 ? '#064e3b' : '#7f1d1d') + ';color:#ffffff;">' +
               '<div style="font-size:11px;font-weight:700;color:#a7f3d0;text-transform:uppercase;">Utilidad Neta</div>' +
-              '<div style="font-size:20px;font-weight:900;margin-top:2px;">' + escHtml(fmtMoney(pnl.netProfit, sym)) + '</div>' +
+              '<div style="font-size:20px;font-weight:900;margin-top:2px;color:#ffffff;">' + escHtml(fmtMoney(pnl.netProfit, sym)) + '</div>' +
               '<div style="font-size:11px;color:#d1fae5;">Margen neto ' + (pnl.netMargin * 100).toFixed(1) + '%</div>' +
             '</div>' +
           '</div>' +
 
-          '<div style="border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">' +
-            '<div style="padding:10px 14px;background:#f1f5f9;font-size:13px;font-weight:800;color:#0f172a;border-bottom:1px solid #cbd5e1;">Estado de Resultados Compacto</div>' +
+          '<div style="border:1px solid #cbd5e1;border-radius:12px;overflow:visible;margin-bottom:16px;">' +
+            '<div style="padding:10px 14px;background:#f1f5f9;font-size:13px;font-weight:800;color:#0f172a;border-bottom:1px solid #cbd5e1;border-radius:12px 12px 0 0;">Estado de Resultados Compacto</div>' +
             '<table style="width:100%;border-collapse:collapse;font-size:13px;">' +
               '<tbody>' +
                 '<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 14px;font-weight:700;">(+) Ingresos Totales del Período</td><td style="padding:8px 14px;text-align:right;font-weight:800;color:#065f46;">' + escHtml(fmtMoney(pnl.totalIncome, sym)) + '</td></tr>' +
@@ -595,8 +595,8 @@
             '</table>' +
           '</div>' +
 
-          '<div style="border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">' +
-            '<div style="padding:10px 14px;background:#f1f5f9;font-size:13px;font-weight:800;color:#0f172a;border-bottom:1px solid #cbd5e1;">Detalle de Ventas e Ingresos (' + pnl.incomes.length + ')</div>' +
+          '<div style="border:1px solid #cbd5e1;border-radius:12px;overflow:visible;margin-bottom:16px;">' +
+            '<div style="padding:10px 14px;background:#f1f5f9;font-size:13px;font-weight:800;color:#0f172a;border-bottom:1px solid #cbd5e1;border-radius:12px 12px 0 0;">Detalle de Ventas e Ingresos (' + pnl.incomes.length + ')</div>' +
             '<div style="overflow-x:auto;">' +
               '<table style="width:100%;border-collapse:collapse;">' +
                 '<thead><tr style="background:#f8fafc;border-bottom:1px solid #cbd5e1;text-align:left;font-size:11px;color:#475569;text-transform:uppercase;"><th style="padding:7px 8px;">Fecha</th><th style="padding:7px 8px;">Folio</th><th style="padding:7px 8px;">Cliente</th><th style="padding:7px 8px;">Productos / Concepto</th><th style="padding:7px 8px;">Método</th><th style="padding:7px 8px;text-align:right;">Total</th></tr></thead>' +
@@ -605,8 +605,8 @@
             '</div>' +
           '</div>' +
 
-          '<div style="border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">' +
-            '<div style="padding:10px 14px;background:#f1f5f9;font-size:13px;font-weight:800;color:#0f172a;border-bottom:1px solid #cbd5e1;">Detalle de Gastos y Egresos (' + pnl.expenses.length + ')</div>' +
+          '<div style="border:1px solid #cbd5e1;border-radius:12px;overflow:visible;margin-bottom:4px;">' +
+            '<div style="padding:10px 14px;background:#f1f5f9;font-size:13px;font-weight:800;color:#0f172a;border-bottom:1px solid #cbd5e1;border-radius:12px 12px 0 0;">Detalle de Gastos y Egresos (' + pnl.expenses.length + ')</div>' +
             '<div style="overflow-x:auto;">' +
               '<table style="width:100%;border-collapse:collapse;">' +
                 '<thead><tr style="background:#f8fafc;border-bottom:1px solid #cbd5e1;text-align:left;font-size:11px;color:#475569;text-transform:uppercase;"><th style="padding:7px 8px;">Fecha</th><th style="padding:7px 8px;">Categoría</th><th style="padding:7px 8px;">Concepto</th><th style="padding:7px 8px;">Método</th><th style="padding:7px 8px;text-align:right;">Monto</th></tr></thead>' +
@@ -615,7 +615,7 @@
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div style="padding:12px 20px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;">' +
+        '<div style="flex-shrink:0;padding:12px 20px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;">' +
           '<button id="ktx-rep-print" style="padding:9px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:13px;font-weight:700;cursor:pointer;">🖨️ Imprimir / Guardar PDF</button>' +
           '<button id="ktx-rep-xlsx" style="padding:9px 16px;border-radius:10px;border:none;background:#059669;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">📥 Descargar Excel (.xlsx) Listo</button>' +
         '</div>';

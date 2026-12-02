@@ -1699,7 +1699,7 @@
       const isLight = document.documentElement.classList.contains('light');
       let url = p.demoUrl;
       if (!url.startsWith('http')) {
-        url = url + '?theme=' + (isLight ? 'light' : 'dark') + '&lang=' + currentPortalLang;
+        url = url + '?theme=' + (isLight ? 'light' : 'dark') + '&lang=' + currentPortalLang + '&v=60';
       } else {
         url = url + (url.includes('?') ? '&' : '?') + 'lang=' + currentPortalLang;
       }

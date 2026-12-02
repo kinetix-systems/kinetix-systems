@@ -1,10 +1,11 @@
-// Kinetix.ops Enterprise PWA Service Worker v5.5 (Offline & Asset Cache)
-const CACHE_NAME = 'kinetix-ops-pwa-cache-v5.5';
+// Kinetix.ops Enterprise PWA Service Worker v6.0 (Network-First & Asset Cache)
+const CACHE_NAME = 'kinetix-ops-pwa-cache-v6.0';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './sistemas/kinetix-cloud-guard.js',
+  './sistemas/kinetix-report-engine.js',
   './sistemas/kinetix-pos-inventario.html',
   './sistemas/kinetix-clinica-citas.html',
   './sistemas/kinetix-crm-automatizacion.html',
